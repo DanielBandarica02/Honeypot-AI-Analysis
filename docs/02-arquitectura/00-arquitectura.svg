@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Arquitectura de Honeypot AI Analysis</title>
+  <desc>Los atacantes llegan a tres honeypots en un servidor expuesto, protegido por un honeywall. Los eventos viajan por WireGuard a casa, donde n8n los lleva al motor de triaje, que consulta un modelo local y muestra el resultado en un panel. Solo se publica tras revisión humana.</desc>
+
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#44505c"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="360" fill="#ffffff"/>
+
+  <!-- Atacantes -->
+  <rect x="20" y="150" width="110" height="56" rx="28" fill="#fae8ec" stroke="#9b1d3a" stroke-width="1.5"/>
+  <text x="75" y="183" font-size="15" font-weight="600" fill="#7d172f" text-anchor="middle">Internet</text>
+  <line x1="130" y1="178" x2="164" y2="178" stroke="#44505c" stroke-width="1.8" marker-end="url(#f)"/>
+
+  <!-- Servidor expuesto -->
+  <rect x="168" y="40" width="250" height="280" rx="14" fill="#fdf6f7" stroke="#9b1d3a" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="293" y="68" font-size="15" font-weight="600" fill="#7d172f" text-anchor="middle">Servidor expuesto</text>
+  <rect x="192" y="86" width="202" height="42" rx="8" fill="#ffffff" stroke="#d6a3ae"/>
+  <text x="293" y="113" font-size="14" fill="#17202a" text-anchor="middle">SSH · Cowrie</text>
+  <rect x="192" y="138" width="202" height="42" rx="8" fill="#ffffff" stroke="#d6a3ae"/>
+  <text x="293" y="165" font-size="14" fill="#17202a" text-anchor="middle">Web · WordPress</text>
+  <rect x="192" y="190" width="202" height="42" rx="8" fill="#ffffff" stroke="#d6a3ae"/>
+  <text x="293" y="217" font-size="14" fill="#17202a" text-anchor="middle">Redis</text>
+  <rect x="192" y="252" width="202" height="44" rx="8" fill="#f6dde2" stroke="#9b1d3a"/>
+  <text x="293" y="279" font-size="14" font-weight="600" fill="#7d172f" text-anchor="middle">Honeywall</text>
+
+  <!-- Túnel -->
+  <line x1="418" y1="178" x2="484" y2="178" stroke="#44505c" stroke-width="1.8" marker-end="url(#f)"/>
+  <text x="451" y="166" font-size="12.5" fill="#44505c" text-anchor="middle">WireGuard</text>
+
+  <!-- Casa: recolección -->
+  <rect x="488" y="40" width="250" height="280" rx="14" fill="#f0f7f8" stroke="#0e5e6f" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="613" y="68" font-size="15" font-weight="600" fill="#0b4a57" text-anchor="middle">Recolección · casa</text>
+  <rect x="512" y="86" width="202" height="42" rx="8" fill="#ffffff" stroke="#8fc0c9"/>
+  <text x="613" y="113" font-size="14" fill="#17202a" text-anchor="middle">Wazuh · Vector</text>
+  <line x1="613" y1="128" x2="613" y2="148" stroke="#44505c" stroke-width="1.5" marker-end="url(#f)"/>
+  <rect x="512" y="150" width="202" height="56" rx="8" fill="#ffffff" stroke="#8fc0c9"/>
+  <text x="613" y="174" font-size="14" fill="#17202a" text-anchor="middle">n8n</text>
+  <text x="613" y="194" font-size="12.5" fill="#5a6672" text-anchor="middle">motor de triaje</text>
+  <line x1="613" y1="206" x2="613" y2="226" stroke="#44505c" stroke-width="1.5" marker-end="url(#f)"/>
+  <rect x="512" y="228" width="202" height="42" rx="8" fill="#ffffff" stroke="#8fc0c9"/>
+  <text x="613" y="255" font-size="14" fill="#17202a" text-anchor="middle">Panel</text>
+
+  <!-- Modelo -->
+  <line x1="714" y1="170" x2="804" y2="170" stroke="#44505c" stroke-width="1.5" marker-end="url(#f)"/>
+  <line x1="804" y1="186" x2="714" y2="186" stroke="#44505c" stroke-width="1.5" marker-end="url(#f)"/>
+  <text x="762" y="160" font-size="12" fill="#44505c" text-anchor="middle">caso</text>
+  <text x="762" y="204" font-size="12" fill="#44505c" text-anchor="middle">recomienda</text>
+
+  <rect x="808" y="140" width="172" height="76" rx="12" fill="#f3f0fa" stroke="#5b3f9e" stroke-width="1.5"/>
+  <text x="894" y="173" font-size="14.5" font-weight="600" fill="#3f2a73" text-anchor="middle">Modelo local</text>
+  <text x="894" y="194" font-size="12.5" fill="#5a4e78" text-anchor="middle">nunca ejecuta</text>
+
+  <!-- Publicación -->
+  <path d="M714 249 H894 V284" fill="none" stroke="#44505c" stroke-width="1.5" marker-end="url(#f)"/>
+  <text x="800" y="241" font-size="12" fill="#44505c" text-anchor="middle">revisión humana</text>
+  <rect x="808" y="288" width="172" height="48" rx="12" fill="#eef6ee" stroke="#4f8a4f" stroke-width="1.5"/>
+  <text x="894" y="317" font-size="14" font-weight="600" fill="#2f5e2f" text-anchor="middle">Informes y reglas</text>
+</svg>
