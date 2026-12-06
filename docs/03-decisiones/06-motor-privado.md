@@ -2,9 +2,10 @@
 
 ## El problema
 
-El análisis lo hacen un motor de triaje y un panel propios, desarrollados antes de este proyecto y
-reutilizados aquí. Su código no se va a publicar. Pero un componente que se describe sin poder
-verse corre el riesgo de leerse como una afirmación sin respaldo.
+El análisis lo hace un motor de triaje propio, desarrollado antes de este proyecto y reutilizado
+aquí, y se supervisa desde un panel también propio. Su código no se va a publicar. Pero un
+componente que se describe sin poder verse corre el riesgo de leerse como una afirmación sin
+respaldo.
 
 ## Qué se decidió
 
@@ -17,13 +18,15 @@ Documentar el motor y el panel por lo que hacen, no por cómo están hechos.
 | Los principios que los gobiernan | Los esquemas internos |
 | Sus resultados: informes, reglas, métricas y capturas del panel | La configuración |
 
-Los principios están en [El modelo analiza, no actúa](03-ia-recomienda.md) y en
-[Las reglas críticas viven en el código](04-guardarrailes.md). Lo que demuestra que el motor
-funciona son sus resultados publicados.
+Los principios están en [El modelo analiza, no actúa](03-ia-recomienda.md) y en [Las reglas
+críticas viven en el código](04-guardarrailes.md). El panel está documentado en
+[06-panel](../06-panel/01-panel.md). Lo que demuestra que el motor funciona son sus resultados
+publicados.
 
 ## Qué se descartó
 
-**Publicar el código.** Es un desarrollo propio anterior al proyecto, que se mantiene privado.
+**Publicar el código.** El motor es un desarrollo propio anterior al proyecto, que se mantiene
+privado. El panel sigue el mismo criterio: su API trabaja sobre los esquemas internos del motor.
 
 **Dejarlo fuera de la documentación.** Sin él no se entiende de dónde salen los informes ni dónde
 se aplican los guardarraíles.
