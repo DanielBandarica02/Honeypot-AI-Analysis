@@ -78,15 +78,15 @@ reglas los gobiernan, no su código.
 Honeypot-AI-Analysis/
 ├── README.md
 ├── docs/
-│   ├── 01-concepto/        preguntas de inteligencia, alcance y política de datos
-│   ├── 02-arquitectura/    diagrama y modelo de amenazas
-│   ├── 03-decisiones/      decisiones de diseño y alternativas descartadas
-│   ├── 04-honeypots/       los tres señuelos, la contención y el realismo
-│   ├── 05-ingesta/         del honeypot al motor de triaje
-│   ├── 06-panel/           dashboard y chatbot
-│   ├── 07-ai-security/     seguridad del agente de IA
-│   └── 08-productos/       informes de campaña, reglas de detección y threat hunting
-└── screenshots/            capturas de cada fase
+│   ├── 01-concepto/        
+│   ├── 02-arquitectura/   
+│   ├── 03-decisiones/     
+│   ├── 04-honeypots/     
+│   ├── 05-ingesta/      
+│   ├── 06-panel/         
+│   ├── 07-ai-security/    
+│   └── 08-productos/      
+└── screenshots/            
 ```
 
 Este repositorio no publica direcciones IP, dominios, nombres de host ni credenciales: publicar la
