@@ -51,7 +51,8 @@ abierta en el mismo navegador puede intentar hablar con servicios locales. Por e
 - **Sin HTML de los datos.** Comandos, rutas y agentes de usuario se pintan como texto; el
   Markdown de los informes se muestra sin HTML.
 - **Política de contenido estricta.** Solo se cargan scripts, estilos y fuentes del propio panel.
-  Las fuentes van incluidas: el panel no hace ninguna petición a terceros.
+  Las fuentes van incluidas: el panel no hace ninguna petición a terceros. Los enlaces a ATT&CK y
+  ATLAS solo se abren al pulsarlos y no revelan la página de origen.
 - **El modelo no ve los datos** ([el asistente](02-asistente.md)).
 - **El monitor de la IA solo recibe cifras** ([monitor IA](05-monitor-ia.md)): ni prompts ni
   respuestas, así que no es una vía de fuga ni de inyección.

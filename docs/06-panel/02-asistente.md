@@ -5,7 +5,7 @@
 > de un catálogo cerrado. Nunca ve los resultados: la respuesta se monta con una plantilla. Así el
 > texto que escriben los atacantes no llega nunca al modelo.
 
-<img src="../../screenshots/06-panel/asistente.png" alt="Asistente respondiendo dos preguntas" width="360">
+<img src="../../screenshots/06-panel/asistente.png" alt="Asistente respondiendo tres preguntas" width="360">
 
 ## Por qué no un chatbot que lea los datos
 

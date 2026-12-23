@@ -12,11 +12,13 @@
 
 ![Lista de casos con severidad y prioridad](../../screenshots/06-panel/casos.png)
 
-La lista ordena lo pendiente y añade una **prioridad** propuesta por el SOC Lead: *necesita una
-persona*, *merece revisión* o *probablemente ruido*. La severidad, en cambio, la fijan reglas y
-la IA no puede bajarla.
+La lista separa los casos pendientes de los ya cerrados, se filtra por severidad y sensor, y admite
+búsquedas por caso, IP o técnica. Cada caso lleva una **prioridad** propuesta por el SOC Lead:
+*requiere analista*, *revisión recomendada* o *probable ruido*. La severidad, en cambio, la fijan
+reglas y la IA no puede bajarla.
 
-Cada caso se abre en cuatro pestañas.
+La ficha de un caso tiene tres pestañas: análisis, cronología e historial. A su lado quedan siempre
+a la vista la decisión, las técnicas ATT&CK con su nombre y las direcciones IP con su reputación.
 
 ### Análisis
 
@@ -29,9 +31,14 @@ Cada caso se abre en cuatro pestañas.
 | L3 · correlación | Con qué otros casos o infraestructura coincide |
 | SOC Lead · veredicto | La clasificación final propuesta |
 
-Debajo de cada rol aparecen las **pruebas en las que se apoya** (E1, E2…). Cada una apunta a un
-evento real. Si un rol cita una prueba que no existe, la cita sale en rojo y el caso avisa: es la
-forma de cazar una alucinación del modelo antes de aprobar nada.
+El veredicto encabeza la ficha y el razonamiento de cada rol lo sigue. Junto a cada afirmación
+aparecen las **pruebas en las que se apoya** (E1, E2…), y al pulsar una se resalta en la tabla
+inferior, con su momento, su sensor y su descripción.
+
+Cada prueba apunta a un evento real. Al abrir el caso, el panel comprueba que todas siguen
+existiendo en los eventos; no se fía de lo que guardó el motor. Si un rol cita una prueba que no
+existe, la cita sale en rojo y el caso lo advierte: es la forma de detectar una alucinación del
+modelo antes de aprobar nada.
 
 La persona que revisa puede **aprobar el veredicto** o **descartarlo**, con una nota opcional.
 Un caso ya revisado no se puede volver a cerrar. Si dos personas, o dos pestañas, intentan
@@ -44,13 +51,6 @@ revisar el mismo caso a la vez, la segunda recibe un aviso en lugar de sobrescri
 Todos los eventos del caso en orden, sesión a sesión: conexión, contraseñas probadas (las
 ráfagas se agrupan en una línea), acceso, comandos, descargas y cierre. Los eventos que el motor
 usó como prueba van marcados.
-
-### Pruebas
-
-![Pruebas del caso comprobadas contra los eventos](../../screenshots/06-panel/caso-pruebas.png)
-
-La lista de pruebas con su momento y su sensor. El panel comprueba al abrir el caso que cada una
-sigue existiendo en los eventos; no se fía de lo que guardó el motor.
 
 ### Historial
 
@@ -78,10 +78,12 @@ borrador  →  en revisión  →  aprobado  →  publicado
 - **No hay atajos.** Un informe no puede pasar de borrador a publicado, ni volver atrás desde
   publicado.
 
-Debajo del texto, **«Qué hicieron los atacantes»** reúne la actividad real de los casos del
-informe: comandos SSH, descargas con su hash, órdenes de Redis, peticiones web y prompts, con
-cuántas veces, desde cuántas IPs y entre qué fechas. Sale de los eventos, no del texto aprobado,
-así que sirve para comprobar que lo que dice el informe se sostiene.
+![Actividad observada en los casos de un informe](../../screenshots/06-panel/informe-actividad.png)
+
+La pestaña **Actividad observada** reúne la actividad real de los casos del informe: comandos SSH,
+descargas con su hash, órdenes de Redis, peticiones web y prompts, con cuántas veces, desde cuántas
+IPs y entre qué fechas. Sale de los eventos, no del texto aprobado, así que sirve para comprobar
+que lo que dice el informe se sostiene.
 
 ![Editor de borradores con vista previa](../../screenshots/06-panel/informe-editor.png)
 
@@ -91,7 +93,7 @@ panel, se pinta sin interpretar HTML.
 ## Exportar
 
 Cada informe se descarga en Markdown o se exporta a PDF desde el navegador, con una hoja de
-impresión propia que deja fuera la interfaz.
+impresión propia que incluye solo el documento: ni la interfaz ni las demás pestañas.
 
 <img src="../../screenshots/06-panel/informe-pdf.png" alt="Informe exportado a PDF" width="560">
 

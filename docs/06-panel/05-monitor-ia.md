@@ -11,12 +11,13 @@
 
 | Bloque | Qué muestra | Para qué sirve |
 |---|---|---|
-| Indicadores | Llamadas, tasa de error, latencia p95, tok/s, tokens procesados y contexto máximo usado | Saber de un vistazo si el modelo está sano |
+| Cifras principales | Llamadas, tasa de error, latencia p95, tok/s, tokens procesados y contexto máximo usado | Saber de un vistazo si el modelo está sano |
 | Llamadas al modelo | Llamadas por intervalo, apiladas por rol, con los errores marcados | Ver picos de carga y si los errores coinciden con ellos |
-| Camino de cada sesión | Cuántas sesiones pasaron por los cuatro roles, cuántas se sumaron a un caso por huella, cuántas cerró el L1 y cuántas se cerraron sin IA | Comprobar que la IA solo se usa donde aporta |
+| Resolución de las sesiones | Cuántas sesiones pasaron por los cuatro roles, cuántas se sumaron a un caso por huella, cuántas cerró el L1 y cuántas se cerraron sin IA | Comprobar que la IA solo se usa donde aporta |
 | Latencia | Mediana y percentil 95 por intervalo | Detectar que el modelo se ralentiza antes de que se note en la cola |
-| Velocidad y cola | Tokens por segundo y elementos esperando | Saber si el hardware da abasto |
-| Por rol | Llamadas, errores, reintentos, tokens medios, contexto máximo, latencia y velocidad de cada rol | Ajustar los presupuestos de contexto de cada rol |
+| Velocidad | Tokens por segundo | Saber si el hardware rinde lo esperado |
+| Cola | Elementos en espera por intervalo | Saber si el motor absorbe la carga |
+| Rendimiento por rol | Llamadas, errores, reintentos, tokens medios, contexto máximo, latencia y velocidad de cada rol | Ajustar los presupuestos de contexto de cada rol |
 | Salvaguardas | Veces que el código corrigió o frenó al modelo | Medir cuánto hay que desconfiar de la IA |
 | Errores recientes | Qué falló, en qué rol y con qué elemento | Investigar un fallo concreto |
 
@@ -29,7 +30,7 @@ contado:
 |---|---|
 | Intento de manipular la IA | El texto del atacante traía instrucciones para el modelo; se marca y se ignora |
 | Suelo de severidad | El modelo quiso bajar la severidad que fijan las reglas y no se le dejó |
-| Técnica ATT&CK inventada | Una técnica que no existe en el catálogo se descartó |
+| Técnica ATT&CK inexistente | Una técnica que no existe en el catálogo se descartó |
 | Cita sin prueba | Un rol citó una prueba que no existe: posible alucinación |
 | Respuesta fuera de esquema | El JSON no era válido; se repitió con el error en el prompt |
 | Recorte de contexto | La sesión no cabía; se recortó y se repitió |

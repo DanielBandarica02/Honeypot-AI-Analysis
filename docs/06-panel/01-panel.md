@@ -16,18 +16,23 @@ reservadas para documentación y dominios que no existen.*
 
 | Vista | Qué se ve | Pregunta que ayuda a responder |
 |---|---|---|
-| Resumen | Eventos, IPs únicas, accesos por SSH, descargas y casos por revisar; actividad por sensor; estado del motor; IPs (con su reputación), credenciales y comandos más frecuentes | Visión general del periodo |
+| Resumen | Eventos, IPs únicas, accesos por SSH y descargas; actividad por sensor; casos pendientes de revisión; IPs, credenciales y comandos más frecuentes; estado del motor | Visión general del periodo y qué espera una decisión |
 | Honeypots · SSH | Cada acceso con usuario, contraseña, comandos y descargas; ficheros descargados con su hash | PIR-1: qué hacen los bots tras entrar |
-| Honeypots · Web | Lo que intentan contra WordPress, agrupado por etiqueta; credenciales probadas | PIR-2: explotación web · PIR-3: credenciales |
+| Honeypots · Web | Lo que intentan contra WordPress, agrupado por patrón detectado; credenciales probadas | PIR-2: explotación web · PIR-3: credenciales |
 | Honeypots · Redis | Cadenas de ataque paso a paso: cambio de directorio, volcado, réplica remota | PIR-4: campañas de minería |
 | Honeypots · IA | El señuelo de API de IA: modelos pedidos, rutas, intención de cada prompt y prompts más enviados | Abuso de servidores de IA expuestos |
-| Casos | Cada caso con el análisis de cada rol, sus pruebas, la cronología de la sesión y el historial sellado | Supervisión del triaje ([revisión humana](03-revision-humana.md)) |
+| Casos | Lista con búsqueda y filtros. Cada caso reúne el análisis de cada rol, sus pruebas, la cronología de la sesión y el historial sellado | Supervisión del triaje ([revisión humana](03-revision-humana.md)) |
 | Indicadores | IPs, URLs, hashes e IP:puerto con reputación externa, filtros y exportación | Indicadores listos para bloquear o compartir |
-| Informes | Borradores, revisión, aprobación y publicación, con lo que hicieron los atacantes en sus casos | El producto final |
+| Informes | Borradores, revisión, aprobación y publicación, con la actividad observada en sus casos | El producto final |
 | Monitor IA | Llamadas al modelo, latencia, velocidad, contexto, errores por rol y salvaguardas activadas | ¿La IA está sana y se comporta? ([monitor IA](05-monitor-ia.md)) |
 
-El periodo (última hora, 24 horas o 7 días) se cambia en cada vista. La barra superior enseña
-dónde estás y si el motor está vivo; la barra lateral, si cada sensor está enviando datos.
+El periodo (última hora, 24 horas o 7 días) se elige en Resumen, Honeypots y Monitor IA. Desde la
+barra superior se busca un caso, un informe o un indicador, y se ve si el motor está vivo; el menú
+lateral indica cuándo envió datos cada sensor por última vez. Cada dirección IP enlaza con su
+búsqueda en Indicadores, y desde ahí con sus casos.
+
+El rojo, el ámbar y el verde se reservan para los estados y siempre van acompañados de texto, de
+modo que la información no depende de distinguir el color.
 
 ![Cadenas de ataque contra Redis](../../screenshots/06-panel/honeypots-redis.png)
 
