@@ -1,110 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title>Del honeypot al motor de triaje</title>
-  <desc>Los honeypots del servidor de sensores escriben sus registros; el agente de Wazuh los envía por un túnel WireGuard que se abre desde casa. En el colector, Wazuh los recibe y los archiva, Vector los normaliza al esquema común y los guarda en el indexer, y n8n los agrupa en una cola de PostgreSQL de la que se alimenta el motor de triaje. El panel lee del mismo indexer.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="866" viewBox="0 0 1000 866" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Del honeypot al motor de triaje</title>
+  <desc id="descripcion">Los honeypots del servidor de sensores escriben sus registros; el agente de Wazuh los envía por un túnel WireGuard que se abre desde casa. En el colector, Wazuh los recibe y los archiva, Vector los normaliza al esquema común y los guarda en el indexer, y n8n los agrupa en una cola de PostgreSQL de la que se alimenta el motor de triaje. En el PC principal están el panel, que lee del mismo indexer, y el modelo de lenguaje local, que solo acepta a n8n.</desc>
 
   <defs>
-    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#44505c"/>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#566173"/>
     </marker>
   </defs>
 
-  <rect width="980" height="640" fill="#ffffff"/>
+  <rect width="1000" height="866" fill="#ffffff"/>
 
-  <text x="36" y="42" font-size="22" font-weight="600" fill="#17202a">Del honeypot al motor de triaje</text>
-  <text x="36" y="65" font-size="13.5" fill="#5a6672">Los eventos salen hacia casa por un túnel que se abre desde dentro: en casa nada escucha a internet.</text>
+  <!-- Cabecera -->
+  <text x="40" y="44" font-size="22" font-weight="600" fill="#161d2b">Del honeypot al motor de triaje</text>
+  <text x="40" y="68" font-size="13.5" fill="#566173">Los eventos llegan a casa por un túnel que se abre desde dentro. En casa nada escucha a internet.</text>
+
+  <!-- Zonas -->
+  <g fill="#f5f6f8">
+    <rect x="40" y="96" width="920" height="178" rx="6"/>
+    <rect x="40" y="342" width="920" height="326" rx="6"/>
+    <rect x="40" y="732" width="920" height="94" rx="6"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="#161d2b">
+    <text x="60" y="128">Servidor de sensores</text>
+    <text x="60" y="374">Colector</text>
+    <text x="60" y="764">Equipo de análisis</text>
+  </g>
+  <g font-size="12.5" fill="#566173">
+    <text x="60" y="148" fill="#b02a2a">Expuesto a internet</text>
+    <text x="60" y="394">Proxmox en casa, 24/7</text>
+    <text x="60" y="784">PC principal, bajo demanda</text>
+  </g>
+
+  <!-- Frontera de confianza -->
+  <line x1="40" y1="308" x2="960" y2="308" stroke="#c3cad4" stroke-width="1"/>
+  <text x="40" y="300" font-size="12" font-weight="600" fill="#364152">Frontera de confianza</text>
 
   <!-- Servidor de sensores -->
-  <rect x="36" y="92" width="268" height="456" rx="10" fill="#fdf4f6" stroke="#9b1d3a" stroke-width="1.5"/>
-  <text x="170" y="118" font-size="15" font-weight="600" fill="#7d172f" text-anchor="middle">Servidor de sensores</text>
-  <text x="170" y="136" font-size="12" fill="#8a5560" text-anchor="middle">expuesto a internet</text>
+  <g fill="#ffffff" stroke="#c3cad4" stroke-width="1">
+    <rect x="260" y="114" width="680" height="34" rx="3"/>
+    <rect x="260" y="180" width="680" height="76" rx="3"/>
+  </g>
+  <line x1="276" y1="215" x2="924" y2="215" stroke="#e1e5ea"/>
+  <g font-size="14" font-weight="600" fill="#161d2b">
+    <text x="276" y="136">Honeypots</text>
+    <text x="276" y="204">Agente de Wazuh</text>
+  </g>
+  <g font-size="12" fill="#566173" text-anchor="end">
+    <text x="924" y="135">SSH, web, Redis y API de IA, tras el honeywall y sin acceso al túnel</text>
+    <text x="924" y="203">Lee los registros y los envía</text>
+  </g>
+  <g font-size="12.5" fill="#161d2b">
+    <text x="276" y="240">Vigila los scripts de contención</text>
+    <text x="600" y="240" text-anchor="middle">Búfer si el túnel cae</text>
+    <text x="924" y="240" text-anchor="end">Sin respuesta activa</text>
+  </g>
 
-  <rect x="60" y="156" width="220" height="92" rx="8" fill="#ffffff" stroke="#d6a3ae" stroke-width="1.2"/>
-  <text x="170" y="182" font-size="14" font-weight="600" fill="#17202a" text-anchor="middle">Honeypots</text>
-  <text x="170" y="202" font-size="12.5" fill="#44505c" text-anchor="middle">SSH · Web · Redis</text>
-  <text x="170" y="222" font-size="11.5" fill="#5a6672" text-anchor="middle">tras el honeywall, sin acceso</text>
-  <text x="170" y="237" font-size="11.5" fill="#5a6672" text-anchor="middle">al túnel</text>
+  <!-- Los dos contenedores del colector -->
+  <g fill="#ffffff" stroke="#17325c" stroke-width="1.25">
+    <rect x="260" y="360" width="680" height="118" rx="4"/>
+    <rect x="260" y="532" width="680" height="118" rx="4"/>
+  </g>
+  <g font-size="13.5" font-weight="600" fill="#17325c">
+    <text x="276" y="383">Contenedor LXC de Wazuh</text>
+    <text x="276" y="555">Contenedor LXC de n8n</text>
+  </g>
+  <g font-size="12" fill="#566173" text-anchor="end">
+    <text x="924" y="383">Un usuario por servicio, con lo justo</text>
+    <text x="924" y="555">Los eventos esperan aquí si el modelo está apagado</text>
+  </g>
 
-  <line x1="170" y1="248" x2="170" y2="290" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-  <text x="160" y="274" font-size="11.5" fill="#5a6672" text-anchor="end">registros JSON</text>
+  <!-- Piezas -->
+  <g fill="#ffffff" stroke="#c3cad4" stroke-width="1">
+    <rect x="276" y="396" width="196" height="66" rx="3"/>
+    <rect x="502" y="396" width="196" height="66" rx="3"/>
+    <rect x="728" y="396" width="196" height="66" rx="3"/>
+    <rect x="276" y="568" width="196" height="66" rx="3"/>
+    <rect x="502" y="568" width="196" height="66" rx="3"/>
+    <rect x="728" y="568" width="196" height="66" rx="3"/>
+    <rect x="260" y="750" width="328" height="58" rx="3"/>
+    <rect x="612" y="750" width="328" height="58" rx="3"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">
+    <text x="374" y="418">Manager</text>
+    <text x="600" y="418">Vector</text>
+    <text x="826" y="418">Indexer</text>
+    <text x="374" y="590">Encolador</text>
+    <text x="600" y="590">Cola en PostgreSQL</text>
+    <text x="826" y="590">Motor de triaje</text>
+    <text x="424" y="775">Panel</text>
+    <text x="776" y="775">Modelo de lenguaje local</text>
+  </g>
+  <g font-size="12" fill="#566173" text-anchor="middle">
+    <text x="374" y="436">Reglas propias con ATT&amp;CK</text>
+    <text x="374" y="452">Archiva cada evento</text>
+    <text x="600" y="436">Normaliza al esquema común</text>
+    <text x="600" y="452">Id fijo y búfer en disco</text>
+    <text x="826" y="436">Índice diario, esquema estricto</text>
+    <text x="826" y="452">TLS verificado y retención</text>
+    <text x="374" y="608">Agrupa por sesión</text>
+    <text x="374" y="624">Solo sesiones cerradas</text>
+    <text x="600" y="608">Lo más grave primero</text>
+    <text x="600" y="624">Reintentos, nada se pierde</text>
+    <text x="826" y="608">L1, L2, L3 y SOC Lead</text>
+    <text x="826" y="624">Código privado</text>
+    <text x="424" y="794">Lee eventos, casos e informes del indexer</text>
+    <text x="776" y="794">Desde la red, solo acepta a n8n</text>
+  </g>
 
-  <rect x="60" y="294" width="220" height="104" rx="8" fill="#ffffff" stroke="#d6a3ae" stroke-width="1.2"/>
-  <text x="170" y="320" font-size="14" font-weight="600" fill="#17202a" text-anchor="middle">Agente de Wazuh</text>
-  <text x="170" y="341" font-size="11.5" fill="#5a6672" text-anchor="middle">lee los registros y los envía</text>
-  <text x="170" y="357" font-size="11.5" fill="#5a6672" text-anchor="middle">vigila los scripts de contención</text>
-  <text x="170" y="373" font-size="11.5" fill="#5a6672" text-anchor="middle">búfer si el túnel cae</text>
-  <text x="170" y="389" font-size="11.5" fill="#5a6672" text-anchor="middle">sin respuesta activa</text>
-
-  <!-- Túnel -->
-  <rect x="300" y="380" width="96" height="58" rx="8" fill="#eef2f6" stroke="#aeb7c0" stroke-width="1.2"/>
-  <text x="348" y="402" font-size="12.5" font-weight="600" fill="#17202a" text-anchor="middle">WireGuard</text>
-  <text x="348" y="418" font-size="11" fill="#5a6672" text-anchor="middle">lo abre casa</text>
-  <text x="348" y="432" font-size="11" fill="#5a6672" text-anchor="middle">1514 · 1515</text>
-  <line x1="348" y1="380" x2="348" y2="352" stroke="#aeb7c0" stroke-width="1.2" stroke-dasharray="4 3"/>
-
-  <!-- Colector -->
-  <rect x="396" y="92" width="548" height="456" rx="10" fill="#f4f8f4" stroke="#4f8a4f" stroke-width="1.5"/>
-  <text x="670" y="118" font-size="15" font-weight="600" fill="#2f5e2f" text-anchor="middle">Colector en casa · Proxmox</text>
-  <text x="670" y="136" font-size="12" fill="#3f5a3f" text-anchor="middle">todo en contenedores LXC · nada escucha a internet</text>
-
-  <!-- LXC Wazuh -->
-  <rect x="416" y="152" width="252" height="380" rx="8" fill="#ffffff" stroke="#9fc09f" stroke-width="1.2"/>
-  <text x="542" y="176" font-size="13" font-weight="600" fill="#2f5e2f" text-anchor="middle">LXC · Wazuh</text>
-
-  <rect x="434" y="190" width="216" height="62" rx="7" fill="#f7f9fb" stroke="#aeb7c0" stroke-width="1.1"/>
-  <text x="542" y="214" font-size="13.5" font-weight="600" fill="#17202a" text-anchor="middle">Manager</text>
-  <text x="542" y="233" font-size="11.5" fill="#5a6672" text-anchor="middle">reglas propias con ATT&amp;CK</text>
-  <text x="542" y="247" font-size="11.5" fill="#5a6672" text-anchor="middle">archiva cada evento</text>
-
-  <line x1="542" y1="252" x2="542" y2="282" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-
-  <rect x="434" y="286" width="216" height="74" rx="7" fill="#f7f9fb" stroke="#aeb7c0" stroke-width="1.1"/>
-  <text x="542" y="310" font-size="13.5" font-weight="600" fill="#17202a" text-anchor="middle">Vector</text>
-  <text x="542" y="329" font-size="11.5" fill="#5a6672" text-anchor="middle">normaliza al esquema común</text>
-  <text x="542" y="345" font-size="11.5" fill="#5a6672" text-anchor="middle">id fijo · búfer en disco</text>
-
-  <line x1="542" y1="360" x2="542" y2="390" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-
-  <rect x="434" y="394" width="216" height="74" rx="7" fill="#f7f9fb" stroke="#aeb7c0" stroke-width="1.1"/>
-  <text x="542" y="418" font-size="13.5" font-weight="600" fill="#17202a" text-anchor="middle">Indexer</text>
-  <text x="542" y="437" font-size="11.5" fill="#5a6672" text-anchor="middle">eventos por día · esquema estricto</text>
-  <text x="542" y="453" font-size="11.5" fill="#5a6672" text-anchor="middle">TLS verificado · retención</text>
-
-  <text x="542" y="500" font-size="11.5" fill="#5a6672" text-anchor="middle">un usuario por servicio, con lo justo</text>
-
-  <!-- LXC n8n -->
-  <rect x="684" y="152" width="244" height="380" rx="8" fill="#ffffff" stroke="#9fc09f" stroke-width="1.2"/>
-  <text x="806" y="176" font-size="13" font-weight="600" fill="#2f5e2f" text-anchor="middle">LXC · n8n</text>
-
-  <rect x="700" y="394" width="212" height="74" rx="7" fill="#f7f9fb" stroke="#aeb7c0" stroke-width="1.1"/>
-  <text x="806" y="418" font-size="13.5" font-weight="600" fill="#17202a" text-anchor="middle">n8n · encolador</text>
-  <text x="806" y="437" font-size="11.5" fill="#5a6672" text-anchor="middle">agrupa por sesión</text>
-  <text x="806" y="453" font-size="11.5" fill="#5a6672" text-anchor="middle">solo sesiones cerradas</text>
-
-  <path d="M650 431 H 696" fill="none" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-  <line x1="806" y1="394" x2="806" y2="364" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-
-  <rect x="700" y="286" width="212" height="74" rx="7" fill="#f7f9fb" stroke="#aeb7c0" stroke-width="1.1"/>
-  <text x="806" y="310" font-size="13.5" font-weight="600" fill="#17202a" text-anchor="middle">PostgreSQL · cola</text>
-  <text x="806" y="329" font-size="11.5" fill="#5a6672" text-anchor="middle">lo más grave primero</text>
-  <text x="806" y="345" font-size="11.5" fill="#5a6672" text-anchor="middle">reintentos · nada se pierde</text>
-
-  <line x1="806" y1="286" x2="806" y2="256" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-
-  <rect x="700" y="190" width="212" height="62" rx="7" fill="#eef2f6" stroke="#44505c" stroke-width="1.2"/>
-  <text x="806" y="216" font-size="13.5" font-weight="600" fill="#17202a" text-anchor="middle">Motor de triaje</text>
-  <text x="806" y="235" font-size="11.5" fill="#5a6672" text-anchor="middle">L1 · L2 · L3 · SOC Lead</text>
-
-  <!-- Panel y modelo -->
-  <rect x="396" y="568" width="268" height="48" rx="8" fill="#eef2f6" stroke="#aeb7c0" stroke-width="1.2"/>
-  <text x="530" y="590" font-size="13.5" font-weight="600" fill="#17202a" text-anchor="middle">Panel</text>
-  <text x="530" y="607" font-size="11.5" fill="#5a6672" text-anchor="middle">lee del mismo indexer</text>
-  <line x1="530" y1="468" x2="530" y2="564" stroke="#44505c" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f)"/>
-
-  <rect x="676" y="568" width="268" height="48" rx="8" fill="#eef2f6" stroke="#aeb7c0" stroke-width="1.2"/>
-  <text x="810" y="590" font-size="13.5" font-weight="600" fill="#17202a" text-anchor="middle">Modelo local</text>
-  <text x="810" y="607" font-size="11.5" fill="#5a6672" text-anchor="middle">en el PC principal, solo desde n8n</text>
-  <path d="M912 221 H 936 V 560" fill="none" stroke="#44505c" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#f)"/>
-
-  <!-- recorrido del túnel (encima de las cajas) -->
-  <path d="M280 346 H 408 V 221 H 430" fill="none" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
+  <!-- Recorrido de los eventos -->
+  <g fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)">
+    <line x1="374" y1="148" x2="374" y2="178"/>
+    <line x1="374" y1="256" x2="374" y2="358"/>
+    <line x1="472" y1="429" x2="500" y2="429"/>
+    <line x1="698" y1="429" x2="726" y2="429"/>
+    <path d="M826 462 V508 H374 V530"/>
+    <path d="M374 508 H250 V704 H424 V748"/>
+    <line x1="472" y1="601" x2="500" y2="601"/>
+    <line x1="698" y1="601" x2="726" y2="601"/>
+    <line x1="776" y1="636" x2="776" y2="748" marker-start="url(#punta)"/>
+  </g>
+  <g font-size="12" fill="#364152">
+    <text x="386" y="168">Registros JSON</text>
+    <text x="386" y="300">Túnel WireGuard, iniciado desde casa (puertos 1514 y 1515)</text>
+    <text x="600" y="500" text-anchor="middle">Eventos normalizados</text>
+    <text x="436" y="722">Lectura</text>
+    <text x="788" y="704">Inferencia</text>
+  </g>
 </svg>
