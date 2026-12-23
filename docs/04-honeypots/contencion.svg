@@ -1,86 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="672" viewBox="0 0 980 672" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title>Contención del servidor de sensores</title>
-  <desc>Los atacantes entran por los puertos de los tres honeypots a través del honeywall. Cada honeypot está en su propia red. Solo el de SSH puede salir, y solo a DNS y web con límite de tamaño; la web y Redis no tienen salida. Los contenedores son de solo lectura y sin privilegios.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="928" viewBox="0 0 1000 928" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Contención del servidor de sensores</title>
+  <desc id="descripcion">Los atacantes entran por los puertos de los cuatro honeypots (SSH, web, Redis y API de IA) a través del honeywall. Cada honeypot está en su propia red y los cuatro comparten una red interna sin salida. Solo el de SSH puede salir, y solo a DNS y web con límite de tamaño y de conexiones; la web, Redis y la API de IA no tienen salida. Los cuatro contenedores son de solo lectura y sin privilegios.</desc>
 
   <defs>
-    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#44505c"/>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#566173"/>
     </marker>
-    <marker id="x" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9">
-      <path d="M1 1 L9 9 M9 1 L1 9" stroke="#9b1d3a" stroke-width="2.2"/>
+    <!-- Tope: la conexión termina ahí -->
+    <marker id="tope" viewBox="0 0 4 14" refX="2" refY="7" markerWidth="2.6" markerHeight="10" orient="auto">
+      <rect x="0.5" y="0" width="3" height="14" fill="#566173"/>
     </marker>
   </defs>
 
-  <rect width="980" height="672" fill="#ffffff"/>
+  <rect width="1000" height="928" fill="#ffffff"/>
 
-  <text x="36" y="42" font-size="22" font-weight="600" fill="#17202a">Contención del servidor de sensores</text>
-  <text x="36" y="65" font-size="13.5" fill="#5a6672">Entra cualquiera; sale solo lo imprescindible. Modo «expose» del honeywall, el de funcionamiento normal.</text>
+  <!-- Cabecera -->
+  <text x="40" y="44" font-size="22" font-weight="600" fill="#161d2b">Contención del servidor de sensores</text>
+  <text x="40" y="68" font-size="13.5" fill="#566173">Entra cualquiera; sale solo lo imprescindible. Honeywall en modo exposición, el de funcionamiento normal.</text>
 
-  <!-- Internet -->
-  <rect x="356" y="86" width="268" height="44" rx="8" fill="#fae8ec" stroke="#9b1d3a" stroke-width="1.5"/>
-  <text x="490" y="114" font-size="15" font-weight="600" fill="#7d172f" text-anchor="middle">Atacantes de internet</text>
+  <!-- Franjas -->
+  <g fill="#f5f6f8">
+    <rect x="40" y="160" width="920" height="98" rx="6"/>
+    <rect x="40" y="298" width="920" height="128" rx="6"/>
+    <rect x="40" y="478" width="920" height="212" rx="6"/>
+    <rect x="40" y="730" width="920" height="160" rx="6"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="#161d2b">
+    <text x="60" y="192">Entrada</text>
+    <text x="60" y="330">Honeypots</text>
+    <text x="60" y="510">Salida</text>
+    <text x="60" y="762">Contenedores</text>
+  </g>
+  <g font-size="12.5" fill="#566173">
+    <text x="60" y="212" fill="#b02a2a">Expuesta a internet</text>
+    <text x="60" y="350">Cada uno en su propia red</text>
+    <text x="60" y="374">Una red interna, sin salida,</text>
+    <text x="60" y="391">los conecta entre sí</text>
+    <text x="60" y="530">Solo lo imprescindible</text>
+    <text x="60" y="782">Los cuatro por igual</text>
+  </g>
 
-  <line x1="196" y1="130" x2="196" y2="186" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-  <line x1="490" y1="130" x2="490" y2="186" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-  <line x1="784" y1="130" x2="784" y2="186" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-  <path d="M356 108 H196 V130" fill="none" stroke="#44505c" stroke-width="1.6"/>
-  <path d="M624 108 H784 V130" fill="none" stroke="#44505c" stroke-width="1.6"/>
-  <text x="206" y="166" font-size="12.5" fill="#44505c">puerto 22</text>
-  <text x="500" y="166" font-size="12.5" fill="#44505c">puertos 80 y 443</text>
-  <text x="794" y="166" font-size="12.5" fill="#44505c">puerto 6379</text>
+  <!-- El honeywall, a la entrada y a la salida -->
+  <g fill="#ffffff" stroke="#17325c" stroke-width="1.25">
+    <rect x="260" y="178" width="680" height="62" rx="4"/>
+    <rect x="260" y="496" width="680" height="146" rx="4"/>
+  </g>
+  <g font-size="13.5" font-weight="600" fill="#17325c">
+    <text x="276" y="202">Honeywall</text>
+    <text x="276" y="519">Honeywall</text>
+  </g>
+  <g font-size="12" fill="#566173" text-anchor="end">
+    <text x="924" y="202">nftables, antes de las reglas de Docker</text>
+    <text x="924" y="519">Una regla de salida por honeypot</text>
+  </g>
+  <text x="276" y="224" font-size="12" fill="#566173">El propio servidor solo admite su puerto de administración</text>
 
-  <!-- Honeywall -->
-  <rect x="36" y="190" width="908" height="50" rx="8" fill="#f6dde2" stroke="#9b1d3a" stroke-width="1.5"/>
-  <text x="490" y="212" font-size="14.5" font-weight="600" fill="#7d172f" text-anchor="middle">Honeywall · nftables antes de las reglas de Docker</text>
-  <text x="490" y="230" font-size="12" fill="#8a5560" text-anchor="middle">el propio servidor solo admite su puerto de administración · cada honeypot tiene su regla de salida</text>
+  <!-- Honeypots -->
+  <g fill="#ffffff" stroke="#c3cad4" stroke-width="1">
+    <rect x="260" y="316" width="158" height="92" rx="3"/>
+    <rect x="434" y="316" width="158" height="92" rx="3"/>
+    <rect x="608" y="316" width="158" height="92" rx="3"/>
+    <rect x="782" y="316" width="158" height="92" rx="3"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">
+    <text x="339" y="340">Cowrie</text>
+    <text x="513" y="340">WordPress</text>
+    <text x="687" y="340">Redis</text>
+    <text x="861" y="340">Ollama</text>
+  </g>
+  <g font-size="12" fill="#566173" text-anchor="middle">
+    <text x="339" y="359">Shell simulada</text>
+    <text x="339" y="375">de Ubuntu 22.04</text>
+    <text x="339" y="394">Red hp-ssh</text>
+    <text x="513" y="359">Respuestas de una</text>
+    <text x="513" y="375">instalación real</text>
+    <text x="513" y="394">Red hp-web</text>
+    <text x="687" y="359">Redis real tras</text>
+    <text x="687" y="375">un intermediario</text>
+    <text x="687" y="394">Red hp-redis</text>
+    <text x="861" y="359">API de modelos</text>
+    <text x="861" y="375">de IA simulada</text>
+    <text x="861" y="394">Red hp-llm</text>
+  </g>
 
-  <line x1="196" y1="240" x2="196" y2="272" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-  <line x1="490" y1="240" x2="490" y2="272" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
-  <line x1="784" y1="240" x2="784" y2="272" stroke="#44505c" stroke-width="1.6" marker-end="url(#f)"/>
+  <!-- Reglas de salida -->
+  <g stroke="#e1e5ea">
+    <line x1="276" y1="531" x2="924" y2="531"/>
+    <line x1="426" y1="544" x2="426" y2="630"/>
+    <line x1="600" y1="544" x2="600" y2="630"/>
+    <line x1="774" y1="544" x2="774" y2="630"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">
+    <text x="347" y="556">Salida limitada</text>
+    <text x="513" y="556">Sin salida</text>
+    <text x="687" y="556">Sin salida</text>
+    <text x="853" y="556">Sin salida</text>
+  </g>
+  <g font-size="12" fill="#566173" text-anchor="middle">
+    <text x="347" y="576">DNS y web (80 y 443)</text>
+    <text x="347" y="593">Máx. 25 MB/descarga</text>
+    <text x="347" y="610">Máx. 30 conexiones/min</text>
+    <text x="347" y="627">Nunca a redes privadas</text>
+    <text x="513" y="576">Solo responde</text>
+    <text x="513" y="593">a quien le pregunta</text>
+    <text x="687" y="576">Un «maestro» remoto</text>
+    <text x="687" y="593">nunca se contacta</text>
+    <text x="853" y="576">No descarga modelos</text>
+    <text x="853" y="593">ni abre enlaces</text>
+  </g>
+  <text x="260" y="668" font-size="12" fill="#364152">Cowrie guarda lo que descarga el atacante con su hash; nunca lo ejecuta.</text>
 
-  <!-- Zona de contenedores -->
-  <rect x="36" y="276" width="908" height="258" rx="12" fill="#fdf6f7" stroke="#9b1d3a" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <!-- Contenedores -->
+  <rect x="260" y="748" width="680" height="124" rx="3" fill="#ffffff" stroke="#c3cad4"/>
+  <g font-size="12.5" fill="#161d2b">
+    <text x="276" y="774">Sistema de ficheros de solo lectura</text>
+    <text x="276" y="798">Sin capacidades del núcleo</text>
+    <text x="276" y="822">Sin escalada de privilegios</text>
+    <text x="616" y="774">Usuario sin privilegios</text>
+    <text x="616" y="798">Memoria y número de procesos limitados</text>
+    <text x="616" y="822">Registros en volúmenes aparte</text>
+    <text x="276" y="857" fill="#566173">Se reconstruyen desde cero con un solo comando.</text>
+  </g>
+  <line x1="276" y1="837" x2="924" y2="837" stroke="#e1e5ea"/>
 
-  <rect x="56" y="296" width="280" height="96" rx="8" fill="#ffffff" stroke="#d6a3ae"/>
-  <text x="196" y="324" font-size="15" font-weight="600" fill="#17202a" text-anchor="middle">SSH · Cowrie</text>
-  <text x="196" y="346" font-size="12" fill="#5a6672" text-anchor="middle">shell simulada de Ubuntu 22.04</text>
-  <text x="196" y="372" font-size="11.5" fill="#8a5560" text-anchor="middle">red propia · puente hp-ssh</text>
-
-  <rect x="350" y="296" width="280" height="96" rx="8" fill="#ffffff" stroke="#d6a3ae"/>
-  <text x="490" y="324" font-size="15" font-weight="600" fill="#17202a" text-anchor="middle">Web · WordPress simulado</text>
-  <text x="490" y="346" font-size="12" fill="#5a6672" text-anchor="middle">respuestas de una instalación real</text>
-  <text x="490" y="372" font-size="11.5" fill="#8a5560" text-anchor="middle">red propia · puente hp-web</text>
-
-  <rect x="644" y="296" width="280" height="96" rx="8" fill="#ffffff" stroke="#d6a3ae"/>
-  <text x="784" y="324" font-size="15" font-weight="600" fill="#17202a" text-anchor="middle">Redis · caché expuesta</text>
-  <text x="784" y="346" font-size="12" fill="#5a6672" text-anchor="middle">Redis real tras un intermediario</text>
-  <text x="784" y="372" font-size="11.5" fill="#8a5560" text-anchor="middle">red propia · puente hp-redis</text>
-
-  <!-- tráfico entre honeypots bloqueado -->
-  <line x1="338" y1="344" x2="348" y2="344" stroke="#9b1d3a" stroke-width="1.4" stroke-dasharray="3 3"/>
-  <line x1="632" y1="344" x2="642" y2="344" stroke="#9b1d3a" stroke-width="1.4" stroke-dasharray="3 3"/>
-
-  <!-- salidas -->
-  <rect x="56" y="408" width="280" height="88" rx="8" fill="#eef6ee" stroke="#4f8a4f"/>
-  <text x="196" y="430" font-size="13" font-weight="600" fill="#2f5e2f" text-anchor="middle">Salida limitada</text>
-  <text x="196" y="450" font-size="12" fill="#3f5a3f" text-anchor="middle">solo DNS y web (80 y 443)</text>
-  <text x="196" y="467" font-size="12" fill="#3f5a3f" text-anchor="middle">máx. 25 MB y 30 conexiones por minuto</text>
-  <text x="196" y="484" font-size="12" fill="#3f5a3f" text-anchor="middle">nunca hacia redes privadas</text>
-
-  <rect x="350" y="408" width="280" height="88" rx="8" fill="#fae8ec" stroke="#9b1d3a"/>
-  <text x="490" y="440" font-size="13" font-weight="600" fill="#7d172f" text-anchor="middle">Sin salida</text>
-  <text x="490" y="460" font-size="12" fill="#8a5560" text-anchor="middle">solo responde a quien le pregunta</text>
-
-  <rect x="644" y="408" width="280" height="88" rx="8" fill="#fae8ec" stroke="#9b1d3a"/>
-  <text x="784" y="440" font-size="13" font-weight="600" fill="#7d172f" text-anchor="middle">Sin salida</text>
-  <text x="784" y="460" font-size="12" fill="#8a5560" text-anchor="middle">un «maestro» remoto nunca se contacta</text>
-
-  <text x="58" y="518" font-size="12" fill="#2f5e2f">Cowrie guarda lo que descarga el atacante con su hash; nunca lo ejecuta.</text>
-
-  <!-- Endurecimiento -->
-  <rect x="36" y="552" width="908" height="96" rx="10" fill="#f4f6f8" stroke="#aeb7c0"/>
-  <text x="56" y="578" font-size="14" font-weight="600" fill="#17202a">Los tres contenedores</text>
-  <text x="56" y="602" font-size="12.5" fill="#44505c">sistema de ficheros de solo lectura · sin capacidades del núcleo · sin escalada de privilegios</text>
-  <text x="56" y="622" font-size="12.5" fill="#44505c">usuario sin privilegios · memoria y número de procesos limitados · los registros, en volúmenes aparte</text>
-  <text x="56" y="640" font-size="12.5" fill="#44505c">se reconstruyen desde cero con un solo comando</text>
+  <!-- Recorrido -->
+  <text x="600" y="106" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Atacantes de internet</text>
+  <g fill="none" stroke="#566173" stroke-width="1.4">
+    <line x1="600" y1="115" x2="600" y2="126"/>
+    <path d="M339 176 V126 H861 V176" marker-start="url(#punta)" marker-end="url(#punta)"/>
+    <line x1="513" y1="126" x2="513" y2="176" marker-end="url(#punta)"/>
+    <line x1="687" y1="126" x2="687" y2="176" marker-end="url(#punta)"/>
+    <line x1="339" y1="240" x2="339" y2="314" marker-end="url(#punta)"/>
+    <line x1="513" y1="240" x2="513" y2="314" marker-end="url(#punta)"/>
+    <line x1="687" y1="240" x2="687" y2="314" marker-end="url(#punta)"/>
+    <line x1="861" y1="240" x2="861" y2="314" marker-end="url(#punta)"/>
+    <line x1="339" y1="408" x2="339" y2="494" marker-end="url(#punta)"/>
+    <line x1="513" y1="408" x2="513" y2="452" marker-end="url(#tope)"/>
+    <line x1="687" y1="408" x2="687" y2="452" marker-end="url(#tope)"/>
+    <line x1="861" y1="408" x2="861" y2="452" marker-end="url(#tope)"/>
+  </g>
+  <g font-size="12" fill="#364152">
+    <text x="350" y="148">Puerto 22</text>
+    <text x="524" y="148">Puertos 80 y 443</text>
+    <text x="698" y="148">Puerto 6379</text>
+    <text x="872" y="148">Puerto 11434</text>
+  </g>
 </svg>
