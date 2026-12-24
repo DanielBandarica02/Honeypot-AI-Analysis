@@ -17,9 +17,11 @@
 | 4. Recepción | Colector · Wazuh | El manager aplica reglas propias con ATT&CK y archiva cada evento | [Wazuh](04-wazuh.md) |
 | 5. Normalización | Colector · Vector | Traduce cada evento al esquema común y lo guarda en el indexer | [Normalización](05-normalizacion.md) |
 | 6. Cola | Colector · n8n + PostgreSQL | Agrupa los eventos por sesión y los ordena por gravedad para el motor | [Cola](06-cola.md) |
+| 7. Análisis | Colector · n8n, con el modelo en el PC principal | Convierte cada sesión en un caso, y los casos relacionados en un informe en borrador | [Motor](07-motor.md) |
 
 El colector es un portátil con Proxmox en casa, con todo en contenedores ([colector](02-colector.md)).
-El modelo de lenguaje corre aparte, en el PC principal, porque necesita la GPU.
+El modelo de lenguaje corre aparte, en el PC principal, porque necesita la GPU. Los resultados del
+recorrido completo están en [Pruebas](08-pruebas.md).
 
 ## Garantías
 

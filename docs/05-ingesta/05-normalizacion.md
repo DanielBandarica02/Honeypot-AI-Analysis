@@ -16,7 +16,7 @@ archivo de Wazuh → solo honeypots → traducción al esquema común → índic
 | Paso | Detalle |
 |---|---|
 | Lectura | El archivo diario del manager, siguiendo su rotación |
-| Filtro | Solo los eventos de los tres honeypots; el resto del archivo se ignora |
+| Filtro | Solo los eventos de los cuatro honeypots; el resto del archivo se ignora |
 | Traducción | Desde el evento original que guarda Wazuh, no desde los campos que extrae, para conservar los tipos exactos |
 | Identificador | SHA-256 del sensor y la línea original: el mismo evento da siempre el mismo identificador |
 | Escritura | Un índice por día, con un esquema estricto: un campo no previsto se rechaza |
@@ -39,6 +39,7 @@ laboratorio, envueltos como los guarda Wazuh:
 | 1.096 líneas reales | 1.053 eventos, idénticos campo a campo a los de la referencia; el resto era ruido descartado a propósito |
 | Esquema estricto | Todos válidos |
 | Identificadores | Todos distintos |
+| 15 eventos del señuelo de IA y de vulnerabilidades recientes | Los 15, idénticos en las dos, cada uno con su identificador |
 | Casos límite | Horas en tres formatos de zona horaria, URLs dentro de comandos, credenciales en lote, réplica maliciosa de Redis |
 
 ## Cuando algo falla

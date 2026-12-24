@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="812" viewBox="0 0 1000 812" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">El motor de triaje por dentro</title>
+  <desc id="descripcion">El código prepara cada sesión de la cola. Si su huella coincide con la de un caso sin revisar, se suma a él sin usar la IA. Si no, pasa por cuatro roles del modelo local: L1, L2, L3 y SOC Lead. El código comprueba la severidad, las técnicas, los casos citados y los indicios de manipulación. El resultado es un caso pendiente de revisión y, cuando varios casos forman una campaña, un informe en borrador. Una persona aprueba, edita o descarta.</desc>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#566173"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="812" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="600" fill="#161d2b">El motor de triaje por dentro</text>
+  <text x="40" y="68" font-size="13.5" fill="#566173">El modelo analiza y propone. Lo que no puede fallar lo decide el código, antes y después.</text>
+  <rect x="40" y="96" width="920" height="94" rx="6" fill="#f5f6f8"/>
+  <text x="60" y="128" font-size="15" font-weight="600" fill="#161d2b">Entrada</text>
+  <text x="60" y="148" font-size="12.5" fill="#566173">Código, sin IA</text>
+  <rect x="260" y="114" width="316" height="58" rx="3" fill="#ffffff" stroke="#c3cad4" stroke-width="1"/>
+  <text x="418" y="137" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Sesión de la cola</text>
+  <text x="418" y="156" font-size="12" fill="#566173" text-anchor="middle">Ya cerrada y con su severidad fijada</text>
+  <rect x="624" y="114" width="316" height="58" rx="3" fill="#ffffff" stroke="#c3cad4" stroke-width="1"/>
+  <text x="782" y="137" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Preparación</text>
+  <text x="782" y="156" font-size="12" fill="#566173" text-anchor="middle">Indicadores, técnicas iniciales y huella</text>
+  <path d="M576 143 H622" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <rect x="40" y="222" width="920" height="254" rx="6" fill="#f5f6f8"/>
+  <text x="60" y="254" font-size="15" font-weight="600" fill="#161d2b">Análisis</text>
+  <text x="60" y="274" font-size="12.5" fill="#566173">Modelo local,</text>
+  <text x="60" y="290" font-size="12.5" fill="#566173">sin herramientas</text>
+  <rect x="260" y="240" width="280" height="58" rx="3" fill="#ffffff" stroke="#c3cad4" stroke-width="1"/>
+  <text x="400" y="263" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Se suma a ese caso</text>
+  <text x="400" y="282" font-size="12" fill="#566173" text-anchor="middle">Sin llamar al modelo</text>
+  <rect x="624" y="240" width="316" height="58" rx="3" fill="#ffffff" stroke="#c3cad4" stroke-width="1"/>
+  <text x="782" y="263" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">¿Misma huella que un caso sin revisar?</text>
+  <text x="782" y="282" font-size="12" fill="#566173" text-anchor="middle">Es decir, la misma receta de órdenes</text>
+  <path d="M782 172 V238" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M624 269 H542" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <text x="583" y="261" font-size="12" fill="#364152" text-anchor="middle">Sí</text>
+  <path d="M782 298 V326 H336 V350" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <text x="792" y="318" font-size="12" fill="#364152" text-anchor="start">No</text>
+  <rect x="260" y="352" width="152" height="72" rx="3" fill="#ffffff" stroke="#17325c" stroke-width="1.25"/>
+  <text x="336" y="375" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">L1</text>
+  <text x="336" y="394" font-size="12" fill="#566173" text-anchor="middle">Triaje: vistazo</text>
+  <text x="336" y="410" font-size="12" fill="#566173" text-anchor="middle">rápido a la sesión</text>
+  <rect x="436" y="352" width="152" height="72" rx="3" fill="#ffffff" stroke="#17325c" stroke-width="1.25"/>
+  <text x="512" y="375" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">L2</text>
+  <text x="512" y="394" font-size="12" fill="#566173" text-anchor="middle">Investigación: técnica</text>
+  <text x="512" y="410" font-size="12" fill="#566173" text-anchor="middle">y objetivo</text>
+  <rect x="612" y="352" width="152" height="72" rx="3" fill="#ffffff" stroke="#17325c" stroke-width="1.25"/>
+  <text x="688" y="375" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">L3</text>
+  <text x="688" y="394" font-size="12" fill="#566173" text-anchor="middle">Correlación: historial</text>
+  <text x="688" y="410" font-size="12" fill="#566173" text-anchor="middle">y casos parecidos</text>
+  <rect x="788" y="352" width="152" height="72" rx="3" fill="#ffffff" stroke="#17325c" stroke-width="1.25"/>
+  <text x="864" y="375" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">SOC Lead</text>
+  <text x="864" y="394" font-size="12" fill="#566173" text-anchor="middle">Veredicto propuesto</text>
+  <text x="864" y="410" font-size="12" fill="#566173" text-anchor="middle">con todo lo anterior</text>
+  <path d="M412 388 H434" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M588 388 H610" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M764 388 H786" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <text x="260" y="456" font-size="12" fill="#364152" text-anchor="start">L1 solo puede cerrar una sesión de severidad media, y con condiciones. Las graves siempre siguen.</text>
+  <rect x="40" y="516" width="920" height="108" rx="6" fill="#f5f6f8"/>
+  <text x="60" y="548" font-size="15" font-weight="600" fill="#161d2b">Comprobaciones</text>
+  <text x="60" y="568" font-size="12.5" fill="#566173">Código, después</text>
+  <text x="60" y="584" font-size="12.5" fill="#566173">de cada respuesta</text>
+  <path d="M864 424 V532" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <rect x="260" y="534" width="680" height="72" rx="3" fill="#ffffff" stroke="#c3cad4" stroke-width="1"/>
+  <line x1="430" y1="546" x2="430" y2="594" stroke="#e1e5ea" stroke-width="1"/>
+  <line x1="600" y1="546" x2="600" y2="594" stroke="#e1e5ea" stroke-width="1"/>
+  <line x1="770" y1="546" x2="770" y2="594" stroke="#e1e5ea" stroke-width="1"/>
+  <text x="345" y="557" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Severidad</text>
+  <text x="345" y="576" font-size="12" fill="#566173" text-anchor="middle">Nunca baja de la que</text>
+  <text x="345" y="592" font-size="12" fill="#566173" text-anchor="middle">fijan las reglas</text>
+  <text x="515" y="557" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Técnicas</text>
+  <text x="515" y="576" font-size="12" fill="#566173" text-anchor="middle">Solo las que existen</text>
+  <text x="515" y="592" font-size="12" fill="#566173" text-anchor="middle">en ATT&amp;CK</text>
+  <text x="685" y="557" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Casos citados</text>
+  <text x="685" y="576" font-size="12" fill="#566173" text-anchor="middle">Solo los que se le</text>
+  <text x="685" y="592" font-size="12" fill="#566173" text-anchor="middle">enseñaron al modelo</text>
+  <text x="855" y="557" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Manipulación</text>
+  <text x="855" y="576" font-size="12" fill="#566173" text-anchor="middle">Si hay indicios,</text>
+  <text x="855" y="592" font-size="12" fill="#566173" text-anchor="middle">el caso lo avisa</text>
+  <rect x="40" y="656" width="920" height="116" rx="6" fill="#f5f6f8"/>
+  <text x="60" y="688" font-size="15" font-weight="600" fill="#161d2b">Salida</text>
+  <text x="60" y="708" font-size="12.5" fill="#566173">Nada se publica solo</text>
+  <rect x="260" y="674" width="208" height="66" rx="3" fill="#ffffff" stroke="#c3cad4" stroke-width="1"/>
+  <text x="364" y="697" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Caso</text>
+  <text x="364" y="716" font-size="12" fill="#566173" text-anchor="middle">Pendiente de revisión</text>
+  <rect x="496" y="674" width="208" height="66" rx="3" fill="#ffffff" stroke="#c3cad4" stroke-width="1"/>
+  <text x="600" y="697" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Informe en borrador</text>
+  <text x="600" y="716" font-size="12" fill="#566173" text-anchor="middle">Une los casos de una campaña</text>
+  <rect x="732" y="674" width="208" height="66" rx="3" fill="#ffffff" stroke="#17325c" stroke-width="1.25"/>
+  <text x="836" y="697" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">Una persona</text>
+  <text x="836" y="716" font-size="12" fill="#566173" text-anchor="middle">Aprueba, edita o descarta</text>
+  <path d="M364 606 V672" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M468 707 H494" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M704 707 H730" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M364 740 V757 H836 V742" fill="none" stroke="#566173" stroke-width="1.4" marker-end="url(#punta)"/>
+</svg>

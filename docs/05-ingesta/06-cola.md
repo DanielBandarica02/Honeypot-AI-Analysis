@@ -12,6 +12,7 @@
 | La unidad es la sesión | Un atacante se entiende por lo que hizo de principio a fin, no evento a evento. La web no tiene sesión: se agrupa por IP y hora |
 | Solo sesiones cerradas | Se espera a la desconexión o a 10 minutos de silencio, para no analizar media sesión |
 | La severidad la calcula el código | Con reglas fijas, antes de que intervenga la IA; el modelo no puede bajarla después |
+| Un ataque a una vulnerabilidad reciente reconocida no se queda en severidad baja | El honeypot ya sabe qué se intentaba explotar: siempre merece un análisis |
 | Lo de severidad baja no pasa por la IA | Se agrupa por IP y día y se cierra en bloque: el modelo se reserva para lo que aporta |
 | Lectura con solape | Cada lectura repasa también las dos horas anteriores, para no perder eventos que llegaron tarde; encolar dos veces lo mismo no lo duplica |
 
@@ -52,5 +53,5 @@ los flujos.
 | Historial de ejecuciones de 7 días | Que los datos de los atacantes se acumulen donde no hace falta |
 | Verificación TLS contra la autoridad de Wazuh | Hablar con un indexer que no es el nuestro |
 
-El análisis que hace el motor con lo que sale de la cola se describe en su propia sección; su
-código no se publica ([por qué](../03-decisiones/06-motor-privado.md)).
+El análisis que hace el motor con lo que sale de la cola se describe en
+[El motor de triaje](07-motor.md); su código no se publica ([por qué](../03-decisiones/06-motor-privado.md)).
