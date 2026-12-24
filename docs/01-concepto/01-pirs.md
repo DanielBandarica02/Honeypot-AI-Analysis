@@ -121,7 +121,3 @@ cómputo, sacar información o comprometerlo?
 **Sensor:** señuelo de API de IA, Cowrie
 **Producto:** análisis del abuso de servidores de IA y reglas de detección sobre los registros de su
 API
-
-> Este requisito se añadió al incorporar el cuarto señuelo, antes de exponerlo a internet. Se
-> diferencia del PIR-5 en el objetivo del atacante: allí es el agente que analiza los registros; aquí,
-> el servidor de modelos.
