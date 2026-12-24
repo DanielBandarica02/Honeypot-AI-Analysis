@@ -7,7 +7,8 @@ incluido el comportamiento del malware en ejecución, pero entrega una máquina 
 
 ## Qué se decidió
 
-Desplegar honeypots de interacción media: Cowrie, un honeypot web propio y uno de Redis.
+Desplegar honeypots de interacción media: Cowrie, un honeypot web propio, uno de Redis y una
+imitación de la API de un modelo de IA.
 Los comandos se registran y las cargas se descargan y almacenan con su hash, pero ninguna llega a
 ejecutarse.
 

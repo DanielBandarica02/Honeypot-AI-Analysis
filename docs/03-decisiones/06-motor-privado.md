@@ -19,9 +19,10 @@ Documentar el motor y el panel por lo que hacen, no por cómo están hechos.
 | Sus resultados: informes, reglas, métricas y capturas del panel | La configuración |
 
 Los principios están en [El modelo analiza, no actúa](03-ia-recomienda.md) y en [Las reglas
-críticas viven en el código](04-guardarrailes.md). El panel está documentado en
-[06-panel](../06-panel/01-panel.md). Lo que demuestra que el motor funciona son sus resultados
-publicados.
+críticas viven en el código](04-guardarrailes.md). Lo que hace el motor está en
+[05-ingesta](../05-ingesta/07-motor.md), con sus [resultados medidos](../05-ingesta/08-pruebas.md), y
+el panel en [06-panel](../06-panel/01-panel.md). Lo que demuestra que el motor funciona son esos
+resultados.
 
 ## Qué se descartó
 
