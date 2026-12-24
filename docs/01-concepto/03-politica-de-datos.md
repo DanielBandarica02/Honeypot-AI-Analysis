@@ -11,14 +11,22 @@ reales de terceros.
 | Aspecto | Decisión |
 |---|---|
 | Base legal | Interés legítimo en la investigación de seguridad |
-| Retención de registros en crudo | 90 días |
-| Retención de datos agregados | Indefinida |
+| Registros en crudo | 30 días en el colector |
+| Alertas de Wazuh | 90 días |
+| Eventos normalizados, con la dirección IP de origen | 365 días |
+| Casos, indicadores e informes | Sin borrado automático: son el resultado del análisis |
+| Datos agregados, sin direcciones IP | Indefinida |
 | Muestras capturadas | Solo en el servidor de sensores, cifradas; nunca sincronizadas a la red doméstica |
 | Credenciales observadas | Se analizan de forma agregada; nunca se publican pares completos asociados a un servicio real |
 | Consultas a servicios externos | Solo direcciones y hashes; las muestras nunca se suben a servicios de análisis |
 | Análisis con IA | Modelo local: ningún registro se envía a una API externa |
 | Panel | Accesible solo desde la red doméstica |
 | Alertas en tiempo real | Canal privado, con los datos mínimos; nunca direcciones completas de terceros |
+
+Los eventos se guardan un año porque las preguntas del proyecto lo necesitan: saber si una campaña
+vuelve, o cuánto tarda en llegar un exploit desde que se publica el fallo, exige comparar meses. Las
+alertas y los eventos los borra el indexer por su cuenta
+([retención en la ingesta](../05-ingesta/05-normalizacion.md#permisos-y-retención)).
 
 ## Publicación
 

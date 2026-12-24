@@ -100,3 +100,28 @@ dirigidas a sistemas de IA que procesen esos registros?
 
 > Este requisito solo puede responderse con datos propios. Una respuesta negativa también es un
 > resultado válido y se publicará como tal.
+
+---
+
+## PIR-6 — Abuso de servidores de IA expuestos
+
+**Pregunta:** ¿Qué busca quien encuentra un servidor de modelos de IA abierto a internet: usar su
+cómputo, sacar información o comprometerlo?
+
+**Qué necesito observar**
+
+- Tiempo desde la exposición hasta la primera petición, y hasta el primer prompt
+- Cada petición completa: ruta, modelo pedido, parámetros y cabeceras, para reconocer la herramienta
+- El prompt y las instrucciones de sistema que lo acompañan, para clasificar para qué se quiere usar
+  un modelo ajeno
+- Intentos de explotar la descarga de modelos, con la dirección a la que apuntan
+- Modelos creados, copiados o borrados, y ficheros subidos
+- Si el servidor se encuentra desde internet o desde dentro, tras entrar por SSH
+
+**Sensor:** señuelo de API de IA, Cowrie
+**Producto:** análisis del abuso de servidores de IA y reglas de detección sobre los registros de su
+API
+
+> Este requisito se añadió al incorporar el cuarto señuelo, antes de exponerlo a internet. Se
+> diferencia del PIR-5 en el objetivo del atacante: allí es el agente que analiza los registros; aquí,
+> el servidor de modelos.
