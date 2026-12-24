@@ -7,6 +7,8 @@
 
 ![Monitor de la IA](../../screenshots/06-panel/monitor-ia.png)
 
+*Captura con datos de ejemplo: el motor todavía no publica esta telemetría.*
+
 ## Qué se ve
 
 | Bloque | Qué muestra | Para qué sirve |

@@ -24,6 +24,8 @@ a la vista la decisión, las técnicas ATT&CK con su nombre y las direcciones IP
 
 ![Análisis de un caso con las pruebas citadas por cada rol](../../screenshots/06-panel/caso.png)
 
+*Captura con datos de ejemplo: el motor todavía no escribe las pruebas citadas ni la prioridad.*
+
 | Rol | Qué aporta |
 |---|---|
 | L1 · triaje | Qué ha pasado, en una frase |

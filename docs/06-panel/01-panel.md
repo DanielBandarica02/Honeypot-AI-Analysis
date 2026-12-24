@@ -20,7 +20,7 @@ reservadas para documentación y dominios que no existen.*
 | Honeypots · SSH | Cada acceso con usuario, contraseña, comandos y descargas; ficheros descargados con su hash | PIR-1: qué hacen los bots tras entrar |
 | Honeypots · Web | Lo que intentan contra WordPress, agrupado por patrón detectado; credenciales probadas | PIR-2: explotación web · PIR-3: credenciales |
 | Honeypots · Redis | Cadenas de ataque paso a paso: cambio de directorio, volcado, réplica remota | PIR-4: campañas de minería |
-| Honeypots · IA | El señuelo de API de IA: modelos pedidos, rutas, intención de cada prompt y prompts más enviados | Abuso de servidores de IA expuestos |
+| Honeypots · IA | El señuelo de API de IA: modelos pedidos, rutas, intención de cada prompt y prompts más enviados | PIR-6: abuso de servidores de IA expuestos |
 | Casos | Lista con búsqueda y filtros. Cada caso reúne el análisis de cada rol, sus pruebas, la cronología de la sesión y el historial sellado | Supervisión del triaje ([revisión humana](03-revision-humana.md)) |
 | Indicadores | IPs, URLs, hashes e IP:puerto con reputación externa, filtros y exportación | Indicadores listos para bloquear o compartir |
 | Informes | Borradores, revisión, aprobación y publicación, con la actividad observada en sus casos | El producto final |
@@ -35,6 +35,14 @@ El rojo, el ámbar y el verde se reservan para los estados y siempre van acompa�
 modo que la información no depende de distinguir el color.
 
 ![Cadenas de ataque contra Redis](../../screenshots/06-panel/honeypots-redis.png)
+
+## Qué funciona ya con datos reales
+
+El panel está completo y las capturas lo enseñan entero. Conectado a los honeypots, ya muestra los
+eventos de los cuatro señuelos, los casos, los indicadores y los informes. Cuatro partes todavía no
+reciben datos del motor: las pruebas citadas y la prioridad de cada caso, el estado del motor, el
+[monitor IA](05-monitor-ia.md) y la reputación de los indicadores. Mientras no llegan, el panel las
+muestra sin datos.
 
 ## El señuelo de IA
 
