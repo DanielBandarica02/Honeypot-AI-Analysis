@@ -1,9 +1,9 @@
 # Honeypot AI Analysis — De honeypots expuestos a inteligencia de amenazas
 
-> Honeypots expuestos a internet que simulan el servidor de una pequeña agencia de marketing.
-> Capturan lo que hacen los atacantes reales; un motor de triaje con un modelo de lenguaje local
-> actúa como un SOC y analiza cada caso, y el resultado se publica como informes de inteligencia y
-> reglas de detección. Todo con una persona supervisando el proceso.
+Honeypots expuestos a internet que simulan el servidor de una pequeña agencia de marketing.
+Capturan lo que hacen los atacantes reales; un motor de triaje con un modelo de lenguaje local
+actúa como un SOC y analiza cada caso, y el resultado se publica como informes de inteligencia y
+reglas de detección. Todo con una persona supervisando el proceso.
 
 ## Objetivo
 
@@ -25,9 +25,9 @@ atacante, el propio agente de IA se trata como superficie de ataque.
 
 ## Cómo funciona
 
-1. **Capturar.** Tres honeypots simulan los servicios de la agencia: SSH, su web WordPress y una
-   caché Redis. Registran credenciales, comandos, exploits y cargas, y un honeywall impide que se
-   usen contra terceros.
+1. **Capturar.** Cuatro honeypots simulan los servicios de la agencia: SSH, su web WordPress, una
+   caché Redis y la API de un modelo de IA. Registran credenciales, comandos, exploits, cargas y
+   prompts, y un honeywall impide que se usen contra terceros.
 2. **Recolectar.** Los eventos viajan a casa por un túnel que se inicia desde dentro. Wazuh los
    recibe, Vector los normaliza y n8n los lleva al motor de triaje.
 3. **Analizar.** El motor clasifica, investiga y contrasta hipótesis con guardarraíles
@@ -45,7 +45,7 @@ atacante, el propio agente de IA se trata como superficie de ataque.
 
 | Capa | Herramientas |
 |---|---|
-| Honeypots | Cowrie · honeypot web propio · Redis tras un filtro propio |
+| Honeypots | Cowrie · honeypot web propio · Redis tras un filtro propio · imitación propia de la API de Ollama |
 | Cebos | Honeytokens propios · Canarytokens |
 | Contención | nftables sobre `DOCKER-USER` · Docker endurecido |
 | Transporte | WireGuard · agente de Wazuh |
@@ -64,7 +64,7 @@ reglas los gobiernan, no su código.
 ## Capacidades demostradas
 
 - **Inteligencia de amenazas** — requisitos de inteligencia antes de recolectar, agrupación de campañas por comportamiento, indicadores con ciclo de vida
-- **Ingeniería de engaño** — señuelos coherentes entre servicios, realismo medido con pruebas automáticas y adversarias, cebos que cruzan servicios
+- **Ingeniería de engaño** — señuelos coherentes entre servicios, realismo medido con más de 200 comprobaciones automáticas y pruebas adversarias, cebos que cruzan servicios
 - **IA aplicada al SOC** — triaje por roles sobre un modelo local, guardarraíles deterministas, human on the loop
 - **Seguridad de sistemas con IA** — un agente cuya entrada escribe el adversario, endurecido frente a inyección y sometido a pruebas adversarias
 - **Contención** — control de salida por servicio, contenedores sin privilegios, modelo de amenazas que asume el compromiso
