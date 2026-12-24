@@ -39,7 +39,12 @@ responde a PIR-4.
 
 - **Deja pasar** las órdenes de lectura y escritura de datos: el atacante ve una caché viva.
 - **Intercepta** las órdenes que tocan el sistema: cambiar la configuración, guardar en disco,
-  replicar de otro servidor, cargar módulos, ejecutar scripts o apagar el servicio.
+  replicar de otro servidor, cargar módulos o apagar el servicio.
+- **Intercepta también los datos manipulados.** Las vulnerabilidades más recientes de Redis no
+  necesitan una orden rara: basta con restaurar un valor o consultar un contador preparado para
+  corromper la memoria. El filtro los reconoce y no llegan al Redis real.
+- **Distingue los scripts.** Un script Lua inofensivo lo resuelve el Redis real; uno que intenta
+  salir de su entorno se queda en el filtro.
 - **Responde como lo haría Redis en ese servidor.** Si el directorio pedido está protegido o no
   existe, contesta con el mismo error que daría un Redis de Ubuntu. Si el destino sería válido,
   contesta que todo ha ido bien, pero no escribe nada.
@@ -56,3 +61,4 @@ responde a PIR-4.
 | URLs, líneas de cron y claves SSH dentro de los valores | Indicadores de infraestructura de descarga y de acceso |
 | El servidor al que intenta replicarse | La infraestructura de mando de la campaña |
 | Los scripts Lua que intenta ejecutar | Variantes de explotación del motor de scripts |
+| La vulnerabilidad que se intentaba explotar, si se reconoce | Separar al minero de siempre de quien prueba algo nuevo |

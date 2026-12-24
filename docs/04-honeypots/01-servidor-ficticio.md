@@ -1,7 +1,7 @@
 # El servidor ficticio
 
 > **En resumen.** Un señuelo no se delata por lo que le falta, sino por lo que no encaja. Por eso
-> los tres honeypots se generan desde un único perfil de empresa: el mismo día de arranque, los
+> los cuatro honeypots se generan desde un único perfil de empresa: el mismo día de arranque, los
 > mismos usuarios, la misma web por HTTP y en el disco. Así, lo que el atacante descubre en un
 > servicio confirma lo que vio en otro.
 
@@ -12,7 +12,7 @@
 Una agencia de marketing y desarrollo web de Barcelona, con ocho personas, que aloja las webs de
 sus clientes en su propio servidor ([por qué este perfil](../03-decisiones/02-perfil-unico.md)).
 Ese servidor tiene justo lo que una agencia así dejaría expuesto por descuido: la web, el acceso
-de administración y la caché.
+de administración, la caché y un modelo de IA que alguien instaló para probar un asistente.
 
 La web es la cara visible y la que más visitas humanas recibirá, así que tenía que parecer de una
 empresa de verdad.
@@ -23,7 +23,7 @@ empresa de verdad.
 
 ![Una entrada del blog](../../screenshots/04-honeypots/web-entrada.png)
 
-## Una sola historia en tres servicios
+## Una sola historia en cuatro servicios
 
 Lo que un atacante puede comprobar cruzando servicios, y que por tanto tiene que cuadrar:
 
@@ -35,17 +35,37 @@ Lo que un atacante puede comprobar cruzando servicios, y que por tanto tiene que
 | Quién escribe en el blog | La API pública de WordPress | Los usuarios del sistema y la caché de Redis |
 | La contraseña de la base de datos | `wp-config.php`, leído por SSH | Sirve para entrar por SSH: un cebo que cruza servicios |
 | Que la web usa Redis como caché | El plugin instalado y la configuración | Las claves de caché que hay dentro de Redis |
+| Qué modelos de IA hay | La lista que devuelve su API | Las carpetas de modelos, desde la sesión SSH |
+| Cuánta memoria queda libre | `free` en la sesión SSH | Baja cuando la API tiene un modelo cargado |
 
-Ese último cebo es deliberado. Un atacante que lee la configuración de WordPress y prueba esa
+El cebo de la contraseña es deliberado. Un atacante que lee la configuración de WordPress y prueba esa
 contraseña en el SSH revela exactamente el comportamiento que interesa estudiar: la reutilización
 de credenciales robadas (PIR-3).
+
+## Vulnerable, pero por una razón
+
+Un servidor con fallos de hace diez años no es creíble: ya lo habría comprometido otro. El señuelo
+está como lo tendría una agencia real a finales de 2026, casi al día, pero con las últimas
+actualizaciones sin aplicar. Las vulnerabilidades que aparenta se publicaron o se corrigieron en
+noviembre y diciembre de 2026.
+
+| Servicio | Por qué sería vulnerable en la vida real |
+|---|---|
+| Web | La corrección de un plugin salió días después de la última vez que alguien entró a actualizar |
+| Redis | La corrección para esa versión de Ubuntu solo llega a quien tiene soporte ampliado |
+| API de IA | Se instaló para una prueba, funcionó y nadie volvió a tocarla |
+| SSH | El sistema está parcheado; lo débil es la contraseña |
+
+Ningún intento llega a tener efecto: el señuelo lo reconoce, lo registra con la vulnerabilidad que se
+buscaba y responde lo que se vería en un servidor real. Qué vulnerabilidades se anuncian exactamente
+no se publica, por la misma razón que [no se publica el perfil](../03-decisiones/02-perfil-unico.md).
 
 ## Cómo se genera
 
 Todo sale de un **fichero de perfil privado**: la empresa, el sistema, las versiones, las personas,
 las credenciales y los cebos. Unos scripts derivan de él el sistema de ficheros que ve el atacante
 en Cowrie, los ficheros de configuración, la caché de Redis y las pruebas de realismo. Cambiar un
-dato en el perfil y regenerar deja los tres señuelos de acuerdo.
+dato en el perfil y regenerar deja los cuatro señuelos de acuerdo.
 
 Dos fuentes reales completan el perfil:
 

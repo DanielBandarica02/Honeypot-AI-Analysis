@@ -25,13 +25,15 @@ Cowrie es público, y quien busca señuelos conoce sus valores de fábrica. Lo q
 |---|---|
 | Usuario `phil`, máquina `svr04`, sistema Debian antiguo, procesos de ejemplo | Usuarios, procesos, núcleo y ficheros de un Ubuntu 22.04, generados desde el perfil y los paquetes reales |
 | Acepta cualquier contraseña, o una lista fija | Política propia: credencial válida **y** un número de intentos previo, distinto por IP ([decisión](../03-decisiones/05-politica-de-acceso.md)) |
-| Ofrece algoritmos de cifrado que el OpenSSH de Ubuntu 22.04 no tiene | Ofrece los mismos que esa versión, en el mismo orden, salvo los que Cowrie no implementa |
+| Ofrece algoritmos de cifrado que el OpenSSH de Ubuntu 22.04 no tiene | Ofrece exactamente la misma lista que esa versión, en el mismo orden |
 | Al ejecutar un comando remoto, cerraba la conexión antes de responder: muchos bots fallaban | El comando arranca después de la respuesta, como en un servidor real |
 | `cat` de muchos ficheros devolvía vacío aunque el listado dijera que tenían contenido | Los ficheros de configuración y el código de la web tienen su contenido real |
 | `ls` con fechas en formato ISO y en hora UTC | Formato y zona horaria de un Ubuntu en España |
 | `>>` vaciaba el fichero en vez de añadir, justo al plantar una clave SSH | Añade al final, como en bash |
 | Existían `ifconfig`, `netstat` y `python`, que un Ubuntu Server 22.04 no trae | No existen; `ip`, `ss` y `python3` sí, con salidas coherentes |
 | `ps`, `uptime`, `w` y `date` se contradecían entre sí | Todos parten del mismo arranque y de la misma hora local |
+| Fallaban las tuberías, los bucles y otras construcciones de un script normal | Un intérprete propio que sigue el comportamiento de bash, sin ejecutar nada en el sistema |
+| Desde la shell no respondía ningún otro servicio del servidor | La web, Redis y la API de IA contestan también desde dentro, por una red interna sin salida |
 
 ## Qué se registra
 
@@ -42,7 +44,7 @@ Cowrie es público, y quien busca señuelos conoce sus valores de fábrica. Lo q
 | Cada comando, tal cual se escribió | Reconstruir los primeros minutos tras el acceso (PIR-1) |
 | Cada descarga, con su URL y su hash | Identificar cargas y la infraestructura que las sirve, sin ejecutarlas |
 | La sesión completa, grabada | Revisarla después como si se viera la pantalla del atacante |
-| El uso de la contraseña cebo de la web | Reutilización de una credencial robada entre servicios |
+| El uso de la contraseña cebo de la web, identificado como tal en el registro | Reutilización de una credencial robada entre servicios |
 
 ## Qué no puede hacer el atacante
 

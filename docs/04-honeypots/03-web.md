@@ -28,6 +28,9 @@ ser vulnerable.
    de error, mismos listados de directorio y la misma redirección al dominio cuando se entra por IP.
    Lo que no se grabó responde con la página 404 de WordPress, como haría el sitio real.
 
+La versión de cada plugin también está elegida: la que tendría una web que se actualizó por última
+vez unas semanas antes ([por qué](01-servidor-ficticio.md#vulnerable-pero-por-una-razón)).
+
 El resultado: las herramientas que identifican servidores web lo reconocen como Apache sobre
 Ubuntu con WordPress. Es lo que se quería.
 
@@ -47,6 +50,7 @@ IPs están tapadas.*
 | Uso de una contraseña cebo | Alguien ha leído la configuración por otra vía y la reutiliza |
 | Huella del cliente HTTP (JA4H) | Agrupar herramientas aunque cambien de IP o de navegador falso |
 | Etiquetas automáticas | Inicio de sesión, XML-RPC, pingback, peticiones en lote, formulario y candidatos a explotación conocida |
+| La vulnerabilidad que se intentaba explotar, si se reconoce | Saber cuánto tarda en llegar un exploit desde que se publica el fallo (PIR-2) |
 
 ## Qué no hace
 

@@ -13,9 +13,30 @@
 | SSH | Solo DNS y web, con un máximo de 25 MB por descarga y de 30 conexiones por minuto, y nunca hacia redes privadas | Hay que dejar que el atacante descargue su carga para poder capturarla |
 | Web | Ninguna | Solo responde a quien le pregunta |
 | Redis | Ninguna | Un ataque de réplica necesita conectar con el servidor del atacante; aquí nunca ocurre |
+| API de IA | Ninguna | Pedirle que descargue un modelo es una forma de hacer que se conecte donde quiera el atacante |
 
 Cada honeypot sale por su propia red, con un nombre fijo, para que el honeywall le aplique su regla.
-Entre ellos no hay tráfico: un honeypot comprometido no alcanza a los otros dos.
+
+Los cuatro comparten además una red interna que no tiene salida. Es necesaria para que el engaño se
+sostenga: en un servidor real, quien entra por SSH puede consultar la web, la caché o el modelo de IA
+desde dentro. Lo que llega por esa red queda marcado como actividad interna.
+
+## Comprobado desde dentro
+
+Las reglas no se dan por buenas al escribirlas. Con el honeywall en modo exposición se intentó
+conectar desde dentro de cada contenedor:
+
+| Destino | SSH | Web | Redis | API de IA |
+|---|---|---|---|---|
+| Internet, por HTTPS | Llega, previsto | Bloqueado | Bloqueado | Bloqueado |
+| Colector, a través del túnel | Bloqueado | Bloqueado | Bloqueado | Bloqueado |
+| Red de casa: indexer, n8n y modelo | Bloqueado | Bloqueado | Bloqueado | Bloqueado |
+| Administración del propio servidor | Bloqueado | Bloqueado | Bloqueado | Bloqueado |
+| Los otros honeypots, por la red interna | Llega, previsto | Llega, previsto | Llega, previsto | Llega, previsto |
+
+La cuarta fila salió mal la primera vez: los cuatro alcanzaban el acceso de administración de su
+propio servidor. Las reglas controlaban lo que salía hacia fuera, y ese destino no salía. Se corrigió
+con una regla más, probada antes en una réplica.
 
 ## Dos modos de funcionamiento
 
