@@ -29,7 +29,7 @@ servicios dispares que es en sí misma una huella identificable de señuelo.
 ## Qué implica
 
 A favor: coste bajo, riesgo acotado, mantenimiento asumible y suficiente para los requisitos PIR-1
-a PIR-4.
+a PIR-4 y PIR-6.
 
 En contra: no se observa el comportamiento del malware en ejecución, ni su comunicación con
 infraestructura de mando, ni la propagación. Un operador humano atento puede identificar el
