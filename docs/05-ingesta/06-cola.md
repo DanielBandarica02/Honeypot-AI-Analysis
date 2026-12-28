@@ -13,6 +13,7 @@
 | Solo sesiones cerradas | Se espera a la desconexión o a 10 minutos de silencio, para no analizar media sesión |
 | La severidad la calcula el código | Con reglas fijas, antes de que intervenga la IA; el modelo no puede bajarla después |
 | Un ataque a una vulnerabilidad reciente reconocida no se queda en severidad baja | El honeypot ya sabe qué se intentaba explotar: siempre merece un análisis |
+| Un prompt que intenta manipular a una IA tampoco se queda en baja | Se busca al encolar, con el mismo detector que usa el análisis. Si el prompt es demasiado largo para leerlo ahí, sube igualmente y lo revisa el motor |
 | Lo de severidad baja no pasa por la IA | Se agrupa por IP y día y se cierra en bloque: el modelo se reserva para lo que aporta |
 | Lo cerrado se reabre si pasa algo nuevo | En la web, una IP puede volver dentro de la misma hora. Si llegan eventos relevantes o sube la severidad, se analiza otra vez y abre su propio caso |
 | Lectura con solape | Cada lectura repasa también las dos horas anteriores, para no perder eventos que llegaron tarde; encolar dos veces lo mismo no lo duplica. |

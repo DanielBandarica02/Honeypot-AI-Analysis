@@ -5,8 +5,8 @@
 > que nadie interviniera, y dos casos relacionados dieron lugar a un informe y a una regla en
 > borrador. Las pruebas también sacaron siete fallos, que se corrigieron.
 
-Todas las cifras son del 24 de diciembre de 2026 y están en hora UTC; las capturas muestran la hora
-local, una más. **Todo el tráfico es propio: ninguna cifra corresponde a atacantes reales.**
+Salvo donde se indica otra fecha, las cifras son del 24 de diciembre de 2026. Las horas son UTC; las
+capturas muestran la hora local, una más. **Todo el tráfico es propio: ninguna cifra corresponde a atacantes reales.**
 
 ## El primer caso, paso a paso
 
@@ -60,8 +60,8 @@ Eventos recibidos ese día hasta las 21:54, con las pruebas anteriores incluidas
 
 ## El motor
 
-El modelo es Qwen3.5 9B, cuantizado a 4 bits (Q4_K_M), sobre llama.cpp en el PC principal. Hasta las
-21:55 salieron 28 elementos de la cola:
+El modelo de esta prueba fue uno de 9.000 millones de parámetros, cuantizado a 4 bits, servido en el PC
+principal. Hasta las 21:55 salieron 28 elementos de la cola:
 
 | Cómo se resolvió | Elementos | Casos nuevos |
 |---|---|---|
@@ -93,6 +93,77 @@ estima el tamaño antes de enviar, y lo real se quedó siempre entre el 77 % y e
 la estimación es prudente, como debe ser. Las 75 respuestas llegaron terminadas y con el formato
 correcto, y no quedó ningún elemento atascado en la cola.
 
+## Calidad de los análisis
+
+Las cifras anteriores dicen que los análisis llegan completos y a tiempo, no que acierten. Para saberlo
+se revisaron a mano los 36 casos acumulados y sus 3 informes, comparando cada afirmación con los eventos
+que la sostienen. Fecha de la revisión: 28 de diciembre de 2026.
+
+| Resultado | Casos |
+|---|---|
+| Sin ningún error | 8 |
+| Algún dato equivocado, pero la conclusión se sostiene | 21 |
+| Conclusión equivocada | 7 |
+
+Los errores se repetían, y casi todos salían del mismo sitio: el modelo recibía los datos, pero no
+siempre los recibía claros.
+
+| Qué fallaba | Por qué | Corrección |
+|---|---|---|
+| Ficheros creados en la sesión contados como descargas de internet | El sensor anota al cerrar los ficheros que se tocaron, con el mismo formato que una descarga | Se separan los dos casos, y la petición dice cuántos ficheros se tocaron y que no son descargas |
+| Descargas desde el propio servidor tomadas por tráfico de fuera | No se miraba el destino de la orden | Una descarga contra la propia máquina ya no cuenta como tráfico de entrada |
+| Leer el fichero de contraseñas tomado por la creación de una cuenta | El patrón reconocía el nombre del fichero, no la orden | La técnica exige ahora una orden que cree cuentas de verdad |
+| La vulnerabilidad que el sensor reconoce no se citaba | Llegaba escondida dentro del motivo de la severidad | Va en una línea propia, con el aviso de citarla |
+| La contraseña cebo no se mencionaba | Llegaba como una credencial más | Línea propia: de dónde salió y por qué importa |
+| Técnicas de ATT&CK que el motor sabe reconocer, añadidas sin que su regla hubiera saltado | Nada comprobaba esa contradicción | Si el motor tiene regla para una técnica y no ha saltado, no se acepta |
+| Sesiones con cientos de ficheros tocados llenaban la petición | Cada fichero entraba como un indicador | Se pliegan en una línea y bajan de prioridad |
+
+## El modelo
+
+El modelo se cambió después de esa revisión. La duda era si los errores venían del modelo o de lo que se
+le daba, así que se volvieron a analizar los 36 casos con dos modelos, con el mismo código y los mismos
+criterios, fijados antes de ver el resultado. El segundo es mayor —35.000 millones de parámetros, de los
+que 3.000 trabajan en cada token— y está afinado para ciberseguridad; cabe en el mismo equipo porque se
+cuantiza más, a 3 bits:
+
+| Medida | Modelo de 9B | Modelo de 35B |
+|---|---|---|
+| Técnicas de ATT&CK fuera de lugar | 50 de 133 | 15 de 135 |
+| Casos con alguna técnica fuera de lugar | 21 de 36 | 14 de 36 |
+| Cita la vulnerabilidad que reconoció el sensor | 11 de 19 | 17 de 19 |
+| Cita la contraseña cebo cuando la hubo | 4 de 5 | 5 de 5 |
+| Segundos por caso (mediana) | 16 a 19 | 13 |
+| Tokens escritos por segundo (mediana) | 95 | 157 |
+| Respuestas fuera del formato pedido | 0 de 36 | 1 de 36 |
+
+El modelo grande acierta más y tarda menos, pero el pequeño cumplía siempre el formato, porque el
+servidor se lo imponía token a token. El grande no lo lleva impuesto, así que una respuesta de 36 salió
+incompleta. Se corrigió donde tenía que corregirse, en el motor: cada respuesta se comprueba contra su
+formato y, si no encaja, se repite el análisis con otra semilla, hasta tres veces.
+
+Parte de la mejora no es del modelo: las correcciones de la tabla anterior estaban ya aplicadas en las
+dos pasadas, así que lo que se compara es modelo contra modelo.
+
+## Las pruebas citadas
+
+El motor pide a cada rol que señale en qué eventos se apoya. Antes de activarlo se pasaron por el modelo de
+35B ocho sesiones ya guardadas, de los señuelos SSH, Redis e IA:
+
+| Medida | Resultado |
+|---|---|
+| Respuestas con el formato pedido | 8 de 8 sesiones, sin repetir ninguna |
+| Citas a pruebas que no existen | 0 |
+| Roles que citaron al menos una prueba | 32 de 32 |
+| Casos graves con prioridad máxima | 4 de 4 |
+| Segundos por caso (media) | 15,6 |
+| Tokens escritos por segundo | 141 |
+
+Citar una prueba que existe no garantiza que la conclusión sea correcta: dice dónde mirar para
+comprobarla.
+
+Ya instalado, tres ataques de prueba por SSH dieron 152,7 tokens por segundo de media en sus doce
+llamadas, entre 116 y 179.
+
 ## Qué se encontró y se corrigió
 
 | Fallo | Por qué importaba | Corrección |
@@ -109,8 +180,8 @@ correcto, y no quedó ningún elemento atascado en la cola.
 
 - **Cómo se comporta ante atacantes reales.** El tráfico es propio y repetitivo; el de internet es
   más variado y más abundante.
-- **Si los análisis son buenos.** Está medido que llegan completos y a tiempo. La calidad de lo que
-  dicen la tiene que valorar una persona, caso a caso.
+- **Que los análisis acierten siempre.** La revisión de los 36 casos dice cuántos fallaban y por qué,
+  y las correcciones se comprobaron con pruebas, pero quien aprueba cada caso sigue siendo una persona.
 - **Que los textos salgan siempre limpios.** Cada campo tiene una longitud máxima y a veces corta
   una frase: se ve al final del análisis de L1 en el primer caso.
 - **La resistencia a cortes y reinicios.** Un corte largo del túnel y un reinicio del colector se

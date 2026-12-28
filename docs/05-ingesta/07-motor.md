@@ -16,14 +16,16 @@ El motor se documenta por lo que hace. Los prompts, los esquemas y la configurac
 |---|---|
 | Severidad | Llega fijada desde la [cola](06-cola.md), con reglas |
 | Indicadores | Extrae IPs, URLs y hashes con patrones; nunca los da el modelo |
-| Técnicas iniciales | Reconoce las órdenes más habituales y propone su técnica de ATT&CK |
+| Técnicas iniciales | Reconoce las órdenes más habituales y propone su técnica de ATT&CK. Los ataques a una IA los clasifica con ATLAS |
+| Pruebas | Numera las líneas más relevantes de la sesión (E1, E2…) para que cada rol pueda citarlas |
 | Huella | Resume la receta de la sesión sin los datos que cambian, como IPs, números o direcciones de descarga |
 | Recorte | Si la sesión no cabe en el contexto, pliega repeticiones y deja primero lo más relevante |
 
 La huella evita analizar dos veces lo mismo. Un bot repite su receta una y otra vez; si ya hay un
 caso sin revisar con esa huella, la sesión se suma a él sin llamar al modelo. Hay una excepción: si
 trae un binario o un servidor que ese caso no tiene, se analiza aparte, aunque las órdenes sean las
-mismas.
+mismas. En el señuelo de IA, un prompt que intenta manipular también forma parte de la receta: si cambia,
+se analiza aparte.
 
 ## Los cuatro roles
 
@@ -32,11 +34,11 @@ mismas.
 | L1 · Triaje | Un resumen de la sesión y sus eventos en versión corta | Qué ha pasado, si parece automático y si merece seguir |
 | L2 · Análisis | El triaje y la sesión con todo el detalle que cabe | Técnica, objetivo, herramientas y ofuscación |
 | L3 · Correlación | Los dos análisis, el historial de esas IPs e indicadores y los casos parecidos | Perfil, sofisticación y relación con una campaña |
-| SOC Lead | Los tres análisis y los eventos más relevantes | El veredicto propuesto: título, resumen y severidad |
+| SOC Lead | Los tres análisis y los eventos más relevantes | El veredicto propuesto: título, resumen, severidad y prioridad |
 
-Cada rol ve solo lo que necesita para su parte. L3 no lee la sesión en bruto, y su
-historial no cuenta la sesión que se analiza, para no tomar por reincidente a quien llega por primera
-vez. El SOC Lead vuelve a
+Cada rol señala las pruebas en las que se apoya. L3 no lee la sesión en bruto: ve las líneas que han
+citado los dos anteriores. Su historial no cuenta la sesión que se analiza, para no tomar por
+reincidente a quien llega por primera vez. El SOC Lead vuelve a
 ver los eventos más relevantes para no decidir solo por lo que otros dicen.
 
 ![Análisis de un caso por los distintos roles](../../screenshots/05-ingesta/caso-primer-ataque.png)
@@ -51,6 +53,9 @@ tapados.*
 | Describir la técnica y el objetivo | Modelo | Es su trabajo |
 | Severidad | Código | El modelo puede subirla, nunca bajarla |
 | Técnicas de ATT&CK | Código | Las que no existen en el catálogo se descartan |
+| Técnicas de ATLAS | Código | Las asignan reglas; el modelo no las propone |
+| Pruebas citadas | Los dos | El modelo elige la referencia y el código pone el evento. Una cita que no existe se conserva y se marca |
+| Prioridad | Los dos | La propone el modelo. Lo grave, los cebos usados y la manipulación siempre requieren analista |
 | Casos relacionados | Código | Solo valen los que se le enseñaron al modelo |
 | Cerrar una sesión en L1 | Nadie, por ahora | L1 puede proponerlo, pero está desactivado: en las primeras pruebas cerró tres sesiones y dos eran intentos de explotar una vulnerabilidad |
 | IPs, URLs y hashes en el texto | Código | Los que no estén en la evidencia se sustituyen por «no verificado» |
