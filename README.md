@@ -85,7 +85,7 @@ Honeypot-AI-Analysis/
 │   ├── 05-ingesta/      
 │   ├── 06-panel/         
 │   ├── 07-ai-security/    
-│   └── 08-productos/      
+│   └── 08-produccion/     
 └── screenshots/            
 ```
 
