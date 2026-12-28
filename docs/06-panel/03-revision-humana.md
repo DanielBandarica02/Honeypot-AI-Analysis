@@ -14,17 +14,18 @@
 
 La lista separa los casos pendientes de los ya cerrados, se filtra por severidad y sensor, y admite
 búsquedas por caso, IP o técnica. Cada caso lleva una **prioridad** propuesta por el SOC Lead:
-*requiere analista*, *revisión recomendada* o *probable ruido*. La severidad, en cambio, la fijan
-reglas y la IA no puede bajarla.
+*requiere analista*, *revisión recomendada* o *probable ruido*. Esa propuesta tiene un mínimo que la IA
+no decide: un caso grave, con un cebo usado o con un intento de manipulación siempre requiere analista.
+La severidad la fijan reglas y la IA no puede bajarla.
 
 La ficha de un caso tiene tres pestañas: análisis, cronología e historial. A su lado quedan siempre
-a la vista la decisión, las técnicas ATT&CK con su nombre y las direcciones IP con su reputación.
+a la vista la decisión, las técnicas de ATT&CK y ATLAS con su nombre y las direcciones IP.
 
 ### Análisis
 
 ![Análisis de un caso con las pruebas citadas por cada rol](../../screenshots/06-panel/caso.png)
 
-*Captura con datos de ejemplo: el motor todavía no escribe las pruebas citadas ni la prioridad.*
+*Caso real del motor, con tráfico de prueba propio. La contraseña, la IP y el dominio están tapados.*
 
 | Rol | Qué aporta |
 |---|---|
@@ -35,7 +36,8 @@ a la vista la decisión, las técnicas ATT&CK con su nombre y las direcciones IP
 
 El veredicto encabeza la ficha y el razonamiento de cada rol lo sigue. Junto a cada afirmación
 aparecen las **pruebas en las que se apoya** (E1, E2…), y al pulsar una se resalta en la tabla
-inferior, con su momento, su sensor y su descripción.
+inferior, con su momento, su sensor y su descripción. El modelo solo elige la referencia: el momento, el
+evento y la descripción los pone el código.
 
 Cada prueba apunta a un evento real. Al abrir el caso, el panel comprueba que todas siguen
 existiendo en los eventos; no se fía de lo que guardó el motor. Si un rol cita una prueba que no

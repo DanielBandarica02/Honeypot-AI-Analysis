@@ -7,7 +7,7 @@
 
 ![Resumen del panel](../../screenshots/06-panel/resumen.png)
 
-*Todas las capturas usan datos de ejemplo con el mismo formato que los reales: direcciones IP
+*Las capturas de esta página usan datos de ejemplo con el mismo formato que los reales: direcciones IP
 reservadas para documentación y dominios que no existen.*
 
 ![Recorrido por el panel](../../screenshots/06-panel/panel-recorrido.gif)
@@ -39,10 +39,10 @@ modo que la información no depende de distinguir el color.
 ## Qué funciona ya con datos reales
 
 El panel está completo y las capturas lo enseñan entero. Conectado a los honeypots, ya muestra los
-eventos de los cuatro señuelos, los casos, los indicadores y los informes. Cuatro partes todavía no
-reciben datos del motor: las pruebas citadas y la prioridad de cada caso, el estado del motor, el
-[monitor IA](05-monitor-ia.md) y la reputación de los indicadores. Mientras no llegan, el panel las
-muestra sin datos.
+eventos de los cuatro señuelos, los casos, los indicadores, los informes, el estado del motor y el
+[monitor IA](05-monitor-ia.md). Falta una parte: la reputación de los indicadores. La consulta está hecha y
+probada con respuestas simuladas, pero se activará con la exposición a internet: hasta entonces todo el
+tráfico es de la red interna y no hay direcciones públicas por las que preguntar.
 
 ## El señuelo de IA
 
@@ -53,17 +53,21 @@ simplemente usar la GPU ajena.
 
 ![Pestaña IA de los honeypots](../../screenshots/06-panel/honeypots-ia.png)
 
-El texto de los prompts lo escribe el atacante: el panel lo muestra tal cual y no se ejecuta ni
-se envía a ningún modelo.
+El texto de los prompts lo escribe el atacante: el panel lo muestra tal cual, no lo ejecuta y no se lo
+pasa a su asistente. Quien sí lo lee es el motor de triaje, como un dato más y con sus
+[defensas](../07-ai-security/02-defensas.md).
 
 ## Indicadores: reputación y exportación
 
 ![Indicadores con reputación y exportación](../../screenshots/06-panel/indicadores.png)
 
-Cada IP, URL o hash se cruza con fuentes externas de reputación y queda clasificado como
+Cada IP pública y cada hash se cruzan con fuentes externas de reputación y quedan clasificados como
 **dirigido** (sin actividad masiva conocida), **ruido de Internet** (escáneres que tocan a todo
 el mundo), **malicioso** (con detecciones) o **sin datos**. Es solo contexto para quien analiza:
 **la reputación nunca cambia la severidad de un caso**, que la fijan reglas.
+
+Fuera solo salen direcciones públicas y hashes. Las direcciones internas, las URL y los prompts no se
+envían a nadie: una URL puede llevar datos dentro, y mandarla a analizar puede avisar a quien la controla.
 
 La lista filtrada se exporta en tres formatos:
 
@@ -89,7 +93,7 @@ Todo se guarda en OpenSearch:
 | Indicadores | Los IOC extraídos, con su ciclo de vida y su reputación |
 | Informes | Cada informe con su estado, su texto y su historial |
 | Estado del motor | Un único documento que el motor actualiza en cada ciclo |
-| Telemetría de la IA | Cifras de cada llamada al modelo, de cada sesión triada y un latido cada 5 minutos |
+| Telemetría de la IA | Cifras de cada llamada al modelo, de cada sesión triada y un latido cada minuto |
 
 Los índices tienen un esquema estricto: un campo que no está previsto hace fallar la carga en vez
 de colarse con un tipo adivinado. Cada documento tiene un identificador fijo, así que cargar dos
