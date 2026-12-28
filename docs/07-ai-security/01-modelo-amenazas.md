@@ -1,8 +1,9 @@
 # Modelo de amenazas del agente
 
 > **En resumen.** El trabajo del agente de IA de este proyecto es leer texto escrito por atacantes. Es
-> la peor entrada posible para un modelo de lenguaje, que no distingue bien entre un dato y una orden. Por eso el diseño no confía en que el modelo resista: da por hecho que alguien lo engañará
-> y se asegura de que, cuando ocurra, no pase nada grave.
+> la peor entrada posible para un modelo de lenguaje, que no distingue bien entre un dato y una orden.
+> Por eso el diseño no confía en que el modelo resista: da por hecho que alguien lo engañará y se asegura
+> de que, cuando ocurra, no pase nada grave.
 
 ![Hasta dónde llega el texto del atacante](agente.svg)
 
@@ -15,7 +16,7 @@ pasa si cae el servidor. Este responde a otra pregunta: qué pasa si alguien con
 |---|---|---|
 | Quién escribe la entrada | Sobre todo, clientes | Siempre, un atacante |
 | Qué busca quien lo engaña | Que diga algo indebido | Que su ataque pase desapercibido |
-| Cómo llega el engaño | En la conversación | Escondido en una contraseña, una orden o una ruta web |
+| Cómo llega el engaño | En la conversación | Escondido en una contraseña, una orden, una ruta web o un prompt al señuelo de IA |
 | Cómo se nota | Alguien ve la respuesta | Puede no notarse: el caso, simplemente, parece aburrido |
 
 Es lo que se conoce como **inyección indirecta**: el atacante no habla con el modelo, sino que deja el
@@ -61,7 +62,7 @@ La diferencia entre un incidente y una anécdota está en ese límite, no en lo 
 |---|---|
 | Una sesión de severidad baja se cierra sin que la vea nadie | La gravedad la fijan reglas, no el modelo, y los eventos se conservan para revisarla |
 | Un engaño sin frases reconocibles no lo ve el detector | Ninguna lista de patrones es completa; por eso no es la única defensa |
-| Un análisis puede ser erróneo sin que nadie lo haya manipulado | Un modelo local pequeño se equivoca; la revisión humana existe para eso |
+| Un análisis puede ser erróneo sin que nadie lo haya manipulado | Un modelo local se equivoca; la revisión humana existe para eso |
 
 Las defensas, una a una, están en [Defensas del agente](02-defensas.md), y lo que pasó al atacarlas, en
 [Pruebas adversarias](03-pruebas-adversarias.md).

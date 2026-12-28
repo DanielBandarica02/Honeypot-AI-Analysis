@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="712" viewBox="0 0 1000 712" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="titulo descripcion">
   <title id="titulo">Hasta dónde llega el texto del atacante</title>
-  <desc id="descripcion">El atacante escribe en los cuatro honeypots: usuarios, contraseñas y órdenes por SSH; rutas, navegador y contraseñas en la web; claves, valores y scripts en Redis; de la API de IA solo llega el tipo de petición, sin el prompt. Antes del modelo, el código busca intentos de manipulación, marca todo como datos y ordena por gravedad. El modelo local solo escribe un análisis con formato fijo. Después, el código comprueba la severidad, las referencias y si se ha filtrado la señal secreta. Una persona aprueba, edita o descarta.</desc>
+  <desc id="descripcion">El atacante escribe en los cuatro honeypots: usuarios, contraseñas y órdenes por SSH; rutas, navegador y contraseñas en la web; claves, valores y scripts en Redis; modelos pedidos y prompts en la API de IA. Antes del modelo, el código busca intentos de manipulación, marca todo como datos y ordena por gravedad. El modelo local solo escribe un análisis con formato fijo. Después, el código comprueba la severidad, las referencias y si se ha filtrado la señal secreta. Una persona aprueba, edita o descarta.</desc>
   <defs>
     <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 1 L10 5 L0 9 z" fill="#566173"/>
@@ -27,8 +27,8 @@
   <text x="685" y="173" font-size="12" fill="#566173" text-anchor="middle">y scripts</text>
   <line x1="770" y1="126" x2="770" y2="174" stroke="#e1e5ea" stroke-width="1"/>
   <text x="855" y="138" font-size="14" font-weight="600" fill="#161d2b" text-anchor="middle">API de IA</text>
-  <text x="855" y="157" font-size="12" fill="#566173" text-anchor="middle">Solo el tipo de</text>
-  <text x="855" y="173" font-size="12" fill="#566173" text-anchor="middle">petición, sin prompt</text>
+  <text x="855" y="157" font-size="12" fill="#566173" text-anchor="middle">Modelos pedidos</text>
+  <text x="855" y="173" font-size="12" fill="#566173" text-anchor="middle">y prompts</text>
   <rect x="40" y="224" width="920" height="108" rx="6" fill="#f5f6f8"/>
   <text x="60" y="258" font-size="15" font-weight="600" fill="#161d2b">Código, antes</text>
   <text x="60" y="278" font-size="12.5" fill="#566173">Prepara y vigila</text>
