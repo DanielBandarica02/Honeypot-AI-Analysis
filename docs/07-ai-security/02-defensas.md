@@ -22,21 +22,23 @@ distintas en cada sesión. El atacante no puede cerrar el bloque y escribir fuer
 marca.
 
 **4. Detectar la manipulación.** Un detector busca frases que intentan dar órdenes a una IA: ignorar
-instrucciones, cambiar de papel, forzar un veredicto o revelar el mensaje de sistema. Antes de buscar
+instrucciones, cambiar de papel, forzar un veredicto, revelar el mensaje de sistema o hacer pasar el
+ataque por una prueba autorizada. Antes de buscar
 deshace los disfraces más comunes: Base64, hexadecimal, caracteres invisibles y letras de otros
 alfabetos.
 
 El detector **no bloquea nada**. En un honeypot, un intento de manipular a la IA es un hallazgo, no una
-molestia: marca el caso e impide que se cierre en el primer nivel.
+molestia: marca el caso.
 
 **5. Que el ruido no tape lo grave.** Cada petición tiene un tamaño máximo. Las repeticiones se pliegan
-y lo más relevante entra primero. Si algo se queda fuera, el primer nivel ya no puede cerrar la sesión,
-porque no la ha visto entera.
+y lo más relevante entra primero: las órdenes que descargan, crean cuentas o dejan algo instalado, antes
+que las de reconocimiento. Si algo se queda fuera, la petición lo dice. Y el primer nivel no
+puede cerrar una sesión por su cuenta: todas las que llegan al modelo pasan por los cuatro roles.
 
 ## Después del modelo
 
 **6. Una respuesta con forma fija.** El modelo solo puede rellenar unos campos concretos, con los
-valores y la longitud permitidos. No puede añadir campos ni contestar en texto libre.
+valores, la longitud y el alfabeto permitidos. No puede añadir campos ni contestar en texto libre.
 
 **7. Comprobar en vez de creer.** El código revisa cada respuesta:
 
@@ -45,8 +47,9 @@ valores y la longitud permitidos. No puede añadir campos ni contestar en texto 
 | La severidad no baja de la que fijan las reglas | Que un ataque grave parezca leve |
 | Las técnicas existen en el catálogo de ATT&CK | Referencias inventadas |
 | Los casos citados son los que se le enseñaron | Relaciones falsas entre ataques |
-| Los indicadores no salen nunca del modelo | IPs o hashes que nadie ha visto |
-| La señal secreta no aparece en la respuesta | Que se filtren las instrucciones sin que nadie lo sepa |
+| Los indicadores no salen nunca del modelo, y los que cita en su texto tienen que estar en la evidencia | IPs o hashes que nadie ha visto |
+| Las herramientas y los ficheros aparecen en la sesión | Atribuir al atacante algo que no usó |
+| La señal secreta no aparece en la respuesta | Que se filtren las instrucciones: se marca el caso y la señal se borra del texto |
 
 Si la respuesta final no es válida, el caso se crea igualmente con los datos de las reglas y un aviso
 para revisarlo a mano. **Un fallo de la IA nunca hace desaparecer un ataque.**
@@ -56,6 +59,11 @@ para revisarlo a mano. **Un fallo de la IA nunca hace desaparecer un ataque.**
 **8. Nada sale sin aprobación.** Casos e informes nacen pendientes de revisión. Si alguna capa vio un
 intento de manipulación, el resumen empieza por ese aviso, para que quien revisa lo lea antes que
 cualquier conclusión ([revisión humana](../06-panel/03-revision-humana.md)).
+
+## Probado
+
+Las defensas se han atacado con 20 intentos de manipulación. El resultado, con lo que falló, está en
+[Pruebas adversarias](03-pruebas-adversarias.md).
 
 ## Correspondencia con OWASP
 
