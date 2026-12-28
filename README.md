@@ -46,15 +46,15 @@ atacante, el propio agente de IA se trata como superficie de ataque.
 | Capa | Herramientas |
 |---|---|
 | Honeypots | Cowrie · honeypot web propio · Redis tras un filtro propio · imitación propia de la API de Ollama |
-| Cebos | Honeytokens propios · Canarytokens |
+| Cebos | Honeytokens propios |
 | Contención | nftables sobre `DOCKER-USER` · Docker endurecido |
 | Transporte | WireGuard · agente de Wazuh |
 | Recolección | Wazuh · Vector |
 | Orquestación | n8n sobre PostgreSQL |
-| Enriquecimiento | GreyNoise · AbuseIPDB · VirusTotal |
-| Análisis | Motor de triaje propio · modelo de lenguaje local sobre llama.cpp |
+| Enriquecimiento | GreyNoise · AbuseIPDB · VirusTotal (se activa con la exposición a internet) |
+| Análisis | Motor de triaje propio · modelo de lenguaje local en el PC principal |
 | Visibilidad | Panel propio con dashboard y chatbot |
-| Detección | Sigma · MITRE ATT&CK · ATT&CK Navigator |
+| Detección | Sigma · MITRE ATT&CK y ATLAS · ATT&CK Navigator |
 | Infraestructura | Docker Compose · scripts de bash |
 | Laboratorio | VirtualBox · réplica local del servidor · máquina atacante aislada |
 
