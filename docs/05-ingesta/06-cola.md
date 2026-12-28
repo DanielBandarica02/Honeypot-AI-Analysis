@@ -14,7 +14,8 @@
 | La severidad la calcula el código | Con reglas fijas, antes de que intervenga la IA; el modelo no puede bajarla después |
 | Un ataque a una vulnerabilidad reciente reconocida no se queda en severidad baja | El honeypot ya sabe qué se intentaba explotar: siempre merece un análisis |
 | Lo de severidad baja no pasa por la IA | Se agrupa por IP y día y se cierra en bloque: el modelo se reserva para lo que aporta |
-| Lectura con solape | Cada lectura repasa también las dos horas anteriores, para no perder eventos que llegaron tarde; encolar dos veces lo mismo no lo duplica |
+| Lo cerrado se reabre si pasa algo nuevo | En la web, una IP puede volver dentro de la misma hora. Si llegan eventos relevantes o sube la severidad, se analiza otra vez y abre su propio caso |
+| Lectura con solape | Cada lectura repasa también las dos horas anteriores, para no perder eventos que llegaron tarde; encolar dos veces lo mismo no lo duplica. |
 
 ## Cómo se reparte el trabajo
 

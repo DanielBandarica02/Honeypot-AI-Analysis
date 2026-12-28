@@ -21,7 +21,9 @@ El motor se documenta por lo que hace. Los prompts, los esquemas y la configurac
 | Recorte | Si la sesión no cabe en el contexto, pliega repeticiones y deja primero lo más relevante |
 
 La huella evita analizar dos veces lo mismo. Un bot repite su receta una y otra vez; si ya hay un
-caso sin revisar con esa huella, la sesión se suma a él sin llamar al modelo.
+caso sin revisar con esa huella, la sesión se suma a él sin llamar al modelo. Hay una excepción: si
+trae un binario o un servidor que ese caso no tiene, se analiza aparte, aunque las órdenes sean las
+mismas.
 
 ## Los cuatro roles
 
@@ -32,7 +34,9 @@ caso sin revisar con esa huella, la sesión se suma a él sin llamar al modelo.
 | L3 · Correlación | Los dos análisis, el historial de esas IPs e indicadores y los casos parecidos | Perfil, sofisticación y relación con una campaña |
 | SOC Lead | Los tres análisis y los eventos más relevantes | El veredicto propuesto: título, resumen y severidad |
 
-Cada rol ve solo lo que necesita para su parte. L3 no lee la sesión en bruto, y el SOC Lead vuelve a
+Cada rol ve solo lo que necesita para su parte. L3 no lee la sesión en bruto, y su
+historial no cuenta la sesión que se analiza, para no tomar por reincidente a quien llega por primera
+vez. El SOC Lead vuelve a
 ver los eventos más relevantes para no decidir solo por lo que otros dicen.
 
 ![Análisis de un caso por los distintos roles](../../screenshots/05-ingesta/caso-primer-ataque.png)
@@ -48,7 +52,9 @@ tapados.*
 | Severidad | Código | El modelo puede subirla, nunca bajarla |
 | Técnicas de ATT&CK | Código | Las que no existen en el catálogo se descartan |
 | Casos relacionados | Código | Solo valen los que se le enseñaron al modelo |
-| Cerrar una sesión en L1 | Los dos | L1 lo propone; el código solo lo acepta con severidad media, sin descargas, sin cebos y si L1 vio la sesión entera |
+| Cerrar una sesión en L1 | Nadie, por ahora | L1 puede proponerlo, pero está desactivado: en las primeras pruebas cerró tres sesiones y dos eran intentos de explotar una vulnerabilidad |
+| IPs, URLs y hashes en el texto | Código | Los que no estén en la evidencia se sustituyen por «no verificado» |
+| Herramientas y ficheros del atacante | Código | Solo quedan los que aparecen en la sesión |
 | Aviso de manipulación | Los dos | Basta con que lo detecte uno: el caso empieza por ese aviso |
 | Aprobar, editar o descartar | Una persona | Desde el panel ([revisión humana](../06-panel/03-revision-humana.md)) |
 
@@ -68,9 +74,11 @@ eso:
 
 ## Del caso al informe
 
-Cuando varios casos comparten huella o un indicador que no sea la IP, forman una campaña. El motor
-redacta entonces un informe y, si procede, una regla Sigma. Los datos (fechas, casos, indicadores,
-técnicas) los escribe el código; el modelo solo redacta el análisis.
+Cuando varios casos comparten huella o un indicador que no sea la IP, forman una campaña. También lo
+es un solo caso con muchas sesiones o muchas IPs, porque la huella junta ahí a los bots que se repiten.
+El motor redacta entonces un informe y, si procede, una regla Sigma. Los datos (fechas, casos,
+indicadores, técnicas) los escribe el código; el modelo solo redacta el análisis. En la regla, el modelo
+elige las condiciones y el código escribe el YAML, solo con valores vistos en la evidencia.
 
 ![Informe de campaña en borrador](../../screenshots/05-ingesta/informe-borrador.png)
 
@@ -78,6 +86,8 @@ técnicas) los escribe el código; el modelo solo redacta el análisis.
 La contraseña está tapada.*
 
 Las IPs no unen casos: los bots las cambian a menudo, y dos atacantes distintos pueden compartir una.
+Tampoco unen los indicadores que usa todo el mundo, como una web que devuelve la IP pública o el hash
+de un fichero vacío.
 
 ## Si el PC del modelo está apagado
 

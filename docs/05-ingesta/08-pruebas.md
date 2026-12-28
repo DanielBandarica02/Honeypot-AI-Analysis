@@ -70,6 +70,9 @@ El modelo es Qwen3.5 9B, cuantizado a 4 bits (Q4_K_M), sobre llama.cpp en el PC 
 | Cerrado en L1 | 3 | 0 |
 | Severidad baja, cerrado sin IA | 5 | 0 |
 
+Dos de las tres sesiones que cerró L1 eran intentos de explotar una vulnerabilidad. Desde entonces, L1
+ya no puede cerrar ninguna.
+
 Tiempo de análisis de esos 18 casos, sin contar la espera en la cola:
 
 | Mínimo | Mediana | Media | Máximo |
