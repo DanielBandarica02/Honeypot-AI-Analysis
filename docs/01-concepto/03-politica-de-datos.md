@@ -16,7 +16,7 @@ reales de terceros.
 | Eventos normalizados, con la dirección IP de origen | 365 días |
 | Casos, indicadores e informes | Sin borrado automático: son el resultado del análisis |
 | Datos agregados, sin direcciones IP | Indefinida |
-| Muestras capturadas | Solo en el servidor de sensores, cifradas; nunca sincronizadas a la red doméstica |
+| Muestras capturadas | Solo en el servidor de sensores, sin cifrar; nunca sincronizadas a la red doméstica |
 | Credenciales observadas | Se analizan de forma agregada; nunca se publican pares completos asociados a un servicio real |
 | Consultas a servicios externos | Solo direcciones y hashes; las muestras nunca se suben a servicios de análisis |
 | Análisis con IA | Modelo local: ningún registro se envía a una API externa |
