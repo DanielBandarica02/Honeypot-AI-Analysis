@@ -4,7 +4,7 @@
 > concluyó cada rol y en qué pruebas se apoya, la cronología completa de la sesión y un
 > historial sellado que no se puede alterar sin que se note. Se cierra solo cuando alguien lo
 > aprueba o lo descarta. Los informes siguen un flujo de borrador, revisión, aprobación y
-> publicación, y nada sale sin pasar por él.
+> publicación, y nada sale sin pasar por él. El que no sirve se descarta.
 
 ![Revisar un caso y aprobar un informe](../../screenshots/06-panel/panel-recorrido.gif)
 
@@ -73,6 +73,8 @@ cadena deja de cuadrar y el panel lo dice.
 borrador  →  en revisión  →  aprobado  →  publicado
                ↓
            borrador
+
+borrador o en revisión  →  descartado
 ```
 
 - **El texto solo se edita en borrador.** Lo que se revisa y se aprueba es exactamente lo que se
@@ -81,6 +83,14 @@ borrador  →  en revisión  →  aprobado  →  publicado
   historial del informe.
 - **No hay atajos.** Un informe no puede pasar de borrador a publicado, ni volver atrás desde
   publicado.
+- **Descartar es definitivo.** El informe queda como constancia, con el motivo en su historial. La
+  campaña no se queda sin informe: si aparecen casos nuevos, el motor escribe otro con otro número.
+
+## Lo que se descarta deja de contar
+
+El motor lee cada dos minutos lo que una persona ha descartado. Un caso descartado ya no entra en los
+informes, ni en la lista de indicadores, ni en los casos parecidos que se le enseñan al modelo. Sin
+eso, el error de un análisis malo se repetiría en los siguientes aunque alguien lo hubiera rechazado.
 
 ![Actividad observada en los casos de un informe](../../screenshots/06-panel/informe-actividad.png)
 
