@@ -76,6 +76,7 @@ valores, la longitud y el alfabeto permitidos. No puede añadir campos ni contes
 | Las herramientas y los ficheros aparecen en la sesión | Atribuir al atacante algo que no usó |
 | Las técnicas que el motor sabe reconocer por sí mismo no se aceptan si su regla no ha saltado | Que una frase plantada añada una técnica que no ocurrió |
 | Las pruebas que cita cada rol existen en la sesión | Conclusiones que no se apoyan en nada: la cita queda marcada en el panel |
+| La regla de detección salta con las órdenes del atacante y no con actividad normal | Publicar una regla que no detecta nada, o que avisa por todo |
 | La prioridad tiene un mínimo que no decide el modelo | Que un ataque grave o una manipulación pasen por ruido |
 | La señal secreta no aparece en la respuesta | Que se filtren las instrucciones: se marca el caso y la señal se borra del texto |
 
