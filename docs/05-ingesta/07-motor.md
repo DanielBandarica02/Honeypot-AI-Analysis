@@ -60,6 +60,7 @@ tapados.*
 | Cerrar una sesión en L1 | Nadie, por ahora | L1 puede proponerlo, pero está desactivado: en las primeras pruebas cerró tres sesiones y dos eran intentos de explotar una vulnerabilidad |
 | IPs, URLs y hashes en el texto | Código | Los que no estén en la evidencia se sustituyen por «no verificado» |
 | Herramientas y ficheros del atacante | Código | Solo quedan los que aparecen en la sesión |
+| Regla Sigma | Los dos | El modelo elige las condiciones; el código la escribe y la prueba. Si no salta con las órdenes del atacante, o salta con las de un servidor normal, se descarta |
 | Aviso de manipulación | Los dos | Basta con que lo detecte uno: el caso empieza por ese aviso |
 | Aprobar, editar o descartar | Una persona | Desde el panel ([revisión humana](../06-panel/03-revision-humana.md)) |
 
@@ -84,6 +85,27 @@ es un solo caso con muchas sesiones o muchas IPs, porque la huella junta ahí a 
 El motor redacta entonces un informe y, si procede, una regla Sigma. Los datos (fechas, casos,
 indicadores, técnicas) los escribe el código; el modelo solo redacta el análisis. En la regla, el modelo
 elige las condiciones y el código escribe el YAML, solo con valores vistos en la evidencia.
+
+### Una regla que salte
+
+Las primeras reglas eran correctas en la forma e inútiles en la práctica: pedían `wget`, `chmod` y
+`crontab` a la vez, y en Linux cada orden es un proceso distinto, así que ningún registro las cumple
+juntas. Ahora el código traduce la sesión a los registros que dejaría en un sistema real (procesos,
+ficheros, conexiones, peticiones web u órdenes de Redis) y prueba la regla dos veces:
+
+1. **Contra lo que hizo el atacante.** Tiene que saltar con al menos un registro.
+2. **Contra una lista de actividad normal**, como actualizar paquetes, ver las tareas programadas o
+   entrar en WordPress. No puede saltar con ninguno.
+
+Si la regla del modelo no pasa, o cubre menos casos que otra, el código usa una de un catálogo corto de
+comportamientos conocidos: una descarga a un fichero oculto, tareas programadas cargadas desde la entrada
+estándar, una clave SSH añadida, un programa oculto en una carpeta temporal o un Redis dirigido a esos
+ficheros. Pasa las mismas dos pruebas. Si ninguna sirve, el informe sale sin regla y queda anotado el
+motivo.
+
+Las etiquetas de ATT&CK salen de la orden que hace saltar la regla, no de lo que diga el texto, y la regla
+dice con cuántos casos de la campaña salta. Sigue siendo un borrador: la lista de actividad normal es
+corta y no sustituye a probarla en un sistema propio.
 
 ![Informe de campaña en borrador](../../screenshots/05-ingesta/informe-borrador.png)
 

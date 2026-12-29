@@ -164,6 +164,24 @@ comprobarla.
 Ya instalado, tres ataques de prueba por SSH dieron 152,7 tokens por segundo de media en sus doce
 llamadas, entre 116 y 179.
 
+## Las reglas Sigma
+
+Cada regla se prueba antes de proponerla: tiene que saltar con lo que hizo el atacante y no con la
+actividad normal de un servidor ([cómo se comprueba](07-motor.md#una-regla-que-salte)). Resultado con dos
+campañas de prueba por SSH, el 28 de diciembre de 2026:
+
+| Campaña | Regla que propuso el modelo | Regla final |
+|---|---|---|
+| 6 casos | Rechazada: saltaba también con actividad normal | Del catálogo: salta en 6 de 6 |
+| 3 casos | Sustituida: cubría menos casos | Del catálogo: salta en 3 de 3 |
+
+En la primera campaña el informe salió sin regla, porque el catálogo aún no existía: se añadió por ese
+resultado, y la cifra es de repetir la comprobación con los mismos datos. La segunda ya es del motor
+completo. En las dos, la regla final detecta una descarga con `wget` o `curl` a un fichero oculto.
+
+La comprobación usa los registros que el código deduce de las órdenes, no los de un sistema real con un
+SIEM: demuestra que la regla tiene sentido, no cuántas falsas alarmas daría.
+
 ## Qué se encontró y se corrigió
 
 | Fallo | Por qué importaba | Corrección |
