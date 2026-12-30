@@ -12,15 +12,16 @@ El modelo produce exclusivamente documentos estructurados con su análisis. No e
 modifica configuración, no consulta libremente el almacén de datos y no publica nada.
 
 Entre su salida y cualquier efecto hay dos barreras: una validación automática que comprueba el
-esquema, los identificadores de técnica y las vulnerabilidades citadas, y la aprobación humana de
-un cambio en el repositorio.
+formato, las técnicas, los indicadores y las pruebas citadas
+([defensas](../07-ai-security/02-defensas.md#después-del-modelo)), y la aprobación de una persona en
+el panel ([revisión humana](../06-panel/03-revision-humana.md)).
 
-Las consultas que necesita la fase de threat hunting salen de una biblioteca parametrizada y
-versionada: el modelo elige plantilla y parámetros, nunca escribe la consulta.
+El historial y los casos parecidos que necesita el tercer nivel los busca el código, con consultas
+fijas, y se los entrega ya resueltos: el modelo ni las elige ni las escribe.
 
-El chatbot del panel sigue la misma regla. Responde llamando a consultas con nombre, y no existe
-ninguna que acepte una consulta escrita por él: no es una instrucción que pueda saltarse, es que
-esa vía no existe.
+El [asistente del panel](../06-panel/02-asistente.md) es el único sitio donde un modelo elige una
+consulta, y solo puede hacerlo de una lista cerrada. No existe ninguna que acepte una consulta escrita
+por él: no es una instrucción que pueda saltarse, es que esa vía no existe.
 
 ## Qué se descartó
 

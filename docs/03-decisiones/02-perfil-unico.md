@@ -13,11 +13,12 @@ que encajan entre sí, contenido que corresponde al sector y ficheros con histor
 
 Un único perfil: **agencia de marketing y desarrollo web**. Justifica de forma natural el conjunto
 de servicios desplegado, porque una agencia que mantiene sitios de clientes administra su propio
-servidor: web con gestor de contenidos, base de datos, caché y acceso de administración.
+servidor: web con gestor de contenidos, base de datos, caché y acceso de administración, más un
+modelo de IA que alguien instaló para una prueba.
 
-El servidor refleja además lo que ocurre en una agencia real: el gestor de contenidos
-razonablemente al día, porque avisa de sus actualizaciones, y plugins antiguos que nadie ha vuelto
-a tocar desde que se instalaron. De ahí sale la mayoría de los compromisos reales.
+El servidor refleja además lo que ocurre en una agencia real: el gestor de contenidos y sus plugins
+se actualizan cuando alguien se acuerda, no el día que sale la corrección. En ese hueco, entre que
+se publica un fallo y alguien aplica el parche, es donde entran los ataques automatizados.
 
 ## Cómo se gestiona el perfil
 
