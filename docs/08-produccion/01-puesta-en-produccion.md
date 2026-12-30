@@ -1,7 +1,7 @@
 # Puesta en producción
 
 > **En resumen.** Todo lo anterior se construye y se prueba en un laboratorio, con ataques propios. Abrir
-> los señuelos a internet es otra cosa: quien ataca ya no es de la casa. Aquí se explica qué cambia, qué
+> los señuelos a internet es otra cosa: quien ataca ya no es de confianza, y podría aprovechar el servidor para atacar. Aquí se explica qué cambia, qué
 > tiene que cumplirse antes de abrir, qué se vigila los primeros días y qué se publica con lo que llega.
 
 ## Qué cambia respecto al laboratorio
