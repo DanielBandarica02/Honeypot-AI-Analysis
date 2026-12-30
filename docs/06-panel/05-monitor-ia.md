@@ -17,7 +17,7 @@ por eso su gráfica solo tiene un punto.*
 |---|---|---|
 | Cifras principales | Llamadas, tasa de error, latencia p95, tok/s, tokens procesados y contexto máximo usado | Saber de un vistazo si el modelo está sano |
 | Llamadas al modelo | Llamadas por intervalo, apiladas por rol, con los errores marcados | Ver picos de carga y si los errores coinciden con ellos |
-| Resolución de las sesiones | Cuántas sesiones pasaron por los cuatro roles, cuántas se sumaron a un caso por huella, cuántas cerró el L1 y cuántas se cerraron sin IA | Comprobar que la IA solo se usa donde aporta |
+| Resolución de las sesiones | Cuántas sesiones pasaron por los cuatro roles, cuántas se sumaron a un caso por huella, cuántas se cerraron sin IA por ser de severidad baja y cuántos informes se redactaron | Comprobar que la IA solo se usa donde aporta |
 | Latencia | Mediana y percentil 95 por intervalo | Detectar que el modelo se ralentiza antes de que se note en la cola |
 | Velocidad | Tokens por segundo al escribir la respuesta, medidos por el servidor del modelo | Saber si el hardware rinde lo esperado |
 | Cola | Elementos en espera por intervalo | Saber si el motor absorbe la carga |

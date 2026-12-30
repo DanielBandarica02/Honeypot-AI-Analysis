@@ -60,10 +60,10 @@ usó como prueba van marcados.
 
 ![Historial sellado del caso](../../screenshots/06-panel/caso-historial.png)
 
-Quién hizo qué y cuándo: el motor al proponer, y cada persona al aprobar, descartar o editar.
-Cada entrada lleva un **sello** calculado sobre la anterior con una clave que solo tiene el
-panel. Si alguien cambia, borra o reordena una entrada directamente en la base de datos, la
-cadena deja de cuadrar y el panel lo dice.
+Quién hizo qué y cuándo, desde que se propone hasta que se aprueba, se descarta o se edita. Cada
+entrada lleva un **sello** calculado sobre la anterior con una clave que no está en la base de datos. Si
+alguien cambia, borra o reordena una entrada directamente en la base de datos, la cadena
+deja de cuadrar y el panel lo dice.
 
 ## Informes
 

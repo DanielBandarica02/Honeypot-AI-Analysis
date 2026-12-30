@@ -23,7 +23,7 @@ de la revisión de un caso, o el estado, el texto, la aprobación y el historial
 ## Un historial que no se puede maquillar
 
 Cada caso e informe guarda quién hizo qué y cuándo. Cada entrada se sella con HMAC-SHA256 sobre
-la anterior y una clave que solo tienen la API del panel y el cargador. Quien tenga acceso de
+la anterior y una clave que no se guarda en la base de datos. Quien tenga acceso de
 escritura directo a la base de datos puede cambiar una entrada, pero no recalcular los sellos:
 el panel lo detecta y marca la cadena como rota desde ese punto. Lo que no cubre es borrar el
 documento entero; para eso están las copias de seguridad y que ningún usuario del panel pueda

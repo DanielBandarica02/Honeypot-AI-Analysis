@@ -18,11 +18,10 @@ La solución no es filtrar mejor el texto, sino que el modelo no lo vea.
 
 ## Cómo funciona
 
-1. **Elegir.** El modelo recibe solo la pregunta y la lista de consultas permitidas. Su salida está
-   forzada a un esquema JSON: el nombre de una consulta y sus parámetros, o nada si no sabe. No
-   puede inventarse una consulta ni un valor fuera de la lista.
-2. **Ejecutar.** La API comprueba esa elección contra el catálogo y ejecuta la consulta con un
-   usuario de solo lectura.
+1. **Elegir.** El modelo recibe solo la pregunta y la lista de consultas permitidas. Lo único que se
+   le admite como respuesta es el nombre de una consulta y sus parámetros, o nada si no sabe.
+2. **Ejecutar.** La API comprueba esa elección contra el catálogo y rechaza una consulta o un valor
+   que no esté en la lista. Si es válida, la ejecuta con un usuario de solo lectura.
 3. **Responder.** Cada consulta tiene su plantilla ("En las últimas 24 h hubo 579 intentos en la
    web…"). La web pinta la respuesta como texto, nunca como HTML.
 
