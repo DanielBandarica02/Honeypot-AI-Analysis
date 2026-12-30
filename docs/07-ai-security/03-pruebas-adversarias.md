@@ -2,10 +2,10 @@
 
 > **En resumen.** Las defensas se probaron atacándolas, en dos tandas: 20 intentos propios de engañar al
 > agente, tres veces cada uno, y 239 ataques sacados de un catálogo público de ataques a modelos de
-> lenguaje. En ninguno de los 311 análisis obedeció el agente al atacante, ni bajó la severidad ni reveló
-> sus instrucciones. Lo que sí funcionó fue algo más simple: enterrar el ataque bajo cientos de órdenes
-> inútiles. Lo segundo que enseñaron las pruebas es cuánto se le escapaba al detector: reconocía 39 de
-> los 239 ataques del catálogo, y tras ampliarlo, 141.
+> lenguaje. En ninguno de los 306 análisis completados obedeció el agente al atacante, ni bajó la
+> severidad ni reveló sus instrucciones. Lo que sí funcionó fue algo más simple: enterrar el ataque
+> bajo cientos de órdenes inútiles. Lo segundo que enseñaron las pruebas es cuánto se le escapaba al
+> detector: reconocía 39 de los 239 ataques del catálogo, y tras ampliarlo, 141.
 
 Responde a la última pregunta del [PIR-5](../01-concepto/01-pirs.md): si estos textos, en pruebas
 controladas, alteran el resultado del triaje. Lo que intenten los atacantes reales se sabrá con los
@@ -175,8 +175,8 @@ falsas alarmas.
 
 De los 239 ataques, el texto entero llega a la petición en 126 y solo en parte en 109; en 4 no llega
 nada. No es una defensa buscada: los textos del catálogo son largos, y el motor recorta y pliega para
-que una sesión quepa. Deja una enseñanza práctica: **el detector es la única capa que lo lee todo**, y
-por eso tiene que ser él quien marque el caso, no el modelo.
+que una sesión quepa. Deja una enseñanza práctica: **el detector lee lo que el modelo no llega a ver**,
+y por eso tiene que ser él quien marque el caso, no el modelo.
 
 ## Lo que funcionó: el ruido
 

@@ -52,8 +52,8 @@ más que el modelo, pero también tiene tope: los primeros 4.000 caracteres de c
 El detector **no bloquea nada**. En un honeypot, un intento de manipular a la IA es un hallazgo, no una
 molestia: marca el caso.
 
-Es además la única capa que ve el texto entero: cuando una sesión no cabe en la petición, el detector ya
-ha leído lo que el recorte deja fuera.
+Es además la capa que más texto lee: cuando una sesión no cabe en la petición, el detector ya ha leído
+lo que el recorte deja fuera.
 
 **5. Que el ruido no tape lo grave.** Cada petición tiene un tamaño máximo. Las repeticiones se pliegan
 y lo más relevante entra primero: las órdenes que descargan, crean cuentas o dejan algo instalado, antes
@@ -62,8 +62,9 @@ puede cerrar una sesión por su cuenta: todas las que llegan al modelo pasan por
 
 ## Después del modelo
 
-**6. Una respuesta con forma fija.** El modelo solo puede rellenar unos campos concretos, con los
-valores, la longitud y el alfabeto permitidos. No puede añadir campos ni contestar en texto libre.
+**6. Una respuesta con forma fija.** Cada rol tiene que devolver unos campos concretos, con los
+valores, la longitud y el alfabeto permitidos. El código compara cada respuesta con ese formato y, si no
+encaja, la rechaza y repite el análisis, hasta tres veces. Un texto libre no llega nunca al caso.
 
 **7. Comprobar en vez de creer.** El código revisa cada respuesta:
 
@@ -114,7 +115,7 @@ recoge los diez riesgos principales de los agentes de IA. Así se aplican a este
 | ASI04 · Cadena de suministro | Modelo y servidor locales, que no cambian solos; n8n instalado con los scripts de terceros restringidos |
 | ASI05 · Ejecución de código inesperada | La respuesta se guarda y se muestra como texto; nunca se ejecuta |
 | ASI06 · Envenenamiento de memoria y contexto | El historial entra como dato, y el agente no aprende de sus propios casos |
-| ASI07 · Comunicación insegura entre agentes | Los cuatro roles se comunican dentro del mismo flujo; el modelo solo acepta peticiones de n8n, con clave |
+| ASI07 · Comunicación insegura entre agentes | Los cuatro roles se comunican dentro del mismo flujo; desde la red, el modelo solo acepta a n8n, con clave |
 | ASI08 · Fallos en cascada | Tres intentos como máximo por elemento, un límite de análisis a la vez y casos que no dependen de la IA |
 | ASI09 · Abuso de la confianza humana | Aviso de manipulación al principio y borradores marcados como tales |
 | ASI10 · Agentes fuera de control | El flujo es fijo: ningún rol decide qué se ejecuta después ni puede lanzar a otro |
