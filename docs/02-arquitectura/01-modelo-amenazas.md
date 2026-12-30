@@ -3,7 +3,8 @@
 Un honeypot está diseñado para ser atacado. La pregunta no es si el servidor de sensores caerá,
 sino qué pasa cuando caiga.
 
-El modelo de amenazas del agente de IA es un problema distinto y se trata aparte.
+El [modelo de amenazas del agente de IA](../07-ai-security/01-modelo-amenazas.md) es un problema
+distinto y se trata aparte.
 
 ## Qué se protege
 
@@ -28,9 +29,9 @@ previsible. Todo lo demás se diseña asumiendo que ya ha ocurrido.
 | El señuelo ataca a terceros o escanea internet | Salida denegada por defecto; solo se permite la descarga de cargas, con límites |
 | El señuelo envía correo basura | Puerto de correo saliente bloqueado |
 | Acceso al servicio de metadatos del proveedor | Bloqueado de forma explícita en el honeywall |
-| Uso del túnel como pivote hacia casa | El túnel se inicia desde casa y solo deja alcanzable el puerto de eventos |
+| Uso del túnel como pivote hacia casa | El túnel se inicia desde casa y solo deja alcanzables los puertos del agente |
 | Órdenes al recolector a través del agente | Ejecución remota y respuesta activa desactivadas |
-| Acceso al motor de triaje o al panel | Solo escuchan en la red doméstica; el túnel no los alcanza |
+| Acceso al motor de triaje o al panel | El motor solo escucha en la red doméstica y el panel, en su propio equipo; el túnel no alcanza a ninguno |
 | Fuga del contenedor al anfitrión | Contenedores sin privilegios, solo lectura, sin capacidades añadidas |
 | Compromiso silencioso | El agente vigila la integridad de configuración y binarios |
 | Borrado o manipulación de las pruebas | Los eventos enviados quedan fuera del alcance del atacante |
