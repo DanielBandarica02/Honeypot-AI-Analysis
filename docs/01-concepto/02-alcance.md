@@ -20,7 +20,7 @@ invita a conclusiones que los datos no sostienen.
 |---|---|
 | Ataques dirigidos y APTs | Un señuelo sin valor aparente no atrae operaciones dirigidas |
 | Movimiento lateral en entornos Windows o Active Directory | Fuera del perfil desplegado |
-| Comportamiento del malware en ejecución | Los honeypots emulan el protocolo: los comandos se registran y las cargas se capturan, pero no llegan a ejecutarse. No se observa la comunicación con el servidor de mando, el cifrado de ficheros ni la propagación |
+| Comportamiento del malware en ejecución | Los honeypots emulan el servicio o, en Redis, cortan las órdenes peligrosas: los comandos se registran y las cargas se capturan, pero no llegan a ejecutarse. No se observa la comunicación con el servidor de mando, el cifrado de ficheros ni la propagación |
 | Uso prolongado de un modelo de IA ajeno | El señuelo contesta con reglas, no con un modelo. Se registra para qué se quería usar, no lo que se habría hecho con él |
 | Operadores humanos cuidadosos | Un analista atento puede identificar el entorno y retirarse |
 | Tráfico contra servicios no desplegados | La superficie expuesta condiciona por completo lo observado |

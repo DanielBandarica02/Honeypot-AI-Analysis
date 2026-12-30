@@ -20,8 +20,7 @@ reales de terceros.
 | Credenciales observadas | Se analizan de forma agregada; nunca se publican pares completos asociados a un servicio real |
 | Consultas a servicios externos | Solo direcciones y hashes; las muestras nunca se suben a servicios de análisis |
 | Análisis con IA | Modelo local: ningún registro se envía a una API externa |
-| Panel | Accesible solo desde la red doméstica |
-| Alertas en tiempo real | Canal privado, con los datos mínimos; nunca direcciones completas de terceros |
+| Panel | Accesible solo desde el propio equipo donde corre |
 
 Los eventos se guardan un año porque las preguntas del proyecto lo necesitan: saber si una campaña
 vuelve, o cuánto tarda en llegar un exploit desde que se publica el fallo, exige comparar meses. Las
