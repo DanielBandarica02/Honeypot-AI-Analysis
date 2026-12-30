@@ -1,9 +1,9 @@
 # Ingesta
 
 > **En resumen.** Cada evento que registra un honeypot llega a casa, se normaliza a un esquema
-> común y espera en una cola a que el motor de triaje lo analice. Por el camino no se pierde ni se
-> duplica nada, aguanta cortes del túnel y reinicios, y cada pieza tiene solo los permisos que
-> necesita. En casa nada escucha a internet: el túnel se abre desde dentro.
+> común y espera en una cola a que el motor de triaje lo analice. Ningún evento se guarda dos veces y
+> cada pieza tiene solo los permisos que necesita. En casa nada escucha a internet: el túnel se abre
+> desde dentro.
 
 ![Del honeypot al motor de triaje](ingesta.svg)
 
@@ -27,7 +27,6 @@ recorrido completo están en [Pruebas](08-pruebas.md).
 
 | Qué puede pasar | Qué lo cubre |
 |---|---|
-| El túnel se corta | El agente guarda los eventos en su búfer y los envía al volver |
 | El indexer no responde | Vector los guarda en un búfer en disco y reintenta sin límite |
 | Un evento se lee dos veces (reinicio, rotación del registro) | Cada evento tiene un identificador fijo calculado de su contenido: el segundo sobrescribe al primero |
 | Un evento no se puede normalizar | No se indexa a medias: va a un fichero de descartados para revisarlo |

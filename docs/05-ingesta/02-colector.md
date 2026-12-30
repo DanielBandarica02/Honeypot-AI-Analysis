@@ -8,7 +8,7 @@
 
 | Motivo | Detalle |
 |---|---|
-| Los datos no salen | Lo capturado se analiza en casa; fuera solo están los señuelos |
+| Los datos se quedan en casa | Lo capturado se guarda y se analiza aquí. Fuera solo se consulta la reputación de IP públicas y hashes |
 | El modelo es local | El análisis lo hace un modelo de lenguaje en el PC principal, sin enviar nada a terceros |
 | Coste | Un portátil que ya existía, encendido 24/7, frente a un segundo servidor alquilado |
 | Superficie mínima | En casa nada escucha a internet: el túnel lo abre el colector ([túnel](03-tunel.md)) |
@@ -37,7 +37,7 @@ arranca solo cuando hace falta. El panel propio lee directamente del indexer.
 |---|---|
 | SSH solo con clave | Nada de contraseñas que adivinar |
 | Cortafuegos del datacenter de Proxmox | La administración solo se alcanza desde la red local |
-| Cortafuegos del contenedor de Wazuh | Solo abre sus puertos de servicio, y solo a la red local |
+| Cortafuegos del contenedor de Wazuh | Solo abre sus puertos de servicio, y el del indexer, solo a los equipos que lo usan |
 | Servicios innecesarios desactivados | Menos puertos abiertos (por ejemplo, rpcbind) |
 | Repositorios de Wazuh desactivados tras instalar | Las actualizaciones se hacen a mano y probadas, no solas |
 | Sistema al día y la tapa sin suspender | Un servidor 24/7, no un portátil que se duerme |

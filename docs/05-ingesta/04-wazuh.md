@@ -12,7 +12,7 @@
 | Lee los registros JSON de SSH, web, Redis y API de IA | Es la única fuente de datos de los señuelos |
 | Vigilancia de ficheros en tiempo real sobre los scripts de contención y la infraestructura | Si alguien cambia el honeywall o los contenedores, se sabe al momento |
 | Sin respuesta activa | Un honeypot no bloquea a nadie: el objetivo es observar, y una reacción delataría el señuelo |
-| Búfer de 100.000 eventos, hasta 1.000 por segundo | Un corte del túnel no pierde eventos; una ráfaga de escaneo no satura el envío |
+| Búfer de 100.000 eventos, hasta 1.000 por segundo | Una ráfaga de escaneo no satura el envío |
 | Alta con contraseña de registro | Solo se dan de alta los agentes que se esperan |
 
 ## El manager
@@ -45,7 +45,7 @@ entonces, cada fichero nuevo se comprueba también con tráfico en vivo.
 |---|---|
 | Heap fijo de 1,5 GB | Cabe en el contenedor sin dejar a los demás sin memoria |
 | Certificado con los nombres por los que se le llama | Los demás contenedores lo verifican de verdad, sin desactivar TLS nunca |
-| Solo accesible desde la red local | Lo usan n8n y el panel; nada más |
+| Solo acepta a los equipos que lo usan | n8n y el PC del panel; el resto de la red local no llega |
 | Dashboard de Wazuh bajo demanda | El día a día se hace desde el panel propio |
 
 Cada servicio que lee o escribe en el indexer confía solo en la autoridad de certificación de

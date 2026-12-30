@@ -51,7 +51,7 @@
   </g>
   <g font-size="12.5" fill="#161d2b">
     <text x="276" y="240">Vigila los scripts de contención</text>
-    <text x="600" y="240" text-anchor="middle">Búfer si el túnel cae</text>
+    <text x="600" y="240" text-anchor="middle">Envío con límite de velocidad</text>
     <text x="924" y="240" text-anchor="end">Sin respuesta activa</text>
   </g>
 
