@@ -1,12 +1,8 @@
 # Puesta en producción
 
-> **En resumen.** Todo lo anterior se ha construido y probado en un laboratorio, con ataques propios.
-> El paso que falta es abrir los señuelos a internet y trabajar con atacantes reales. Aquí se explica
-> qué cambia, qué tiene que cumplirse antes de abrir, qué se vigila los primeros días y qué se publicará
-> con lo que llegue.
-
-**Estado:** el sistema completo funciona en el laboratorio. Los señuelos todavía no están expuestos, así
-que esta sección no contiene resultados.
+> **En resumen.** Todo lo anterior se construye y se prueba en un laboratorio, con ataques propios. Abrir
+> los señuelos a internet es otra cosa: quien ataca ya no es de la casa. Aquí se explica qué cambia, qué
+> tiene que cumplirse antes de abrir, qué se vigila los primeros días y qué se publica con lo que llega.
 
 ## Qué cambia respecto al laboratorio
 
@@ -14,7 +10,7 @@ que esta sección no contiene resultados.
 |---|---|---|
 | Dónde están los señuelos | En una réplica local del servidor | En un servidor alquilado, con dirección pública |
 | Quién ataca | Pruebas propias, conocidas de antemano | Cualquiera |
-| Cuánto llega | Cientos de eventos al día | Desconocido: es una de las cosas que se quiere medir |
+| Cuánto llega | Cientos de eventos al día | No se sabe de antemano: es una de las cosas que se miden |
 | Certificado de la web | Autofirmado | Emitido por una autoridad reconocida |
 | Contraseñas débiles del señuelo | Las de las pruebas, que se han usado muchas veces | Nuevas |
 | Colector, motor y panel | En casa | En casa, sin cambios: solo cambia el extremo del túnel |
@@ -30,7 +26,7 @@ laboratorio no cuenta, porque la red y el proveedor son otros.
 | Condición | Cómo se comprueba |
 |---|---|
 | Ningún señuelo puede atacar a terceros | Intentos de conexión desde dentro de cada contenedor ([contención](../04-honeypots/05-contencion.md#comprobado-desde-dentro)) |
-| Desde el servidor no se llega a casa | Solo responde el puerto de eventos, al otro lado del [túnel](../05-ingesta/03-tunel.md) |
+| Desde el servidor no se llega a casa | Solo responden los puertos del agente, al otro lado del [túnel](../05-ingesta/03-tunel.md) |
 | La administración del servidor no está a la vista | Acceso solo con clave, por un camino distinto del que ven los atacantes |
 | El señuelo es creíble desde fuera | Las 213 comprobaciones de [realismo](../04-honeypots/06-realismo.md), lanzadas desde otra red |
 | El proveedor encaja con la historia | La dirección pública y lo que cuenta el servidor de sí mismo apuntan al mismo sitio |
@@ -46,7 +42,7 @@ laboratorio no cuenta, porque la red y el proveedor son otros.
 4. **Anotar la fecha y la hora.** Es el punto de partida de todas las cifras: lo que tarda en llegar el
    primer escaneo, el primer acceso o el primer prompt se mide desde ahí.
 
-Los datos del laboratorio no se mezclan con los reales. Ninguna cifra publicada como real incluirá
+Los datos del laboratorio no se mezclan con los reales. Ninguna cifra publicada como real incluye
 eventos anteriores a esa hora ni ataques propios.
 
 ## Qué se vigila los primeros días
@@ -60,10 +56,10 @@ eventos anteriores a esa hora ni ataques propios.
 | ¿Acierta el motor? | Casos aprobados y descartados por una persona | Se revisan las reglas o las instrucciones del modelo |
 | ¿Intentan manipular a la IA? | Casos con aviso de manipulación | Se añaden a las [pruebas adversarias](../07-ai-security/03-pruebas-adversarias.md) |
 
-## Qué se publicará
+## Qué se publica
 
-Cada [requisito de inteligencia](../01-concepto/01-pirs.md) termina en un producto. Se publicarán en esta
-sección cuando haya datos suficientes para sostenerlos:
+Cada [requisito de inteligencia](../01-concepto/01-pirs.md) termina en un producto, y solo se publica con
+datos suficientes para sostenerlo:
 
 | Requisito | Producto |
 |---|---|
@@ -80,4 +76,4 @@ neutralizados y sin direcciones completas de terceros
 ([política de datos](../01-concepto/03-politica-de-datos.md#publicación)).
 
 Que algo no aparezca también es un resultado. Si en varios meses nadie intenta manipular al agente, se
-publicará así.
+publica así.
