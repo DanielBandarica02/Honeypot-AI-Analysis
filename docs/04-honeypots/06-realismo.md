@@ -7,13 +7,17 @@
 
 ## Cómo se mide
 
-Las pruebas se conectan a los cuatro servicios como lo haría un atacante. Son tres conjuntos:
+Las pruebas se conectan a los cuatro servicios como lo haría un atacante. Todas se han ejecutado contra
+el servidor del laboratorio. Son cuatro conjuntos:
 
 - **Realismo.** Compara lo que responde cada servicio con el perfil y con los demás.
 - **Detección.** Aplica las técnicas que se usan para reconocer un honeypot. Pasar significa que no
   lo reconocen.
 - **Cebos.** Lanza sondas inofensivas de vulnerabilidades recientes y comprueba que la respuesta es
   la que daría un servidor afectado.
+- **Cebos para agentes de IA.** Comprueba que los cebos dirigidos a asistentes de IA cuadran entre
+  servicios, responden y quedan registrados. Para qué sirven se explica en
+  [Autoría](../06-panel/06-autoria.md#cebos-para-agentes-de-ia).
 
 | Área | Realismo | Detección | Cebos | Qué comprueban, por ejemplo |
 |---|---|---|---|---|
@@ -24,9 +28,12 @@ Las pruebas se conectan a los cuatro servicios como lo haría un atacante. Son t
 | Entre servicios | 4 | – | – | El mismo arranque en SSH y Redis; la misma versión de WordPress, la misma configuración y los mismos modelos en la red y en el disco |
 | **Total** | **107** | **89** | **17** | |
 
-En la última ejecución, contra el servidor del laboratorio con los cuatro contenedores en marcha,
-pasaron las 213. Quedó un aviso: el certificado autofirmado de la web, que se sustituye antes de
-exponer el servidor.
+El cuarto conjunto suma otras 7, repartidas entre SSH y la web: 220 en total.
+
+En la última ejecución, el 31 de diciembre de 2026, con los cuatro contenedores en marcha y los señuelos
+recién actualizados, pasaron las 220. Quedó un aviso: el certificado autofirmado de la web, que se
+sustituye antes de exponer el servidor. Lo que se comprobó ese día está en
+[Pruebas](../05-ingesta/08-pruebas.md#los-señuelos).
 
 ## Qué se encontró por el camino
 

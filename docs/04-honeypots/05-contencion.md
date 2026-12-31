@@ -23,8 +23,8 @@ desde dentro. Lo que llega por esa red queda marcado como actividad interna.
 
 ## Comprobado desde dentro
 
-Las reglas no se dan por buenas al escribirlas. Con el honeywall en modo exposición se intentó
-conectar desde dentro de cada contenedor:
+Las reglas no se dan por buenas al escribirlas. En el laboratorio, con el honeywall en modo exposición,
+se intentó conectar desde dentro de cada contenedor:
 
 | Destino | SSH | Web | Redis | API de IA |
 |---|---|---|---|---|
@@ -37,6 +37,11 @@ conectar desde dentro de cada contenedor:
 La cuarta fila salió mal la primera vez: los cuatro alcanzaban el acceso de administración de su
 propio servidor. Las reglas controlaban lo que salía hacia fuera, y ese destino no salía. Se corrigió
 con una regla más, probada antes en una réplica.
+
+El 31 de diciembre de 2026, tras actualizar los señuelos, se repitió la comprobación desde los
+contenedores de la web y de la API de IA hacia internet, n8n y el colector: todo siguió bloqueado. La
+tabla completa se repetirá en el servidor definitivo antes de abrirlo
+([puesta en producción](../08-produccion/01-puesta-en-produccion.md#antes-de-abrir)).
 
 ## Dos modos de funcionamiento
 

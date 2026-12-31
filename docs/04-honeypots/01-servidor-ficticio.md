@@ -7,6 +7,9 @@
 
 ![Recorrido por la web del señuelo](../../screenshots/04-honeypots/web-recorrido.gif)
 
+*Las capturas de esta página son de la web del señuelo en el laboratorio. La empresa, sus clientes y su
+contenido son ficticios.*
+
 ## La empresa
 
 Una agencia de marketing y desarrollo web de Barcelona, con ocho personas, que aloja las webs de

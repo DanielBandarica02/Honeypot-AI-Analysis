@@ -40,8 +40,8 @@ Ubuntu con WordPress. Es lo que se quería.
 
 ![Peticiones registradas por el honeypot web](../../screenshots/04-honeypots/soc-web.png)
 
-*Un navegador cargando el inicio de sesión, y al final el intento con su usuario y contraseña. Las
-IPs están tapadas.*
+*Tráfico de prueba propio, en el laboratorio: un navegador cargando el inicio de sesión y, al final, el
+intento con su usuario y contraseña. Las IPs están tapadas.*
 
 | Qué | Para qué sirve |
 |---|---|

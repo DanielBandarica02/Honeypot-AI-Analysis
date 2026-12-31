@@ -8,7 +8,8 @@
 
 ![Órdenes registradas por el honeypot de Redis](../../screenshots/04-honeypots/soc-redis.png)
 
-*Un cliente conectándose y pidiendo información del servidor. La IP está tapada.*
+*Tráfico de prueba propio, en el laboratorio: un cliente se conecta y pide información del servidor. La
+IP está tapada.*
 
 ## Cómo atacan los bots mineros
 

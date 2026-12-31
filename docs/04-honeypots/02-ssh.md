@@ -7,8 +7,8 @@
 
 ![Una sesión por SSH vista desde el defensor](../../screenshots/04-honeypots/soc-ssh.png)
 
-*Dos intentos fallidos, la entrada al tercero, el reconocimiento habitual de un bot y una
-descarga. La IP y la contraseña buena están tapadas.*
+*Sesión de prueba propia, lanzada en el laboratorio: dos intentos fallidos, la entrada al tercero, el
+reconocimiento habitual de un bot y una descarga. La IP y la contraseña buena están tapadas.*
 
 ## Por qué Cowrie
 
@@ -42,6 +42,7 @@ Cowrie es público, y quien busca señuelos conoce sus valores de fábrica. Lo q
 | Cada usuario y contraseña probados, en orden | Saber qué listas usan los bots y detectar credenciales nuevas (PIR-3) |
 | La entrada, con la credencial que la consiguió | Medir cuánto tarda un bot en acertar |
 | Cada comando, tal cual se escribió | Reconstruir los primeros minutos tras el acceso (PIR-1) |
+| Cómo llegó cada orden: letra a letra, con correcciones, de una vez o sin terminal | Distinguir a una persona de un programa ([autoría](../06-panel/06-autoria.md)). Al evento solo se añade esa conclusión, no las pulsaciones |
 | Cada descarga, con su URL y su hash | Identificar cargas y la infraestructura que las sirve, sin ejecutarlas |
 | La sesión completa, grabada | Revisarla después como si se viera la pantalla del atacante |
 | El uso de la contraseña cebo de la web, identificado como tal en el registro | Reutilización de una credencial robada entre servicios |
