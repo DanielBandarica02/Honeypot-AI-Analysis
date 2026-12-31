@@ -31,15 +31,16 @@ motor y el panel solo conocen ese esquema
 ## Probado contra una referencia
 
 La traducción existe dos veces: en Python, como referencia, y en VRL, el lenguaje de Vector, que
-es la que corre. Antes de ponerla en marcha se pasaron por las dos los registros reales del
-laboratorio, envueltos como los guarda Wazuh:
+es la que corre. Antes de ponerla en marcha se pasaron por las dos los registros del laboratorio, con
+tráfico de prueba propio, envueltos como los guarda Wazuh:
 
 | Prueba | Resultado |
 |---|---|
-| 1.096 líneas reales | 1.053 eventos, idénticos campo a campo a los de la referencia; el resto era ruido descartado a propósito |
+| 1.096 líneas de registro | 1.053 eventos, idénticos campo a campo a los de la referencia; el resto era ruido descartado a propósito |
 | Esquema estricto | Todos válidos |
 | Identificadores | Todos distintos |
 | 15 eventos del señuelo de IA y de vulnerabilidades recientes | Los 15, idénticos en las dos, cada uno con su identificador |
+| 530 eventos, al añadir los datos de [autoría](../06-panel/06-autoria.md) el 31 de diciembre de 2026 | Los 530, idénticos en las dos. Después se instaló y se comprobó con eventos en vivo |
 | Casos límite | Horas en tres formatos de zona horaria, URLs dentro de comandos, credenciales en lote, réplica maliciosa de Redis |
 
 ## Cuando algo falla

@@ -21,7 +21,7 @@
 
 El colector es un portátil con Proxmox en casa, con todo en contenedores ([colector](02-colector.md)).
 El modelo de lenguaje corre aparte, en el PC principal, porque necesita la GPU. Los resultados del
-recorrido completo están en [Pruebas](08-pruebas.md).
+recorrido completo, con ataques propios, están en [Pruebas](08-pruebas.md).
 
 ## Garantías
 

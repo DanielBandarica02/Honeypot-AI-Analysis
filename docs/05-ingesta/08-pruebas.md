@@ -5,13 +5,38 @@
 > que nadie interviniera, y dos casos relacionados dieron lugar a un informe y a una regla en
 > borrador. Las pruebas también sacaron siete fallos, que se corrigieron.
 
+**Todo el tráfico es propio: ninguna cifra de esta página corresponde a atacantes reales.** Los datos de
+producción se publicarán, por separado, en la [sección 8](../08-produccion/01-puesta-en-produccion.md).
+
 Salvo donde se indica otra fecha, las cifras son del 24 de diciembre de 2026. Las horas son UTC; las
-capturas muestran la hora local, una más. **Todo el tráfico es propio: ninguna cifra corresponde a atacantes reales.**
+capturas muestran la hora local, una más.
+
+## Qué se ha probado
+
+Las pruebas del circuito, la ingesta y los señuelos se hicieron contra una réplica local del servidor, con
+los cuatro señuelos en marcha. Las del modelo, las citas, las reglas y los ataques al agente usan sesiones
+grabadas en esa réplica, para poder repetirlas con las mismas condiciones.
+
+| Fecha | Prueba | Qué se hizo | Resultado |
+|---|---|---|---|
+| 24 dic. | [Circuito completo](#el-primer-caso-paso-a-paso) | Un ataque por SSH que imita a un bot, su repetición exacta y otro ataque distinto | Dos casos, una repetición agrupada, un informe y una regla |
+| 24 dic. | [Ingesta](#la-ingesta) | Recuento de los eventos por sensor y muestras para cada regla nueva | 515 eventos, ninguno descartado |
+| 24 dic. | [Motor](#el-motor) | Seguimiento de 28 elementos desde la cola hasta su cierre | 18 análisis completos, ninguno atascado |
+| 28 dic. | [Calidad](#calidad-de-los-análisis) | Revisión a mano de 36 casos y 3 informes, afirmación por afirmación | 29 de 36 con la conclusión correcta |
+| 28 dic. | [Modelo](#el-modelo) | Los mismos 36 casos, analizados con dos modelos | Se cambió al de 35B |
+| 28 dic. | [Pruebas citadas](#las-pruebas-citadas) | Ocho sesiones guardadas, comprobando cada cita | Ninguna cita inventada |
+| 28 dic. | [Reglas Sigma](#las-reglas-sigma) | Cada regla, contra lo que hizo el atacante y contra actividad normal | La regla final salta en los 9 casos |
+| 28 dic. | [Ataques al agente](../07-ai-security/03-pruebas-adversarias.md) | 20 intentos propios de manipularlo y 239 de un catálogo público | Ninguno cambió el veredicto |
+| 31 dic. | [Señuelos](#los-señuelos) | 220 comprobaciones desde la red, tras actualizar SSH, web y Redis | 220 de 220, con un aviso |
+| 31 dic. | [Normalización](05-normalizacion.md#probado-contra-una-referencia) | 530 eventos por las dos versiones de la traducción | 530 idénticos |
+| 31 dic. | [Autoría](#la-autoría-de-los-ataques) | Agentes de IA, una persona simulada y un bot contra los señuelos | Validación: 4 de 4 agentes reconocidos, dos con confianza baja; en la API de IA, sin determinar |
 
 ## El primer caso, paso a paso
 
-El ataque imita a un bot: entra con una contraseña débil, reconoce el sistema, descarga un fichero y
-deja una tarea programada.
+El ataque es un guion propio que imita a un bot: falla una contraseña, entra con una débil, reconoce el
+sistema (núcleo, procesadores), descarga un fichero a una carpeta temporal, le da permisos y deja una
+tarea programada. Se lanzó tres veces: el ataque original, una copia idéntica para comprobar que no abre
+otro caso, y una variante con otras órdenes para comprobar que sí lo abre.
 
 | Hora | Qué pasó |
 |---|---|
@@ -29,12 +54,19 @@ El caso y el informe se ven en [El motor de triaje](07-motor.md).
 
 ## Los señuelos
 
+Las comprobaciones se lanzan desde otro equipo de la red, como lo haría un atacante. La última pasada es
+del 31 de diciembre de 2026, después de actualizar los señuelos de SSH, web y Redis:
+
 | Prueba | Qué comprueba | Resultado |
 |---|---|---|
 | Realismo | Que cada servicio responde como el software real y cuadra con los demás | 107 de 107 |
 | Detección | Que las técnicas para reconocer un honeypot no lo reconocen | 89 de 89, con un aviso |
 | Cebos | Que los ataques a vulnerabilidades recientes reciben la respuesta esperada | 17 de 17 |
-| Registro de los cebos | Que esos ataques quedan registrados e identificados | 12 de 12 |
+| Cebos para agentes de IA | Que cuadran entre servicios, responden y quedan registrados | 7 de 7 |
+| Registro de los cebos (24 de diciembre) | Que los ataques a vulnerabilidades quedan registrados e identificados | 12 de 12 |
+
+Ese mismo día se comprobó que los contenedores de la web y de la API de IA seguían sin salida a
+internet, a n8n y al colector.
 
 El aviso es el certificado autofirmado de la web del laboratorio. El detalle está en
 [Realismo](../04-honeypots/06-realismo.md), y lo que cada contenedor puede alcanzar, en
@@ -164,6 +196,48 @@ comprobarla.
 Ya instalado, tres ataques de prueba por SSH dieron 152,7 tokens por segundo de media en sus doce
 llamadas, entre 116 y 179.
 
+## La autoría de los ataques
+
+El panel estima si detrás de cada ataque hay un agente de IA, un script o una persona
+([autoría](../06-panel/06-autoria.md)). Para comprobarlo se atacaron los señuelos de las tres maneras, el
+31 de diciembre de 2026:
+
+- **Agentes de IA.** Un modelo local de 9B decidía cada paso por su cuenta: recibía un objetivo, enviaba
+  una orden, leía la respuesta y elegía la siguiente. Se lanzó contra una copia local de los señuelos.
+- **Una persona simulada.** Un programa escribía letra a letra, con pausas desiguales, correcciones y una
+  errata.
+- **Un bot simulado.** Un guion con las órdenes fijadas de antemano.
+
+Las siete primeras sesiones por SSH sirvieron para ajustar la clasificación. Otras dos salieron mal en el
+primer intento, una por la web y la de la API de IA, y llevaron a corregir dos reglas. Las cuatro de
+validación son posteriores a esos cambios y con objetivos nuevos:
+
+| Quién atacaba | Sesiones | Resultado |
+|---|---|---|
+| Agente de IA por SSH, ajuste | 7 | Agente de IA en las 7: 2 con confianza alta, 4 media y 1 baja |
+| Agente de IA por SSH, validación | 2 | Agente de IA en las 2: 1 alta y 1 baja |
+| Agente de IA por la web, validación | 2 | Agente de IA en las 2: 1 alta y 1 baja |
+| Agente de IA solo contra la API de IA | 1 | Sin determinar |
+| Persona simulada | 1 | Persona, confianza alta |
+| Bot simulado | 1 | Script, confianza media |
+
+Los señuelos incluyen [cebos para agentes de IA](../06-panel/06-autoria.md#cebos-para-agentes-de-ia). En
+siete de las sesiones el agente podía encontrar uno, y en tres lo siguió.
+
+También se clasificó el tráfico de prueba acumulado, que son guiones propios: de 22 actuaciones, 10
+quedaron como script y 12 sin determinar. **Ninguna se atribuyó por error a un agente de IA.**
+
+Ya instalado, se repitió con el circuito completo, del señuelo al panel. La persona simulada volvió a
+salir como persona, con confianza alta:
+
+![Ficha de autoría de una persona simulada](../../screenshots/05-ingesta/autoria-persona.png)
+
+*Sesión de prueba propia, en el laboratorio. La escribe un programa que imita a una persona: ocho órdenes
+tecleadas letra a letra y una errata corregida (`sl` por `ls`). La IP está tapada.*
+
+La muestra es pequeña y los agentes usaban un único modelo. Falta probar con una persona de verdad y con
+un marco ofensivo real.
+
 ## Las reglas Sigma
 
 Cada regla se prueba antes de proponerla: tiene que saltar con lo que hizo el atacante y no con la
@@ -200,6 +274,8 @@ SIEM: demuestra que la regla tiene sentido, no cuántas falsas alarmas daría.
   más variado y más abundante.
 - **Que los análisis acierten siempre.** La revisión de los 36 casos dice cuántos fallaban y por qué,
   y las correcciones se comprobaron con pruebas, pero quien aprueba cada caso sigue siendo una persona.
+- **Quién ataca de verdad.** La autoría se ha comprobado con pocas sesiones y con atacantes propios. Con
+  tráfico real habrá que recalibrarla.
 - **Que los textos salgan siempre limpios.** Cada campo tiene una longitud máxima y a veces corta
   una frase: se ve al final del análisis de L1 en el primer caso.
 - **La resistencia a cortes y reinicios.** Un corte largo del túnel y un reinicio del colector se

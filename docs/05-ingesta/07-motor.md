@@ -43,8 +43,8 @@ ver los eventos más relevantes para no decidir solo por lo que otros dicen.
 
 ![Análisis de un caso por los distintos roles](../../screenshots/05-ingesta/caso-primer-ataque.png)
 
-*El primer caso del motor, con tráfico de prueba propio. La contraseña, la IP y el dominio están
-tapados.*
+*El primer caso del motor, con tráfico de prueba propio en el laboratorio. La contraseña, la IP y el
+dominio están tapados.*
 
 ## Qué decide el modelo y qué decide el código
 
@@ -109,8 +109,8 @@ corta y no sustituye a probarla en un sistema propio.
 
 ![Informe de campaña en borrador](../../screenshots/05-ingesta/informe-borrador.png)
 
-*Informe generado a partir de los dos primeros casos. Nace como borrador y no avanza sin una persona.
-La contraseña está tapada.*
+*Informe generado a partir de los dos primeros casos, con tráfico de prueba propio. Nace como borrador y
+no avanza sin una persona. La contraseña está tapada.*
 
 Las IPs no unen casos: los bots las cambian a menudo, y dos atacantes distintos pueden compartir una.
 Tampoco unen los indicadores que usa todo el mundo, como una web que devuelve la IP pública o el hash
