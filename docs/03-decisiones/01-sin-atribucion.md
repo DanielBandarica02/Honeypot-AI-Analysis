@@ -16,6 +16,11 @@ Cuando un conjunto de actividad coincide con una familia de malware o una campa�
 públicamente, se indica la coincidencia citando la fuente y asignando un nivel de confianza, sin
 presentarla como conclusión propia.
 
+Estimar el **tipo de autor** no contradice esta decisión. El [panel](../06-panel/06-autoria.md) distingue
+entre un agente de IA, un script y una persona por cómo se comporta la actividad, con sus evidencias y
+su nivel de confianza. No señala a nadie, y cuando la evidencia no alcanza, el resultado es «sin
+determinar».
+
 ## Qué se descartó
 
 **Atribuir por geolocalización.** El país asociado a una dirección indica dónde está alojada la
