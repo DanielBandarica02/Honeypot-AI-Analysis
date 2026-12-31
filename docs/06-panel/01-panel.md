@@ -7,8 +7,9 @@
 
 ![Resumen del panel](../../screenshots/06-panel/resumen.png)
 
-*Las capturas de esta página usan datos de ejemplo con el mismo formato que los reales: direcciones IP
-reservadas para documentación y dominios que no existen.*
+*Las capturas de esta página usan datos de ejemplo, no ataques reales. Tienen el mismo formato que los
+del sistema, con direcciones IP reservadas para documentación y dominios que no existen; el panel lo
+indica en la barra superior.*
 
 ![Recorrido por el panel](../../screenshots/06-panel/panel-recorrido.gif)
 
@@ -16,17 +17,18 @@ reservadas para documentación y dominios que no existen.*
 
 | Vista | Qué se ve | Pregunta que ayuda a responder |
 |---|---|---|
-| Resumen | Eventos, IPs únicas, accesos por SSH y descargas; actividad por sensor; casos pendientes de revisión; IPs, credenciales y comandos más frecuentes; estado del motor | Visión general del periodo y qué espera una decisión |
+| Resumen | Eventos, IPs únicas, accesos por SSH y descargas; actividad por sensor; casos pendientes de revisión; reparto por autoría; IPs, credenciales y comandos más frecuentes; estado del motor | Visión general del periodo y qué espera una decisión |
 | Honeypots · SSH | Cada acceso con usuario, contraseña, comandos y descargas; ficheros descargados con su hash | PIR-1: qué hacen los bots tras entrar |
 | Honeypots · Web | Lo que intentan contra WordPress, agrupado por patrón detectado; credenciales probadas | PIR-2: explotación web · PIR-3: credenciales |
 | Honeypots · Redis | Cadenas de ataque paso a paso: cambio de directorio, volcado, réplica remota | PIR-4: campañas de minería |
 | Honeypots · IA | El señuelo de API de IA: modelos pedidos, rutas, intención de cada prompt y prompts más enviados | PIR-6: abuso de servidores de IA expuestos |
-| Casos | Lista con búsqueda y filtros. Cada caso reúne el análisis de cada rol, sus pruebas, la cronología de la sesión y el historial sellado | Supervisión del triaje ([revisión humana](03-revision-humana.md)) |
+| Casos | Lista con búsqueda y filtros. Cada caso reúne el análisis de cada rol, sus pruebas, la autoría estimada, la cronología de la sesión y el historial sellado | Supervisión del triaje ([revisión humana](03-revision-humana.md)) |
+| Autoría | Cada ataque, atribuido a un agente de IA, un script o una persona, con sus evidencias y su confianza | ¿Quién hay detrás? ([autoría](06-autoria.md)) |
 | Indicadores | IPs, URLs, hashes e IP:puerto con reputación externa, filtros y exportación | Indicadores listos para bloquear o compartir |
 | Informes | Borradores, revisión, aprobación y publicación, con la actividad observada en sus casos | El producto final |
 | Monitor IA | Llamadas al modelo, latencia, velocidad, contexto, errores por rol y salvaguardas activadas | ¿La IA está sana y se comporta? ([monitor IA](05-monitor-ia.md)) |
 
-El periodo (última hora, 24 horas o 7 días) se elige en Resumen, Honeypots y Monitor IA. Desde la
+El periodo (última hora, 24 horas o 7 días) se elige en Resumen, Honeypots, Autoría y Monitor IA. Desde la
 barra superior se busca un caso, un informe o un indicador, y se ve si el motor está vivo; el menú
 lateral indica cuándo envió datos cada sensor por última vez. Cada dirección IP enlaza con su
 búsqueda en Indicadores, y desde ahí con sus casos.
@@ -36,13 +38,15 @@ modo que la información no depende de distinguir el color.
 
 ![Cadenas de ataque contra Redis](../../screenshots/06-panel/honeypots-redis.png)
 
-## Qué funciona ya con datos reales
+## Qué funciona ya en el laboratorio
 
-El panel está completo y las capturas lo enseñan entero. Conectado a los honeypots, ya muestra los
-eventos de los cuatro señuelos, los casos, los indicadores, los informes, el estado del motor y el
-[monitor IA](05-monitor-ia.md). Falta una parte: la reputación de los indicadores. La consulta está hecha y
-probada con respuestas simuladas, pero se activará con la exposición a internet: hasta entonces todo el
-tráfico es de la red interna y no hay direcciones públicas por las que preguntar.
+El panel está completo y las capturas lo enseñan entero. Conectado a los honeypots del laboratorio, ya
+muestra el tráfico de las pruebas: los eventos de los cuatro señuelos, los casos, la autoría, los
+indicadores, los informes, el estado del motor y el [monitor IA](05-monitor-ia.md).
+
+Falta una parte: la reputación de los indicadores. La consulta está hecha y probada con respuestas
+simuladas, pero se activará con la exposición a internet: hasta entonces todo el tráfico es de la red
+interna y no hay direcciones públicas por las que preguntar.
 
 ## El señuelo de IA
 

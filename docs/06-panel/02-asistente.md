@@ -7,6 +7,8 @@
 
 <img src="../../screenshots/06-panel/asistente.png" alt="Asistente respondiendo tres preguntas" width="360">
 
+*Respuestas sobre datos de ejemplo, no sobre ataques reales.*
+
 ## Por qué no un chatbot que lea los datos
 
 La forma habitual de hacer un asistente sobre datos es darle al modelo los resultados y dejar que
@@ -57,6 +59,7 @@ El modelo hace de enrutador: traduce una pregunta a una llamada y ahí termina s
 | Explotación web | Qué intentan contra WordPress |
 | Cadenas de Redis | Sesiones que encadenan pasos de un ataque a Redis |
 | Actividad del señuelo de IA | Qué modelos piden, qué buscan con sus prompts y cuáles se repiten |
+| Autoría | Cuántos ataques se atribuyen a agentes de IA, a scripts y a personas, y en qué se basa |
 | Casos pendientes | Qué falta por revisar, lo más grave primero |
 | Estado de los sensores | Si todos siguen enviando datos |
 

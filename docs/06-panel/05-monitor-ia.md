@@ -7,9 +7,10 @@
 
 ![Monitor de la IA](../../screenshots/06-panel/monitor-ia.png)
 
-*Un día de trabajo del motor con tráfico de prueba propio. Ese día se cambió de modelo, por eso aparecen
-dos. La velocidad, 152,7 tokens por segundo, es la del modelo nuevo: se empezó a medir esa misma tarde y
-por eso su gráfica solo tiene un punto.*
+*Siete días del motor en el laboratorio, hasta el 1 de enero de 2027, con tráfico de prueba propio. En ese
+periodo se cambió de modelo, por eso aparecen dos. La velocidad, 154,7 tokens por segundo, es la del
+modelo nuevo: se empezó a medir la tarde del cambio y por eso su gráfica solo tiene un punto. La cola del
+final son pruebas del 31 de diciembre, en espera porque el modelo estaba apagado.*
 
 ## Qué se ve
 

@@ -8,6 +8,8 @@
 
 ![Revisar un caso y aprobar un informe](../../screenshots/06-panel/panel-recorrido.gif)
 
+*Salvo donde se indica, las capturas de esta página usan datos de ejemplo, no ataques reales.*
+
 ## Casos
 
 ![Lista de casos con severidad y prioridad](../../screenshots/06-panel/casos.png)
@@ -16,16 +18,17 @@ La lista separa los casos pendientes de los ya cerrados, se filtra por severidad
 búsquedas por caso, IP o técnica. Cada caso lleva una **prioridad** propuesta por el SOC Lead:
 *requiere analista*, *revisión recomendada* o *probable ruido*. Esa propuesta tiene un mínimo que la IA
 no decide: un caso grave, con un cebo usado o con un intento de manipulación siempre requiere analista.
-La severidad la fijan reglas y la IA no puede bajarla.
+La severidad la fijan reglas y la IA no puede bajarla. La columna **Autor** indica si el ataque parece obra
+de un agente de IA, un script o una persona.
 
-La ficha de un caso tiene tres pestañas: análisis, cronología e historial. A su lado quedan siempre
+La ficha de un caso tiene cuatro pestañas: análisis, autoría, cronología e historial. A su lado quedan siempre
 a la vista la decisión, las técnicas de ATT&CK y ATLAS con su nombre y las direcciones IP.
 
 ### Análisis
 
 ![Análisis de un caso con las pruebas citadas por cada rol](../../screenshots/06-panel/caso.png)
 
-*Caso real del motor, con tráfico de prueba propio. La contraseña, la IP y el dominio están tapados.*
+*Caso del motor en el laboratorio, con tráfico de prueba propio. La contraseña, la IP y el dominio están tapados.*
 
 | Rol | Qué aporta |
 |---|---|
@@ -47,6 +50,14 @@ modelo antes de aprobar nada.
 La persona que revisa puede **aprobar el veredicto** o **descartarlo**, con una nota opcional.
 Un caso ya revisado no se puede volver a cerrar. Si dos personas, o dos pestañas, intentan
 revisar el mismo caso a la vez, la segunda recibe un aviso en lugar de sobrescribir a la primera.
+
+### Autoría
+
+![Autoría estimada de un caso, con sus evidencias](../../screenshots/06-panel/caso-autoria.png)
+
+Quién parece estar detrás, con qué confianza y qué evidencias lo sostienen. Es un dato de contexto: lo
+calcula el panel, no el modelo, y no cambia la severidad ni la prioridad. Cómo se decide está en
+[Autoría](06-autoria.md).
 
 ### Cronología
 
@@ -94,7 +105,7 @@ eso, el error de un análisis malo se repetiría en los siguientes aunque alguie
 
 ![Actividad observada en los casos de un informe](../../screenshots/06-panel/informe-actividad.png)
 
-La pestaña **Actividad observada** reúne la actividad real de los casos del informe: comandos SSH,
+La pestaña **Actividad observada** reúne la actividad registrada en los casos del informe: comandos SSH,
 descargas con su hash, órdenes de Redis, peticiones web y prompts, con cuántas veces, desde cuántas
 IPs y entre qué fechas. Sale de los eventos, no del texto aprobado, así que sirve para comprobar
 que lo que dice el informe se sostiene.
