@@ -7,6 +7,11 @@ recogerlo ni el riesgo de guardarlo.
 Cada apartado de **qué necesito observar** es un requisito técnico sobre la configuración de los
 sensores, no una lista de deseos.
 
+Los requisitos se responden con datos de producción, así que ninguno está cerrado todavía. Las pruebas
+de laboratorio solo demuestran que el sistema registra lo que cada uno necesita. La excepción es la
+última observación del PIR-5, que se responde precisamente
+[con pruebas controladas](../07-ai-security/03-pruebas-adversarias.md).
+
 ---
 
 ## PIR-1 — Comportamiento posterior al acceso por SSH

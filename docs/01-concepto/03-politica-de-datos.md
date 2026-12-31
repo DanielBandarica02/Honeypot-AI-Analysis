@@ -6,6 +6,9 @@ Los registros contienen direcciones IP, que en la Unión Europea se consideran d
 También contienen credenciales probadas por los atacantes, que pueden proceder de filtraciones
 reales de terceros.
 
+Hasta la exposición a internet, los registros solo contienen tráfico de prueba propio. La política se
+aplica igualmente desde el laboratorio, para no tener que cambiar nada el día de la apertura.
+
 ## Tratamiento
 
 | Aspecto | Decisión |
@@ -17,6 +20,7 @@ reales de terceros.
 | Casos, indicadores e informes | Sin borrado automático: son el resultado del análisis |
 | Datos agregados, sin direcciones IP | Indefinida |
 | Muestras capturadas | Solo en el servidor de sensores, sin cifrar; nunca sincronizadas a la red doméstica |
+| Forma de escribir cada orden | A los eventos solo se añade la conclusión (letra a letra, de una vez…), no las pulsaciones |
 | Credenciales observadas | Se analizan de forma agregada; nunca se publican pares completos asociados a un servicio real |
 | Consultas a servicios externos | Solo direcciones y hashes; las muestras nunca se suben a servicios de análisis |
 | Análisis con IA | Modelo local: ningún registro se envía a una API externa |

@@ -13,6 +13,11 @@ invita a conclusiones que los datos no sostienen.
 - Peticiones a una API de IA abierta: modelos pedidos, prompts e intentos de explotación
 - Comandos de ejecución intentados, y la carga descargada con su hash
 - Reutilización de credenciales entre servicios, mediante cebos sembrados
+- Rasgos de la actividad (cadencia, forma de escribir, reacción a los errores) que permiten estimar si
+  detrás hay un agente de IA, un script o una persona
+
+Esta página describe lo que la fuente puede capturar una vez expuesta. Lo publicado hasta ahora procede
+de pruebas propias en el laboratorio ([origen de los datos](../../README.md#estado-y-origen-de-los-datos)).
 
 ## Qué no captura
 
@@ -58,3 +63,7 @@ observado.
 
 Cuando un conjunto de actividad coincide con una familia documentada públicamente, se cita la
 fuente y se indica el nivel de confianza, sin presentarlo como conclusión propia.
+
+El panel sí estima **qué tipo de autor** hay detrás de cada ataque: un agente de IA, un script o una
+persona. Es una clasificación del comportamiento, no de la identidad: no dice quién ataca ni para quién
+trabaja ([autoría](../06-panel/06-autoria.md)).
