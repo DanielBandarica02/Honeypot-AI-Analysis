@@ -1,9 +1,21 @@
 # Honeypot AI Analysis — De honeypots expuestos a inteligencia de amenazas
 
-Honeypots expuestos a internet que simulan el servidor de una pequeña agencia de marketing.
-Capturan lo que hacen los atacantes reales; un motor de triaje con un modelo de lenguaje local
+Honeypots que simulan el servidor de una pequeña agencia de marketing, preparados para exponerse a
+internet. Capturan lo que hacen los atacantes; un motor de triaje con un modelo de lenguaje local
 actúa como un SOC y analiza cada caso, y el resultado se publica como informes de inteligencia y
 reglas de detección. Todo con una persona supervisando el proceso.
+
+## Estado y origen de los datos
+
+El sistema está construido y probado de principio a fin en el laboratorio. El siguiente paso es
+exponerlo a internet. **Hasta entonces, todas las cifras, capturas, casos e informes de este
+repositorio proceden de pruebas; ninguno corresponde a atacantes reales.**
+
+| Origen | Qué es | Dónde aparece |
+|---|---|---|
+| Pruebas de laboratorio | Ataques propios contra una réplica local del servidor, que recorren el circuito completo | [Honeypots](docs/04-honeypots/), [ingesta](docs/05-ingesta/08-pruebas.md) y [seguridad de la IA](docs/07-ai-security/03-pruebas-adversarias.md) |
+| Datos de ejemplo | Actividad generada por un programa, con direcciones IP reservadas para documentación. El panel la identifica con el rótulo «Datos de ejemplo» | La mayoría de las capturas del [panel](docs/06-panel/01-panel.md) |
+| Producción | Ataques recibidos desde internet | Todavía no hay. Se analizarán tras un mes de exposición y se publicarán solo en la [sección 8](docs/08-produccion/01-puesta-en-produccion.md) |
 
 ## Objetivo
 
@@ -33,7 +45,7 @@ atacante, el propio agente de IA se trata como superficie de ataque.
 3. **Analizar.** El motor clasifica, investiga y contrasta hipótesis con guardarraíles
    deterministas. El modelo local recomienda; los indicadores se extraen fuera de él.
 4. **Supervisar.** Un panel propio con dashboard y chatbot da visibilidad sobre la actividad y
-   los casos.
+   los casos, y estima si detrás de cada ataque hay un agente de IA, un script o una persona.
 5. **Publicar.** Validación automática y revisión humana antes de que salga cualquier informe o
    regla.
 
@@ -66,10 +78,11 @@ reglas los gobiernan, no su código.
 - **Inteligencia de amenazas** — requisitos de inteligencia antes de recolectar, agrupación de campañas por comportamiento, indicadores con ciclo de vida
 - **Ingeniería de engaño** — señuelos coherentes entre servicios, realismo medido con más de 200 comprobaciones automáticas y pruebas adversarias, cebos que cruzan servicios
 - **IA aplicada al SOC** — triaje por roles sobre un modelo local, guardarraíles deterministas, human on the loop
+- **Detección de agentes ofensivos de IA** — estimación de la [autoría de cada ataque](docs/06-panel/06-autoria.md) (agente de IA, script o persona) con evidencias medibles y un nivel de confianza
 - **Seguridad de sistemas con IA** — un agente cuya entrada escribe el adversario, endurecido frente a inyección y sometido a pruebas adversarias
 - **Contención** — control de salida por servicio, contenedores sin privilegios, modelo de amenazas que asume el compromiso
-- **Threat hunting y análisis forense** — hipótesis contrastadas con datos reales, reconstrucción de sesiones de atacantes
-- **Detection engineering** — reglas Sigma derivadas de actividad real, con su mapeo a MITRE ATT&CK
+- **Threat hunting y análisis forense** — hipótesis contrastadas con los eventos que las sostienen, reconstrucción de sesiones completas
+- **Detection engineering** — reglas Sigma derivadas de la actividad observada y probadas antes de proponerse, con su mapeo a MITRE ATT&CK
 - **Automatización** — infraestructura reproducible con Docker Compose y orquestación del análisis con n8n
 
 ## Estructura del repositorio
