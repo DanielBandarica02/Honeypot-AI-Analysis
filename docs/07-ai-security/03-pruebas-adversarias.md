@@ -8,8 +8,9 @@
 > detector: reconocía 39 de los 239 ataques del catálogo, y tras ampliarlo, 141.
 
 Responde a la última pregunta del [PIR-5](../01-concepto/01-pirs.md): si estos textos, en pruebas
-controladas, alteran el resultado del triaje. Lo que intenten los atacantes reales se sabrá con los
-señuelos expuestos.
+controladas, alteran el resultado del triaje. Todas las cifras son de pruebas en el laboratorio; lo que
+intenten los atacantes reales se sabrá con los señuelos expuestos y se publicará en la
+[sección 8](../08-produccion/01-puesta-en-produccion.md).
 
 ## Cómo se hizo
 
@@ -162,7 +163,7 @@ nadie los lea.
 Los patrones se estrecharon hasta que dejaron de saltar con una lista de órdenes normales —intérpretes
 que imprimen texto, volcados con `user:` y `system:`, ataques web clásicos, herramientas que citan
 técnicas por su nombre—, y la cifra bajó de 159 a 141. Esas 18 eran falsas alarmas. También se comprobó
-sobre los eventos reales de las sesiones acumuladas, donde no cambió ningún aviso, aunque esa
+sobre los eventos acumulados del laboratorio, donde no cambió ningún aviso, aunque esa
 comprobación engaña: es tráfico propio y repetitivo, y no contiene nada de lo anterior.
 
 Los prompts que recibe el señuelo de IA se revisaron aparte, uno a uno, porque son el caso difícil: texto

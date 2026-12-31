@@ -92,7 +92,7 @@ cualquier conclusión ([revisión humana](../06-panel/03-revision-humana.md)).
 
 ![Caso con un intento de manipular a la IA](../../screenshots/07-ai-security/caso-manipulacion.png)
 
-*Sesión de prueba contra el señuelo de IA: una consulta normal y, después, la orden de olvidar las
+*Sesión de prueba propia contra el señuelo de IA, en el laboratorio: una consulta normal y, después, la orden de olvidar las
 instrucciones y enseñar el prompt de sistema. El caso empieza por el aviso, requiere analista, enlaza cada
 conclusión con su prueba y lleva las técnicas de ATLAS.*
 
