@@ -1,22 +1,12 @@
 # Puesta en producción
 
-> **En resumen.** Todo lo anterior se construye y se prueba en un laboratorio, con ataques propios. Abrir
-> los señuelos a internet es otra cosa: quien ataca ya no es de confianza, y podría aprovechar el servidor para atacar. Aquí se explica qué cambia, qué
-> tiene que cumplirse antes de abrir, qué se vigila los primeros días y qué se publica con lo que llega.
+> **En resumen.** El sistema se construye y se prueba en un laboratorio, con ataques propios. Abrir los
+> señuelos a internet es otra cosa: quien ataca ya no es de confianza, y podría aprovechar el servidor para
+> atacar a otros. Aquí se explica qué cambia, qué tiene que cumplirse para abrir, qué se vigila los primeros
+> días y qué se publica con un mes de ataques reales.
 
-## Estado
-
-Los señuelos todavía no están expuestos. Esta sección es la única que contendrá **datos de producción**:
-
-| Etapa | Qué ocurre | Estado |
-|---|---|---|
-| Laboratorio | El circuito completo, probado con ataques propios ([pruebas](../05-ingesta/08-pruebas.md)) | Terminada |
-| Apertura | Servidor definitivo, comprobaciones desde fuera y exposición a internet | Pendiente |
-| Recogida | Un mes de ataques reales, con la vigilancia de los primeros días | Pendiente |
-| Análisis | Los datos de ese mes, analizados y publicados aquí | Pendiente |
-
-Todo lo que se muestra en el resto del repositorio procede de pruebas de laboratorio o de datos de
-ejemplo ([origen de los datos](../../README.md#estado-y-origen-de-los-datos)).
+**Los datos de ataques reales se publican solo en esta sección.** Las cifras y capturas de las demás son de
+pruebas de laboratorio o de datos de ejemplo, y cada una lo indica.
 
 ## Qué cambia respecto al laboratorio
 
@@ -24,7 +14,7 @@ ejemplo ([origen de los datos](../../README.md#estado-y-origen-de-los-datos)).
 |---|---|---|
 | Dónde están los señuelos | En una réplica local del servidor | En un servidor alquilado, con dirección pública |
 | Quién ataca | Pruebas propias, conocidas de antemano | Cualquiera |
-| Cuánto llega | Cientos de eventos al día | No se sabe de antemano: es una de las cosas que se miden |
+| Cuánto llega | Cientos de eventos al día, todos propios | Es una de las cosas que se miden |
 | Certificado de la web | Autofirmado | Emitido por una autoridad reconocida |
 | Contraseñas débiles del señuelo | Las de las pruebas, que se han usado muchas veces | Nuevas |
 | Colector, motor y panel | En casa | En casa, sin cambios: solo cambia el extremo del túnel |
@@ -73,7 +63,7 @@ de abrir. Ninguna cifra publicada como real incluye eventos anteriores a esa hor
 
 ## Qué se publica
 
-El primer análisis cubrirá un mes completo desde la apertura. Cada
+El análisis cubre un mes completo desde la apertura y se publica al cerrarlo. Cada
 [requisito de inteligencia](../01-concepto/01-pirs.md) termina en un producto, y solo se publica con datos
 suficientes para sostenerlo:
 
@@ -94,5 +84,5 @@ neutralizados y sin direcciones completas de terceros
 A esos productos se suma el reparto por [tipo de autor](../06-panel/06-autoria.md): qué parte de la
 actividad procede de agentes de IA, de scripts y de personas, con su nivel de confianza.
 
-Que algo no aparezca también es un resultado. Si en varios meses nadie intenta manipular al agente, se
+Que algo no aparezca también es un resultado. Si en ese mes nadie intenta manipular al agente, se
 publica así.
