@@ -25,7 +25,7 @@ La solución no es filtrar mejor el texto, sino que el modelo no lo vea.
 2. **Ejecutar.** La API comprueba esa elección contra el catálogo y rechaza una consulta o un valor
    que no esté en la lista. Si es válida, la ejecuta con un usuario de solo lectura.
 3. **Responder.** Cada consulta tiene su plantilla ("En las últimas 24 h hubo 579 intentos en la
-   web…"). La web pinta la respuesta como texto, nunca como HTML.
+   web…", con datos de ejemplo). La web pinta la respuesta como texto, nunca como HTML.
 
 Si el modelo no está disponible, unas reglas por palabras clave hacen la elección. El resto del
 camino es el mismo.
@@ -55,6 +55,7 @@ El modelo hace de enrutador: traduce una pregunta a una llamada y ahí termina s
 | Credenciales más probadas | Qué usuarios y contraseñas se prueban, y cuáles funcionaron |
 | Comandos más ejecutados | Qué hacen tras entrar por SSH |
 | Accesos por SSH | Quién entró, con qué credenciales y qué hizo |
+| Tiempos de acceso | Cuánto se tarda en acertar una contraseña de SSH y con qué tipo de credencial se entra |
 | Descargas | Qué ficheros se bajan, de dónde y con qué hash |
 | Explotación web | Qué intentan contra WordPress |
 | Cadenas de Redis | Sesiones que encadenan pasos de un ataque a Redis |

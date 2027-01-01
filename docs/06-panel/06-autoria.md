@@ -7,15 +7,15 @@
 
 ![Vista Autoría](../../screenshots/06-panel/autoria.png)
 
-*Las capturas de esta página usan datos de ejemplo, no ataques reales. Los resultados de las pruebas de
-laboratorio están [más abajo](#comprobado-en-el-laboratorio).*
+*Datos de ejemplo, no ataques reales. Los resultados de las pruebas de laboratorio están
+[más abajo](#comprobado-en-el-laboratorio).*
 
 ## Por qué importa
 
 Un script repite una receta: si falla, falla siempre igual. Un agente de IA lee la respuesta, cambia de
 técnica y sigue. Para quien defiende, es un adversario distinto, con el ritmo de una máquina y parte del
-criterio de una persona. Qué parte de la actividad recibida es de cada tipo es una de las preguntas que
-responderán los datos de producción.
+criterio de una persona. Qué parte de la actividad recibida es de cada tipo es una de las preguntas de la
+[sección 8](../08-produccion/01-puesta-en-produccion.md).
 
 ## Cómo se decide
 
@@ -64,6 +64,8 @@ usada aquí a favor de quien defiende. Su contenido y su ubicación no se public
 
 ![Ficha de un ataque atribuido a un agente de IA](../../screenshots/06-panel/autoria-ficha.png)
 
+*Datos de ejemplo.*
+
 Cada ataque tiene su ficha, con todo lo necesario para discutir la conclusión:
 
 - **Evidencias:** qué se observó, a quién apunta, cuánto pesa y de dónde sale el criterio.
@@ -102,15 +104,15 @@ El procedimiento, las sesiones que fallaron al principio y el detalle de cada gr
 
 ## Límites
 
-- **La muestra es pequeña.** Los agentes usaban un único modelo, y las reglas se ajustaron con parte de
-  las sesiones. Falta comprobarlo con una persona de verdad y con un marco ofensivo real.
+- **La muestra de las pruebas es pequeña.** Los agentes usaban un único modelo, la persona era simulada y
+  las reglas se ajustaron con parte de las sesiones.
 - **Se puede engañar.** Un agente puede imitar el ritmo de una persona, aunque le costará más imitar su
   forma de teclear.
 - **La API de IA deja poco rastro.** Un agente y una aplicación que la usa se parecen demasiado.
 - **Una persona que dirige a un agente cuenta como agente.** Lo que se observa es quien escribe las
   órdenes.
-- **Está por calibrar con tráfico real.** El reparto entre agentes, scripts y personas se publicará en la
-  [sección 8](../08-produccion/01-puesta-en-produccion.md), con los datos de producción.
+- **Está ajustada con ataques propios.** El reparto de los ataques reales entre agentes, scripts y personas
+  se publica en la [sección 8](../08-produccion/01-puesta-en-produccion.md).
 
 ## Fuentes
 

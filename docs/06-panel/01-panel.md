@@ -7,18 +7,19 @@
 
 ![Resumen del panel](../../screenshots/06-panel/resumen.png)
 
-*Las capturas de esta página usan datos de ejemplo, no ataques reales. Tienen el mismo formato que los
-del sistema, con direcciones IP reservadas para documentación y dominios que no existen; el panel lo
-indica en la barra superior.*
+*Datos de ejemplo, no ataques reales: los genera un programa, con direcciones IP reservadas para
+documentación y dominios que no existen. El panel lo indica en la barra superior.*
 
 ![Recorrido por el panel](../../screenshots/06-panel/panel-recorrido.gif)
+
+*Recorrido con datos de ejemplo.*
 
 ## Qué muestra cada vista
 
 | Vista | Qué se ve | Pregunta que ayuda a responder |
 |---|---|---|
 | Resumen | Eventos, IPs únicas, accesos por SSH y descargas; actividad por sensor; casos pendientes de revisión; reparto por autoría; IPs, credenciales y comandos más frecuentes; estado del motor | Visión general del periodo y qué espera una decisión |
-| Honeypots · SSH | Cada acceso con usuario, contraseña, comandos y descargas; ficheros descargados con su hash | PIR-1: qué hacen los bots tras entrar |
+| Honeypots · SSH | Primer intento, primera credencial válida y entrada, por separado; accesos por tipo de credencial; cada acceso con usuario, contraseña, comandos y descargas; ficheros descargados con su hash | PIR-1: qué hacen los bots tras entrar · PIR-3: credenciales |
 | Honeypots · Web | Lo que intentan contra WordPress, agrupado por patrón detectado; credenciales probadas | PIR-2: explotación web · PIR-3: credenciales |
 | Honeypots · Redis | Cadenas de ataque paso a paso: cambio de directorio, volcado, réplica remota | PIR-4: campañas de minería |
 | Honeypots · IA | El señuelo de API de IA: modelos pedidos, rutas, intención de cada prompt y prompts más enviados | PIR-6: abuso de servidores de IA expuestos |
@@ -36,17 +37,14 @@ búsqueda en Indicadores, y desde ahí con sus casos.
 El rojo, el ámbar y el verde se reservan para los estados y siempre van acompañados de texto, de
 modo que la información no depende de distinguir el color.
 
+![Accesos por SSH y tiempos hasta la entrada](../../screenshots/06-panel/honeypots-ssh.png)
+
+*Datos de ejemplo. La espera añadida es el tiempo entre la primera credencial válida y la entrada: la pone el honeypot, no el
+atacante ([política de acceso](../03-decisiones/05-politica-de-acceso.md#qué-queda-registrado)).*
+
 ![Cadenas de ataque contra Redis](../../screenshots/06-panel/honeypots-redis.png)
 
-## Qué funciona ya en el laboratorio
-
-El panel está completo y las capturas lo enseñan entero. Conectado a los honeypots del laboratorio, ya
-muestra el tráfico de las pruebas: los eventos de los cuatro señuelos, los casos, la autoría, los
-indicadores, los informes, el estado del motor y el [monitor IA](05-monitor-ia.md).
-
-Falta una parte: la reputación de los indicadores. La consulta está hecha y probada con respuestas
-simuladas, pero se activará con la exposición a internet: hasta entonces todo el tráfico es de la red
-interna y no hay direcciones públicas por las que preguntar.
+*Cadenas de ataque generadas como datos de ejemplo.*
 
 ## El señuelo de IA
 
@@ -57,6 +55,8 @@ simplemente usar la GPU ajena.
 
 ![Pestaña IA de los honeypots](../../screenshots/06-panel/honeypots-ia.png)
 
+*Los prompts y las cifras son datos de ejemplo.*
+
 El texto de los prompts lo escribe el atacante: el panel lo muestra tal cual, no lo ejecuta y no se lo
 pasa a su asistente. Quien sí lo lee es el motor de triaje, como un dato más y con sus
 [defensas](../07-ai-security/02-defensas.md).
@@ -65,6 +65,8 @@ pasa a su asistente. Quien sí lo lee es el motor de triaje, como un dato más y
 
 ![Indicadores con reputación y exportación](../../screenshots/06-panel/indicadores.png)
 
+*Indicadores y reputación de ejemplo.*
+
 Cada IP pública y cada hash se cruzan con fuentes externas de reputación y quedan clasificados como
 **dirigido** (sin actividad masiva conocida), **ruido de Internet** (escáneres que tocan a todo
 el mundo), **malicioso** (con detecciones) o **sin datos**. Es solo contexto para quien analiza:
@@ -72,6 +74,7 @@ el mundo), **malicioso** (con detecciones) o **sin datos**. Es solo contexto par
 
 Fuera solo salen direcciones públicas y hashes. Las direcciones internas, las URL y los prompts no se
 envían a nadie: una URL puede llevar datos dentro, y mandarla a analizar puede avisar a quien la controla.
+En el laboratorio, donde todo el tráfico es interno, la consulta se comprobó con respuestas simuladas.
 
 La lista filtrada se exporta en tres formatos:
 

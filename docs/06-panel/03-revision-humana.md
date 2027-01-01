@@ -8,11 +8,13 @@
 
 ![Revisar un caso y aprobar un informe](../../screenshots/06-panel/panel-recorrido.gif)
 
-*Salvo donde se indica, las capturas de esta página usan datos de ejemplo, no ataques reales.*
+*Recorrido con datos de ejemplo, no con ataques reales.*
 
 ## Casos
 
 ![Lista de casos con severidad y prioridad](../../screenshots/06-panel/casos.png)
+
+*Datos de ejemplo.*
 
 La lista separa los casos pendientes de los ya cerrados, se filtra por severidad y sensor, y admite
 búsquedas por caso, IP o técnica. Cada caso lleva una **prioridad** propuesta por el SOC Lead:
@@ -55,6 +57,8 @@ revisar el mismo caso a la vez, la segunda recibe un aviso en lugar de sobrescri
 
 ![Autoría estimada de un caso, con sus evidencias](../../screenshots/06-panel/caso-autoria.png)
 
+*Datos de ejemplo.*
+
 Quién parece estar detrás, con qué confianza y qué evidencias lo sostienen. Es un dato de contexto: lo
 calcula el panel, no el modelo, y no cambia la severidad ni la prioridad. Cómo se decide está en
 [Autoría](06-autoria.md).
@@ -62,6 +66,8 @@ calcula el panel, no el modelo, y no cambia la severidad ni la prioridad. Cómo 
 ### Cronología
 
 ![Cronología de la sesión con las pruebas marcadas](../../screenshots/06-panel/caso-cronologia.png)
+
+*Dos sesiones de los datos de ejemplo.*
 
 Todos los eventos del caso en orden, sesión a sesión: conexión, contraseñas probadas (las
 ráfagas se agrupan en una línea), acceso, comandos, descargas y cierre. Los eventos que el motor
@@ -71,6 +77,8 @@ usó como prueba van marcados.
 
 ![Historial sellado del caso](../../screenshots/06-panel/caso-historial.png)
 
+*Datos de ejemplo.*
+
 Quién hizo qué y cuándo, desde que se propone hasta que se aprueba, se descarta o se edita. Cada
 entrada lleva un **sello** calculado sobre la anterior con una clave que no está en la base de datos. Si
 alguien cambia, borra o reordena una entrada directamente en la base de datos, la cadena
@@ -79,6 +87,8 @@ deja de cuadrar y el panel lo dice.
 ## Informes
 
 ![Informes y su flujo](../../screenshots/06-panel/informes.png)
+
+*Informes de ejemplo.*
 
 ```text
 borrador  →  en revisión  →  aprobado  →  publicado
@@ -105,12 +115,16 @@ eso, el error de un análisis malo se repetiría en los siguientes aunque alguie
 
 ![Actividad observada en los casos de un informe](../../screenshots/06-panel/informe-actividad.png)
 
+*Datos de ejemplo.*
+
 La pestaña **Actividad observada** reúne la actividad registrada en los casos del informe: comandos SSH,
 descargas con su hash, órdenes de Redis, peticiones web y prompts, con cuántas veces, desde cuántas
 IPs y entre qué fechas. Sale de los eventos, no del texto aprobado, así que sirve para comprobar
 que lo que dice el informe se sostiene.
 
 ![Editor de borradores con vista previa](../../screenshots/06-panel/informe-editor.png)
+
+*Regla de ejemplo.*
 
 El borrador se edita en Markdown con vista previa. Ese texto, igual que todo lo que muestra el
 panel, se pinta sin interpretar HTML.
@@ -121,6 +135,8 @@ Cada informe se descarga en Markdown o se exporta a PDF desde el navegador, con 
 impresión propia que incluye solo el documento: ni la interfaz ni las demás pestañas.
 
 <img src="../../screenshots/06-panel/informe-pdf.png" alt="Informe exportado a PDF" width="560">
+
+*Informe de ejemplo.*
 
 Un informe que todavía no está aprobado sale con la marca **«no aprobado, no distribuir»**: un
 PDF puede circular sin su contexto, y la marca viaja con él.
