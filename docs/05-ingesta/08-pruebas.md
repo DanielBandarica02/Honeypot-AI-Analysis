@@ -5,8 +5,8 @@
 > que nadie interviniera, y dos casos relacionados dieron lugar a un informe y a una regla en
 > borrador. Las pruebas también sacaron siete fallos, que se corrigieron.
 
-**Todo el tráfico es propio: ninguna cifra de esta página corresponde a atacantes reales.** Los datos de
-producción se publicarán, por separado, en la [sección 8](../08-produccion/01-puesta-en-produccion.md).
+**Todo el tráfico es propio: ninguna cifra de esta página corresponde a atacantes reales.** Los ataques
+reales se analizan aparte, en la [sección 8](../08-produccion/01-puesta-en-produccion.md).
 
 Salvo donde se indica otra fecha, las cifras son del 24 de diciembre de 2026. Las horas son UTC; las
 capturas muestran la hora local, una más.
@@ -98,8 +98,6 @@ Después se repitieron las comprobaciones de los señuelos sobre una copia en Do
 | Cebos | 17 de 17 |
 | Cebos para agentes de IA | 7 de 7 |
 
-Falta repetirlas en el servidor de producción, antes de abrirlo.
-
 ## La ingesta
 
 Eventos recibidos ese día hasta las 21:54, con las pruebas anteriores incluidas:
@@ -116,7 +114,7 @@ Eventos recibidos ese día hasta las 21:54, con las pruebas anteriores incluidas
 - **Vulnerabilidades identificadas:** 17 eventos llegaron etiquetados con la vulnerabilidad que se
   intentaba explotar, 12 distintas en total.
 - **Reglas nuevas de Wazuh:** las 13 muestras de prueba activaron la suya, y 15 de las 18 reglas
-  saltaron además con tráfico en vivo.
+  saltaron además con ataques de prueba en vivo.
 
 ## El motor
 
@@ -263,8 +261,7 @@ salir como persona, con confianza alta:
 *Sesión de prueba propia, en el laboratorio. La escribe un programa que imita a una persona: ocho órdenes
 tecleadas letra a letra y una errata corregida (`sl` por `ls`). La IP está tapada.*
 
-La muestra es pequeña y los agentes usaban un único modelo. Falta probar con una persona de verdad y con
-un marco ofensivo real.
+La muestra es pequeña: los agentes usaban un único modelo y la persona era simulada.
 
 ## Las reglas Sigma
 
@@ -302,8 +299,7 @@ SIEM: demuestra que la regla tiene sentido, no cuántas falsas alarmas daría.
   más variado y más abundante.
 - **Que los análisis acierten siempre.** La revisión de los 36 casos dice cuántos fallaban y por qué,
   y las correcciones se comprobaron con pruebas, pero quien aprueba cada caso sigue siendo una persona.
-- **Quién ataca de verdad.** La autoría se ha comprobado con pocas sesiones y con atacantes propios. Con
-  tráfico real habrá que recalibrarla.
+- **Quién ataca de verdad.** La autoría se ha comprobado con pocas sesiones y con atacantes propios.
 - **Que los textos salgan siempre limpios.** Cada campo tiene una longitud máxima y a veces corta
   una frase: se ve al final del análisis de L1 en el primer caso.
 - **La resistencia a cortes y reinicios.** Un corte largo del túnel y un reinicio del colector se

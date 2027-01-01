@@ -37,7 +37,7 @@ regla.*
 Wazuh carga los ficheros de reglas por orden alfabético, y una regla que depende de otra necesita que
 esa otra ya esté cargada. El segundo fichero quedaba por delante del primero, así que sus reglas para
 web, Redis y SSH no saltaban nunca, sin ningún error a la vista. Bastó con cambiarle el nombre. Desde
-entonces, cada fichero nuevo se comprueba también con tráfico en vivo.
+entonces, cada fichero nuevo se comprueba también con ataques de prueba en vivo.
 
 ## El indexer
 

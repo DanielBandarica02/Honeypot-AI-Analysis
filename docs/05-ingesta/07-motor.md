@@ -57,7 +57,7 @@ dominio están tapados.*
 | Pruebas citadas | Los dos | El modelo elige la referencia y el código pone el evento. Una cita que no existe se conserva y se marca |
 | Prioridad | Los dos | La propone el modelo. Lo grave, los cebos usados y la manipulación siempre requieren analista |
 | Casos relacionados | Código | Solo valen los que se le enseñaron al modelo |
-| Cerrar una sesión en L1 | Nadie, por ahora | L1 puede proponerlo, pero está desactivado: en las primeras pruebas cerró tres sesiones y dos eran intentos de explotar una vulnerabilidad |
+| Cerrar una sesión en L1 | Nadie | L1 puede proponerlo, pero no se aplica: en las primeras pruebas de laboratorio cerró tres sesiones y dos eran intentos de explotar una vulnerabilidad |
 | IPs, URLs y hashes en el texto | Código | Los que no estén en la evidencia se sustituyen por «no verificado» |
 | Herramientas y ficheros del atacante | Código | Solo quedan los que aparecen en la sesión |
 | Regla Sigma | Los dos | El modelo elige las condiciones; el código la escribe y la prueba. Si no salta con las órdenes del atacante, o salta con las de un servidor normal, se descarta |
@@ -121,4 +121,4 @@ de un fichero vacío.
 La cola espera. Los eventos se siguen recibiendo, normalizando y viendo en el panel; lo que se
 retrasa es el análisis. Al volver el modelo, el motor empieza por lo más grave.
 
-El rendimiento medido está en [Pruebas](08-pruebas.md).
+El rendimiento, medido con ataques de prueba, está en [Pruebas](08-pruebas.md).
