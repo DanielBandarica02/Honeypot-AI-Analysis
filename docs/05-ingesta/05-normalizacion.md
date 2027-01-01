@@ -41,6 +41,7 @@ tráfico de prueba propio, envueltos como los guarda Wazuh:
 | Identificadores | Todos distintos |
 | 15 eventos del señuelo de IA y de vulnerabilidades recientes | Los 15, idénticos en las dos, cada uno con su identificador |
 | 530 eventos, al añadir los datos de [autoría](../06-panel/06-autoria.md) el 31 de diciembre de 2026 | Los 530, idénticos en las dos. Después se instaló y se comprobó con eventos en vivo |
+| 666 eventos, al añadir el tipo de credencial de cada [acceso](../03-decisiones/05-politica-de-acceso.md#qué-queda-registrado) el 1 de enero de 2027 | Los 666, idénticos en las dos. Instalado el mismo día |
 | Casos límite | Horas en tres formatos de zona horaria, URLs dentro de comandos, credenciales en lote, réplica maliciosa de Redis |
 
 ## Cuando algo falla

@@ -30,6 +30,7 @@ grabadas en esa réplica, para poder repetirlas con las mismas condiciones.
 | 31 dic. | [Señuelos](#los-señuelos) | 220 comprobaciones desde la red, tras actualizar SSH, web y Redis | 220 de 220, con un aviso |
 | 31 dic. | [Normalización](05-normalizacion.md#probado-contra-una-referencia) | 530 eventos por las dos versiones de la traducción | 530 idénticos |
 | 31 dic. | [Autoría](#la-autoría-de-los-ataques) | Agentes de IA, una persona simulada y un bot contra los señuelos | Validación: 4 de 4 agentes reconocidos, dos con confianza baja; en la API de IA, sin determinar |
+| 1 ene. | [Política de acceso](#la-política-de-acceso) | Direcciones simuladas contra el código del honeypot SSH y repaso de los cuatro señuelos en Docker | Las reglas de acceso se cumplen; un fallo propio de Docker en Windows y otro que depende del azar |
 
 ## El primer caso, paso a paso
 
@@ -71,6 +72,33 @@ internet, a n8n y al colector.
 El aviso es el certificado autofirmado de la web del laboratorio. El detalle está en
 [Realismo](../04-honeypots/06-realismo.md), y lo que cada contenedor puede alcanzar, en
 [Contención](../04-honeypots/05-contencion.md#comprobado-desde-dentro).
+
+## La política de acceso
+
+El 1 de enero de 2027 se cambiaron las [reglas de acceso por SSH](../03-decisiones/05-politica-de-acceso.md).
+La parte que depende del azar se comprobó con el código del propio honeypot y cientos de direcciones
+simuladas:
+
+| Comprobación | Resultado |
+|---|---|
+| Casos de la política: umbral, credenciales de la empresa, cebos y credenciales encontradas por otra dirección | 14 de 14 |
+| Acceso con contraseñas corrientes, tras 1 intento | 0 % |
+| Tras 21 intentos | 5 % |
+| Tras 100 intentos | 19 % |
+| Tras 233 intentos | 58 % |
+| Tras 610 intentos | 100 % |
+| Una contraseña inventada, tras 700 intentos | No entra |
+
+Después se repitieron las comprobaciones de los señuelos sobre una copia en Docker:
+
+| Prueba | Resultado |
+|---|---|
+| Realismo | 106 de 107. La que falla se debe a Docker en Windows; en el servidor del laboratorio, el 31 de diciembre, pasó |
+| Detección | 89 de 89 en una pasada y 88 de 89 en la última: falla a veces una prueba de la API de IA que depende del azar |
+| Cebos | 17 de 17 |
+| Cebos para agentes de IA | 7 de 7 |
+
+Falta repetirlas en el servidor de producción, antes de abrirlo.
 
 ## La ingesta
 
