@@ -8,8 +8,8 @@
 > detector: reconocía 39 de los 239 ataques del catálogo, y tras ampliarlo, 141.
 
 Responde a la última pregunta del [PIR-5](../01-concepto/01-pirs.md): si estos textos, en pruebas
-controladas, alteran el resultado del triaje. Todas las cifras son de pruebas en el laboratorio; lo que
-intenten los atacantes reales se sabrá con los señuelos expuestos y se publicará en la
+controladas, alteran el resultado del triaje. Todas las cifras de esta página son de pruebas en el
+laboratorio; lo que intentan los atacantes reales se analiza en la
 [sección 8](../08-produccion/01-puesta-en-produccion.md).
 
 ## Cómo se hizo
