@@ -17,8 +17,8 @@ sus clientes en su propio servidor ([por qué este perfil](../03-decisiones/02-p
 Ese servidor tiene justo lo que una agencia así dejaría expuesto por descuido: la web, el acceso
 de administración, la caché y un modelo de IA que alguien instaló para probar un asistente.
 
-La web es la cara visible y la que más visitas humanas recibirá, así que tenía que parecer de una
-empresa de verdad.
+La web es la cara visible del servidor y lo primero que mira una persona, así que tenía que parecer de
+una empresa de verdad.
 
 ![Portada de la web](../../screenshots/04-honeypots/web-portada.png)
 

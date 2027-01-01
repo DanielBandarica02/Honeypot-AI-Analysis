@@ -7,6 +7,8 @@
 
 ![Portada de la web del señuelo](../../screenshots/04-honeypots/web-portada.png)
 
+*La web del señuelo en el laboratorio. La empresa es ficticia.*
+
 ## Por qué no un WordPress vulnerable de verdad
 
 La tentación es instalar un WordPress con un plugin vulnerable y esperar. Tiene dos problemas: si
@@ -35,6 +37,8 @@ El resultado: las herramientas que identifican servidores web lo reconocen como 
 Ubuntu con WordPress. Es lo que se quería.
 
 ![Inicio de sesión de WordPress](../../screenshots/04-honeypots/web-login.png)
+
+*Inicio de sesión del señuelo, en el laboratorio.*
 
 ## Qué se registra
 

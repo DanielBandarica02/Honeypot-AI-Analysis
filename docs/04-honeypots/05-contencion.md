@@ -39,8 +39,8 @@ propio servidor. Las reglas controlaban lo que salía hacia fuera, y ese destino
 con una regla más, probada antes en una réplica.
 
 El 31 de diciembre de 2026, tras actualizar los señuelos, se repitió la comprobación desde los
-contenedores de la web y de la API de IA hacia internet, n8n y el colector: todo siguió bloqueado. La
-tabla completa se repetirá en el servidor definitivo antes de abrirlo
+contenedores de la web y de la API de IA hacia internet, n8n y el colector: todo siguió bloqueado.
+Ningún servidor se abre a internet sin pasar la tabla completa
 ([puesta en producción](../08-produccion/01-puesta-en-produccion.md#antes-de-abrir)).
 
 ## Dos modos de funcionamiento
