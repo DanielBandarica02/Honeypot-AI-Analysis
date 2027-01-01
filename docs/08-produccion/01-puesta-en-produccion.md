@@ -64,7 +64,7 @@ de abrir. Ninguna cifra publicada como real incluye eventos anteriores a esa hor
 | Pregunta | Qué se mira | Si algo va mal |
 |---|---|---|
 | ¿Sale algo que no debería? | Conexiones salientes de los señuelos | Se cierra primero y se investiga después |
-| ¿Entran los atacantes? | Entre 5 y 30 sesiones con acceso al día ([política de acceso](../03-decisiones/05-politica-de-acceso.md#cómo-se-ajusta)) | Se ajusta el número de intentos previos |
+| ¿Entran los atacantes? | Entre 5 y 30 sesiones con acceso al día ([política de acceso](../03-decisiones/05-politica-de-acceso.md#cómo-se-ajusta)) | Se ajusta una sola vez, a las 72 horas |
 | ¿Se creen el señuelo? | Más de la mitad de quienes entran ejecutan órdenes | Se busca qué lo delata |
 | ¿Da abasto el motor? | Tamaño de la cola y elementos atascados | Se analiza primero lo grave; lo demás espera |
 | ¿Acierta el motor? | Casos aprobados y descartados por una persona | Se revisan las reglas o las instrucciones del modelo |
