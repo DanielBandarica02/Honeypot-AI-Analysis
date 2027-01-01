@@ -30,7 +30,7 @@ el servidor del laboratorio. Son cuatro conjuntos:
 
 El cuarto conjunto suma otras 7, repartidas entre SSH y la web: 220 en total.
 
-En la última ejecución, el 31 de diciembre de 2026, con los cuatro contenedores en marcha y los señuelos
+En la última ejecución en el servidor del laboratorio, el 31 de diciembre de 2026, con los cuatro contenedores en marcha y los señuelos
 recién actualizados, pasaron las 220. Quedó un aviso: el certificado autofirmado de la web, que se
 sustituye antes de exponer el servidor. Lo que se comprobó ese día está en
 [Pruebas](../05-ingesta/08-pruebas.md#los-señuelos).

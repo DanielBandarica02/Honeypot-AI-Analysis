@@ -24,7 +24,7 @@ Cowrie es público, y quien busca señuelos conoce sus valores de fábrica. Lo q
 | Lo que lo delataba | Cómo queda |
 |---|---|
 | Usuario `phil`, máquina `svr04`, sistema Debian antiguo, procesos de ejemplo | Usuarios, procesos, núcleo y ficheros de un Ubuntu 22.04, generados desde el perfil y los paquetes reales |
-| Acepta cualquier contraseña, o una lista fija | Política propia: credencial válida **y** un número de intentos previo, distinto por IP ([decisión](../03-decisiones/05-politica-de-acceso.md)) |
+| Acepta cualquier contraseña, o una lista fija | Política propia: credencial de diccionario **y** un número de intentos previo, distinto por IP; las derivadas de la empresa entran a la primera ([decisión](../03-decisiones/05-politica-de-acceso.md)) |
 | Ofrece algoritmos de cifrado que el OpenSSH de Ubuntu 22.04 no tiene | Ofrece exactamente la misma lista que esa versión, en el mismo orden |
 | Al ejecutar un comando remoto, cerraba la conexión antes de responder: muchos bots fallaban | El comando arranca después de la respuesta, como en un servidor real |
 | `cat` de muchos ficheros devolvía vacío aunque el listado dijera que tenían contenido | Los ficheros de configuración y el código de la web tienen su contenido real |
@@ -40,7 +40,7 @@ Cowrie es público, y quien busca señuelos conoce sus valores de fábrica. Lo q
 | Evento | Para qué sirve |
 |---|---|
 | Cada usuario y contraseña probados, en orden | Saber qué listas usan los bots y detectar credenciales nuevas (PIR-3) |
-| La entrada, con la credencial que la consiguió | Medir cuánto tarda un bot en acertar |
+| La primera credencial válida y la entrada, por separado, con el tipo de credencial | Medir cuánto tarda un bot en acertar sin contar la espera que añade el honeypot ([qué queda registrado](../03-decisiones/05-politica-de-acceso.md#qué-queda-registrado)) |
 | Cada comando, tal cual se escribió | Reconstruir los primeros minutos tras el acceso (PIR-1) |
 | Cómo llegó cada orden: letra a letra, con correcciones, de una vez o sin terminal | Distinguir a una persona de un programa ([autoría](../06-panel/06-autoria.md)). Al evento solo se añade esa conclusión, no las pulsaciones |
 | Cada descarga, con su URL y su hash | Identificar cargas y la infraestructura que las sirve, sin ejecutarlas |
