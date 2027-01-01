@@ -6,8 +6,7 @@ Los registros contienen direcciones IP, que en la Unión Europea se consideran d
 También contienen credenciales probadas por los atacantes, que pueden proceder de filtraciones
 reales de terceros.
 
-Hasta la exposición a internet, los registros solo contienen tráfico de prueba propio. La política se
-aplica igualmente desde el laboratorio, para no tener que cambiar nada el día de la apertura.
+La política es la misma para el tráfico de prueba del laboratorio y para los ataques reales.
 
 ## Tratamiento
 

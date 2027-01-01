@@ -16,9 +16,6 @@ invita a conclusiones que los datos no sostienen.
 - Rasgos de la actividad (cadencia, forma de escribir, reacción a los errores) que permiten estimar si
   detrás hay un agente de IA, un script o una persona
 
-Esta página describe lo que la fuente puede capturar una vez expuesta. Lo publicado hasta ahora procede
-de pruebas propias en el laboratorio ([origen de los datos](../../README.md#estado-y-origen-de-los-datos)).
-
 ## Qué no captura
 
 | Límite | Motivo |

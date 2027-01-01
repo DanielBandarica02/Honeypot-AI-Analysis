@@ -7,9 +7,9 @@ recogerlo ni el riesgo de guardarlo.
 Cada apartado de **qué necesito observar** es un requisito técnico sobre la configuración de los
 sensores, no una lista de deseos.
 
-Los requisitos se responden con datos de producción, así que ninguno está cerrado todavía. Las pruebas
-de laboratorio solo demuestran que el sistema registra lo que cada uno necesita. La excepción es la
-última observación del PIR-5, que se responde precisamente
+Los requisitos se responden con ataques reales, en la
+[sección 8](../08-produccion/01-puesta-en-produccion.md#qué-se-publica). La excepción es la última
+observación del PIR-5, que se responde
 [con pruebas controladas](../07-ai-security/03-pruebas-adversarias.md).
 
 ---
@@ -104,7 +104,7 @@ dirigidas a sistemas de IA que procesen esos registros?
 **Producto:** informe de seguridad del agente
 
 > Este requisito solo puede responderse con datos propios. Una respuesta negativa también es un
-> resultado válido y se publicará como tal.
+> resultado válido y se publica como tal.
 
 ---
 

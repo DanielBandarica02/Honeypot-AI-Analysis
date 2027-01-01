@@ -20,9 +20,8 @@ convertirse él mismo en el punto débil.
 El análisis lo asiste un motor de triaje con un modelo de lenguaje local, y un panel propio da
 visibilidad sobre todo el proceso, desde el evento capturado hasta el informe.
 
-El sistema está construido y probado con ataques propios en el laboratorio. Los datos de producción
-llegarán con la exposición a internet y se publicarán en la
-[sección 8](../08-produccion/01-puesta-en-produccion.md); todo lo anterior procede de pruebas.
+Los ataques reales se analizan en la [sección 8](../08-produccion/01-puesta-en-produccion.md). En las
+demás, cada cifra y cada captura indica de qué prueba sale.
 
 ## Por qué los requisitos se escriben antes
 
